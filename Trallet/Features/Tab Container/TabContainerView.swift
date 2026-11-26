@@ -8,15 +8,27 @@
 import SwiftUI
 
 struct TabContainerView: View {
+    private let backgroundColor = Color("BackgroundColor")
+
     var body: some View {
-        TabView {
-            Tab("Wallets", systemImage: "creditcard.fill") {
-                TripWalletsSwiftUIWrapper()
+        ZStack {
+            backgroundColor
+                .ignoresSafeArea()
+
+            TabView {
+                Tab("Wallets", systemImage: "creditcard.fill") {
+                    TripWalletsSwiftUIWrapper()
+                        .ignoresSafeArea(edges: [.top, .bottom])
+                        .toolbarBackground(backgroundColor, for: .tabBar)
+                        .toolbarBackground(.visible, for: .tabBar)
+                }
+                Tab("Profile", systemImage: "person.fill") {
+                    Text("Feature under development")
+                        .toolbarBackground(backgroundColor, for: .tabBar)
+                        .toolbarBackground(.visible, for: .tabBar)
+                }
             }
-            Tab("Profile", systemImage: "person.fill") {
-                Text("Feature under development")
-            }
-        }.background(Color("BackgroundColor"))
+        }
     }
 }
 

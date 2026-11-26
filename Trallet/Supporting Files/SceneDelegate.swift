@@ -20,7 +20,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
 
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UIHostingController(rootView: TabContainerView())
+        let hostingController = UIHostingController(rootView: TabContainerView())
+        let backgroundColor = UIColor(named: "BackgroundColor")
+
+        window.backgroundColor = backgroundColor
+        hostingController.view.backgroundColor = backgroundColor
+        window.rootViewController = hostingController
         self.window = window
         window.makeKeyAndVisible()
     }
