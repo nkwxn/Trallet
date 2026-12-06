@@ -27,6 +27,7 @@ class TripWallets: UITableViewController {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         self.navigationItem.leftBarButtonItem = self.editButtonItem
+        tableView.accessibilityIdentifier = "WalletList"
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -54,6 +55,7 @@ class TripWallets: UITableViewController {
 
         // Configure the cell...
         cell.cdWallet = cdHelper.walletsArray[indexPath.row]
+        cell.accessibilityIdentifier = "WalletCell"
 
         return cell
     }

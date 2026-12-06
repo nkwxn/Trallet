@@ -82,6 +82,7 @@ class NewTransactionController: UITableViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        btnDone.accessibilityIdentifier = "SaveTransactionButton"
         
         // Uncomment the following line to preserve selection between presentations
         // self.clearsSelectionOnViewWillAppear = false
@@ -96,12 +97,26 @@ class NewTransactionController: UITableViewController {
         if sender.isEqual(self.btnDone) {
             if let transTBU = self.transTBU {
                 // Should update transaction
+                if self.type == .income {
+                    self.paymentType = .cash
+                }
+                
                 if let safeType = self.type,
                    let safeCategory = self.category,
                    let safeDateTime = self.dateTime,
                    let safeAmount = self.amountMoney,
                    let safePaymentMethod = self.paymentType {
-                    self.cdHelper.updateTransaction(
+                    if safeCategory == CoreDataHelper.openingBalanceCategory {
+                        showProtectedEntryAlert()
+                        return
+                    }
+                    
+                    guard safeAmount > 0 else {
+                        showAlert(title: "Unable to save transaction", message: "Enter an amount greater than zero")
+                        return
+                    }
+                    
+                    let didUpdate = self.cdHelper.updateTransaction(
                         for: transTBU,
                         on: self.cdWallet,
                         type: safeType,
@@ -114,9 +129,15 @@ class NewTransactionController: UITableViewController {
                         attachments: self.attachments
                     )
                     
-                    self.dismiss(animated: true) {
-                        self.prevDelegate?.reloadTable()
+                    if didUpdate {
+                        self.dismiss(animated: true) {
+                            self.prevDelegate?.reloadTable()
+                        }
+                    } else {
+                        showSaveFailedAlert()
                     }
+                } else {
+                    showAlert(title: "Unable to save transaction")
                 }
             } else {
                 // If any field is empty, show alert message unable to add new transaction
@@ -156,8 +177,20 @@ class NewTransactionController: UITableViewController {
     }
     
     // Show the alert
-    func showAlert() {
-        let alertView = UIAlertController(title: "Unable to create new transaction", message: "Please check all of the required fields", preferredStyle: .alert)
+    func showAlert(title: String = "Unable to create new transaction", message: String = "Please check all of the required fields") {
+        let alertView = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alertView.addAction(UIAlertAction(title: "Okay", style: .default))
+        self.present(alertView, animated: true)
+    }
+    
+    func showSaveFailedAlert() {
+        let alertView = UIAlertController(title: "Couldn't save your changes", message: "Your changes are still here. Try again.", preferredStyle: .alert)
+        alertView.addAction(UIAlertAction(title: "Okay", style: .default))
+        self.present(alertView, animated: true)
+    }
+    
+    func showProtectedEntryAlert() {
+        let alertView = UIAlertController(title: "Opening balance can't be edited", message: "This entry protects the starting cash of the wallet. Add a transaction instead.", preferredStyle: .alert)
         alertView.addAction(UIAlertAction(title: "Okay", style: .default))
         self.present(alertView, animated: true)
     }
@@ -208,6 +241,7 @@ class NewTransactionController: UITableViewController {
             // Configure the cell...
             cell.delegate = self
             cell.cdWallet = self.cdWallet
+            cell.txtFieldAmount.accessibilityIdentifier = "TransactionAmountField"
             if let amountMoney = amountMoney {
                 cell.txtFieldAmount.text = "\(amountMoney)"
             }

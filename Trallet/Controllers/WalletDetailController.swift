@@ -29,6 +29,8 @@ class WalletDetailController: UITableViewController {
         nf.minimumFractionDigits = 2
         nf.maximumFractionDigits = 2
         
+        tableView.accessibilityIdentifier = "TransactionHistory"
+        
         registerViewsToTableView()
     }
     
@@ -98,6 +100,7 @@ class WalletDetailController: UITableViewController {
             cell.selectionStyle = .default
             
             cell.cdTransaction = cdHelper.readAllTransactions(for: cdWallet)[indexPath.section - 1][indexPath.row]
+            cell.accessibilityIdentifier = "TransactionRow"
             
             return cell
         }
@@ -177,6 +180,9 @@ class WalletDetailController: UITableViewController {
             transDetailView.cdWallet = self.cdWallet
             transDetailView.cdTransaction = cdHelper.readAllTransactions(for: cdWallet)[rowSelected.section - 1][rowSelected.row]
             transDetailView.coreDataHlp = self.cdHelper
+            transDetailView.onTransactionUpdated = { [weak self] in
+                self?.reloadTable()
+            }
         } else if segue.identifier == "updateWallet" {
             let navCon = segue.destination as! UINavigationController
             let newWallet = navCon.viewControllers[0] as! NewWalletController

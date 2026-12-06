@@ -1,0 +1,124 @@
+# Trallet | UI/UX Design System
+
+Status: proposed v1 design, grounded in the existing asset catalog on main. This file governs new UI and incremental visual improvements to existing UIKit screens. Do not rewrite existing screens solely to apply the design system.
+
+## 1. Design direction
+
+Warm, understated, practical. Trallet should feel like a native travel ledger, not a banking dashboard or a travel booking app. Prioritize fast entry, clear monetary hierarchy and legible content in bright outdoor conditions and at night. Prefer system navigation, forms, sheets, menus and SF Symbols; no custom tab bar or imitation of system materials.
+
+## 2. Verified color assets
+
+Source: `Trallet/Supporting Files/Assets.xcassets/` on main tree `a3da161f7f0f01b85236d9151465ffba465e4927`. Hex values below reproduce the stored component bytes. Accent is Display P3, not sRGB; preserve the original color space. Card alpha is part of the asset, not an opaque hex.
+
+| Asset / role | Light / any | Dark | Color space |
+|---|---|---|---|
+| AccentColor / brand accent | #D6724C, 100% | #DD8B60, 100% | Display P3 |
+| BackgroundColor / app canvas | #ECEBDB, 100% | #1E2521, 100% | sRGB |
+| CardBackground[U+0010]Color / card surface | #FFFFFF, 50% | #5D5D5D, 25% | sRGB |
+
+The card colorset name contains a U+0010 control character between Background and Color. `[U+0010]` is a human-readable marker, not the actual asset name. Audit Swift, storyboard and XIB references; rename to `CardBackgroundColor` in one controlled change, preserve both appearance entries, and validate runtime asset lookup and rendering. Do not type the malformed name into new source. Until renamed, use a centralized compatible surface fallback or the existing view behavior, not a new hardcoded brand value. Do not apply another opacity to the card color. Composite against the app background; use opaque system backgrounds for sheets where appropriate.
+
+## 3. Proposed additional semantic palette
+
+These are new sRGB tokens, not values found in the repository. Add named appearance-aware assets only after contrast validation. Use native `.primary`, `.secondary`, `.separator`, `.systemBackground` and adaptive system colors where suitable. Suggested hex values establish a visual target; rendered contrast takes precedence.
+
+| Token | Light | Dark | Purpose |
+|---|---|---|---|
+| PrimaryText | #222822 | #F4F5EF | Primary labels and amounts |
+| SecondaryText | #535B51 | #B9C1B6 | Supporting text |
+| BorderSubtle | #C9CABE | #454E47 | Decorative separators, not sole control boundaries |
+| ActionFill | #A9472A | #DD8B60 | Accessible solid action background |
+| OnActionFill | #FFFFFF | #1E2521 | Solid action foreground |
+| SuccessText | #216644 | #83D5A5 | Funding / positive status |
+| ExpenseText | #A13A2C | #FFAA98 | Expense / destructive status |
+| WarningText | #80500F | #F0C47D | Budget warnings |
+
+Keep brand orange for non-text emphasis, selection, illustrations and suitable accents. Do not assume white text on AccentColor passes normal text contrast. Use ActionFill/OnActionFill for prominent buttons and validate rendered P3/sRGB combinations, transparency, chart labels, disabled states and high-contrast settings. Expense/income states also use sign, icon and text; avoid relying on red/green only.
+
+### Implementation
+
+Centralize SwiftUI and UIKit colors through DesignSystem: `Color("AccentColor")`, `UIColor(named: "AccentColor")`, `Color("BackgroundColor")`, `UIColor(named: "BackgroundColor")`. Add `AppColors`/`UIColor` accessors with safe semantic fallbacks; no force unwrap. Use `Color("CardBackgroundColor")` only after the rename is verified. No asset duplication per feature. Existing OrangeBorderTextField uses AccentColor; maintain and improve contrast where needed.
+
+## 4. Typography
+
+Use San Francisco via system text styles. Sizes below are approximate default iOS point sizes, not fixed sizes. Use Dynamic Type, SwiftUI `.font(.body)` etc. and UIKit `preferredFont(forTextStyle:)` with `adjustsFontForContentSizeCategory = true`.
+
+| Role | Style | Default pt | Weight |
+|---|---|---:|---|
+| Navigation large title | largeTitle | 34 | bold |
+| Main wallet amount | title | 28 | semibold, monospaced digits |
+| Section heading | title3 | 20 | semibold |
+| Row title / button | body | 17 | regular / semibold |
+| Secondary value | subheadline | 15 | regular |
+| Metadata | footnote | 13 | regular |
+| Caption | caption | 12 | regular |
+
+Use `.monospacedDigit()` for amounts, not a monospaced font for all text. Keep currency codes visible where ambiguity exists; never truncate essential amounts. Wrap or stack at accessibility sizes rather than shrinking below readable text. Format numbers/dates with Foundation and user locale; add new strings to String Catalog. Do not concatenate translated phrases.
+
+## 5. Layout tokens
+
+- Spacing scale in points: 4, 8, 12, 16, 24, 32, 40. Default horizontal page inset 16, card padding 16, related row spacing 8, section gap 24. Respect native list/form spacing when appropriate.
+- Corner radius: 12 for input/compact tiles, 16 for cards, capsule for status pills only. Native buttons retain their platform shape. Prefer subtle borders/surfaces to heavy shadows.
+- Touch area: at least 44 x 44 pt, including compact icons. Row height flexible; never clip Dynamic Type text.
+- Align content to leading edge, money to trailing edge in comparable rows. Use consistent baseline alignment. Respect safe areas, keyboard, rotation and compact width. No fixed screen-height layouts or custom status bar overlays.
+- Support light/dark/system appearance. Apply preference at the hosting window/root so UIKit and SwiftUI agree. Use system navigation backgrounds where practical. Test both orientations supported by target and iPad layout if the existing target includes iPad; no separate tablet redesign.
+
+## 6. Component library conventions
+
+Implement only components needed by the first relevant task. Use native SwiftUI controls with small wrappers or style modifiers, not a custom UI framework. Keep tokens and styling separate from business logic. Naming: `AppColors`, `AppSpacing`, `AppRadius`, `WalletSummaryCard`, `TransactionRow`, `MoneyLabel`, `BudgetProgressCard`, `EmptyStateView`, `InlineErrorView`, `CategoryIcon`, `PrimaryActionButton`. UIKit adapters reuse tokens and system labels, existing cells stay UIKit. Use previews with synthetic states and inject dependencies.
+
+| Component | Contract |
+|---|---|
+| WalletSummaryCard | Trip name, accounting currency, cash available, spend and optional budget; distinguish archived state |
+| MoneyLabel | Locale-aware formatting, currency code where needed, signed amount, accessible spoken value |
+| TransactionRow | Category/title, date or time, method, amount, optional receipt icon; entire row opens detail |
+| BudgetProgressCard | Spent / budget, remaining or over budget, accessible text alongside progress; clamp bar visual to 0...1 but show actual amounts |
+| CategoryIcon | SF Symbol and semantic tint paired with text; fallback for custom categories |
+| EmptyStateView | Short title, useful explanation, one clear action |
+| InlineErrorView | Specific recoverable error, optional retry; no raw stack trace or private data |
+| PrimaryActionButton | One clear action per screen, supports disabled/saving state and 44pt hit area |
+
+Use SF Symbols with labels: `creditcard.fill`, `person.fill` (existing tab icons), `plus`, `fork.knife`, `tram.fill`, `bed.double.fill`, `bag.fill`, `ticket.fill`, `ellipsis.circle`, `chart.bar`, `square.and.arrow.up`, `archivebox`. Verify symbol availability on iOS 18. Do not overload icons with hidden meanings.
+
+## 7. Screen and navigation specifications
+
+Keep existing three tabs: Wallets, Analysis and Profile. Analysis is a SwiftUI placeholder; apply design tokens when its content is defined. Avoid nested navigation stacks within hosted views. Wallet detail owns the trip context; new SwiftUI destinations are pushed or presented from its UINavigationController using UIHostingController. Sheet cancel/done behavior must preserve drafts appropriately.
+
+### Wallets (existing UIKit)
+
+Large title Wallets, Add (+), existing wallet cards/list. Prioritize trip name and cash balance with currency; show spend and budget if available. Provide active/archived selection, sorted recently updated with deterministic fallback. Empty state: "Your next trip starts here" / "Create a wallet to track travel spending." Primary action Create wallet. Keep an edit/delete confirmation flow.
+
+### Wallet detail (existing UIKit)
+
+Header shows trip identity, cash available and total trip spend; card spend is separately labeled. Optional budget progress and button to Budget/Insights. Prominent Add transaction; history grouped newest date first. Filter and export available via toolbar/menu. Distinguish top-ups from expenses and unknown legacy dates. Avoid summing multiple wallets or unrelated currencies. If archived, show read-only status and Restore action instead of Add.
+
+### New/edit transaction (existing UIKit)
+
+Order: expense/top-up, amount in wallet currency, category, payment method (expense), date/time, optional notes, receipt, location. Preserve current data on editing. Use decimal keyboard and clear inline validation; prevent duplicate submissions. Hide card method for top-ups. Save only after successful persistence; cancel confirms if unsaved changes would be lost. No mandatory location or media. For missing rate, show no home equivalent, not zero.
+
+### Budget (new SwiftUI)
+
+Form for optional positive budget amount in wallet currency, clear action to remove budget, preview of spent/remaining. Show over-budget amount as text. Persist through the shared repository. Archive prevents changes until restored.
+
+### Insights (new SwiftUI)
+
+1. Primary KPI: Total spent in accounting currency.
+2. Category breakdown: horizontal bars with amounts, percentages and accessible table/list; funding excluded.
+3. Spending trend: daily bars via Swift Charts, sorted date, zero-data empty state, consistent axis units. Legacy unknown dates are included in total and disclosed as not charted.
+4. Cash vs card: labeled values and shares. No 3D/pie-only chart or misleading axes. Optional comparable home equivalent with coverage label. Drill-down only if required for filtering; no unrelated dashboard.
+
+### Profile (new SwiftUI)
+
+Use an inset-grouped Form/List. Sections: local profile name, default home currency, appearance; data and privacy (reset all data with confirmation); About (version/build, local data explanation). No account, password or sign-out. Default currency applies to new wallets only. Reset confirmation describes scope and irreversibility; provide Cancel and destructive action.
+
+### Export and failure states
+
+Use a native share sheet for one wallet CSV; show progress if generation takes time and explain contents before sharing. Exclude receipt images and coordinates. Empty transaction history may export a header and funding entries if present. Error messages describe action and next step, e.g. "Couldn't save your expense. Your changes are still here. Try again." Show recovery screen if the store fails to load. Permission denied offers manual entry or appropriate Settings guidance; offline indicator only where relevant.
+
+## 8. Accessibility and UX verification
+
+- VoiceOver: logical traversal, readable amounts and currency, meaningful control names, chart summaries, grouped cards without duplicated announcements. Use headings and accessibility values for progress.
+- Dynamic Type: default through accessibility sizes; allow multiline labels and vertical layouts. Avoid truncating transaction totals.
+- Contrast: target WCAG AA as a design benchmark, 4.5:1 normal text, 3:1 large text and meaningful non-text control boundaries; test actual rendered colors. Support Increase Contrast and Reduce Motion.
+- Test on small and large iPhone simulators, light/dark, locale variations (en_US, id_ID, ja_JP), no permissions, airplane mode, and physical device before release. Use actual localized currency examples (JPY 0, USD/IDR 2, KWD 3 decimals; Indonesian retail display conventions do not change accounting precision).
+- Review previews and actual screenshots for empty, normal, long content, error and archived states. Do not claim accessibility compliance solely from previews.

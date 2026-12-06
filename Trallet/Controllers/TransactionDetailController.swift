@@ -45,6 +45,8 @@ class TransactionDetailController: UIViewController {
     }
     
     var coreDataHlp: CoreDataHelper!
+    
+    var onTransactionUpdated: (() -> Void)?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -80,6 +82,7 @@ class TransactionDetailController: UIViewController {
         transactionLocation.text = cdTransaction.transLocationKeyword ?? ""
         
         // Set the map height to 0 of no keyword
+        transLocationMap.removeAnnotations(transLocationMap.annotations)
         if cdTransaction.transLocationKeyword == nil && cdTransaction.transLocationItem == nil {
             transactionLocationImage.image = nil
             mapHeight.constant = 0
@@ -128,13 +131,20 @@ class TransactionDetailController: UIViewController {
             let navcon = segue.destination as! UINavigationController
             let newTransView = navcon.viewControllers[0] as! NewTransactionController
             newTransView.cdHelper = coreDataHlp
-//            newTransView.prevDelegate = self
+            newTransView.prevDelegate = self
             newTransView.cdWallet = self.cdWallet
             newTransView.transTBU = self.cdTransaction
             
         } else if segue.identifier == "viewAttachment" {
             print("N/A")
         }
+    }
+}
+
+extension TransactionDetailController: PreviousPageDelegate {
+    func reloadTable() {
+        updateTransactionView(trx: cdTransaction)
+        onTransactionUpdated?()
     }
 }
 

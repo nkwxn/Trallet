@@ -103,6 +103,7 @@ class WalletStatusCell: UITableViewCell {
         // Initialization code
         cardBackground.layer.cornerRadius = 8.0
         cardBackground.layer.masksToBounds = true;
+        baseCurrencyBalanceLabel.accessibilityIdentifier = "WalletStatusBalance"
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

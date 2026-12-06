@@ -40,6 +40,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
          error conditions that could cause the creation of the store to fail.
         */
         let container = NSPersistentContainer(name: "Trallet")
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if let storePathIndex = arguments.firstIndex(of: "-uitest-store-path"),
+           storePathIndex + 1 < arguments.count {
+            let storeURL = URL(fileURLWithPath: arguments[storePathIndex + 1])
+            let description = NSPersistentStoreDescription(url: storeURL)
+            description.type = NSSQLiteStoreType
+            container.persistentStoreDescriptions = [description]
+        }
+        #endif
         container.loadPersistentStores(completionHandler: { (storeDescription, error) in
             if let error = error as NSError? {
                 // Replace this implementation with code to handle the error appropriately.
@@ -56,8 +66,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         })
+        #if DEBUG
+        seedUITestData(in: container)
+        #endif
         return container
     }()
+    
+    #if DEBUG
+    private func seedUITestData(in container: NSPersistentContainer) {
+        guard ProcessInfo.processInfo.arguments.contains("-uitest-seed") else { return }
+        let context = container.viewContext
+        let walletRequest = NSFetchRequest<Wallet>(entityName: "Wallet")
+        guard let walletCount = try? context.count(for: walletRequest), walletCount == 0 else { return }
+        
+        let helper = CoreDataHelper(context: context)
+        helper.createNewWallet(thumbBackground: .systemOrange, thumbText: "UI", name: "UITest Trip", baseCurrency: "USD", baseCash: 500)
+        guard let wallet = helper.walletsArray.last else { return }
+        helper.createTransaction(wallet, for: .expense, category: "Food", date: Date(timeIntervalSince1970: 1_700_000_000), amount: 25, paymentMethod: .cash)
+    }
+    #endif
 
     // MARK: - Core Data Saving support
 

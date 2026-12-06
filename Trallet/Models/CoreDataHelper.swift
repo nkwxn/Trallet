@@ -14,7 +14,9 @@ class CoreDataHelper {
     
     // MARK: - Variables (Context and Arrays)
     
-    let context: NSManagedObjectContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    static let openingBalanceCategory = "Opening Balance"
+    
+    let context: NSManagedObjectContext
     
     // Array of Wallets and Transactions
     var walletsArray = [Wallet]()
@@ -24,10 +26,16 @@ class CoreDataHelper {
     var dateFormat = DateFormatter()
     var today = Date()
     
-    init() {
+    init(context: NSManagedObjectContext) {
+        self.context = context
         load()
         dateFormat.dateStyle = .full
         dateFormat.timeStyle = .none
+    }
+    
+    convenience init() {
+        let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+        self.init(context: context)
     }
     
     deinit {
@@ -74,7 +82,10 @@ class CoreDataHelper {
         
         transactionsArray.append(openingBalanceTransaction)
         
-        save()
+        if !save() {
+            walletsArray.removeAll { $0 === newWallet }
+            transactionsArray.removeAll { $0 === openingBalanceTransaction }
+        }
     }
     
     // MARK: - READ Methods for Wallet
@@ -89,53 +100,6 @@ class CoreDataHelper {
     // MARK: - UPDATE Methods for Wallet
     func updateWalletInfo() {
         
-    }
-    
-    func updateWalletBalance(_ type: TransactionType, at index: Int, amount: Double) {
-        let wallet = walletsArray[index]
-        switch type {
-        case .expense:
-            let balance = wallet.walletBaseBalance - amount
-            wallet.walletBaseBalance = balance
-        case .income:
-            let balance = wallet.walletBaseBalance + amount
-            wallet.walletBaseBalance = balance
-        }
-        save()
-    }
-    
-    func updateWalletBalance(_ type: TransactionType, for wallet: Wallet, amount: Double) {
-        for (i, wal) in walletsArray.enumerated() {
-            if wal.isEqual(wallet) {
-                // update the wallet balance
-                updateWalletBalance(type, at: i, amount: amount)
-                // update the total income / expense
-                updateTotal(type, at: i, amount: amount)
-            }
-        }
-    }
-    
-    func updateTotal(_ type: TransactionType, at index: Int, amount: Double) {
-        let wallet = walletsArray[index]
-        switch type {
-        case .expense:
-            let total = wallet.walletCashTotalExpense + amount
-            wallet.walletCashTotalExpense = total
-        case .income:
-            let total = wallet.walletCashTotalIncome + amount
-            wallet.walletCashTotalIncome = total
-        }
-        save()
-    }
-    
-    func updateCCExpense(_ type: TransactionType, for wallet: Wallet, amount: Double) {
-        for (i, wal) in walletsArray.enumerated() {
-            if wal.isEqual(wallet) {
-                let wallet = walletsArray[i]
-                wallet.walletCreditCardExpense += amount
-            }
-        }
-        save()
     }
     
     // MARK: - DELETE Methods for Wallet
@@ -177,16 +141,19 @@ class CoreDataHelper {
             newTransaction.transLocationKeyword = location.name
         }
         
-        // Update Balance, Total Transaction, and / or CC Limit
-        switch method {
-        case .cash:
-            updateWalletBalance(type, for: wallet, amount: amount)
-        case .cc:
-            updateCCExpense(type, for: wallet, amount: amount)
+        transactionsArray.append(newTransaction)
+        
+        do {
+            try reconcileWalletTotals(for: wallet)
+        } catch {
+            context.rollback()
+            transactionsArray.removeAll { $0 === newTransaction }
+            return
         }
         
-        transactionsArray.append(newTransaction)
-        save()
+        if !save() {
+            transactionsArray.removeAll { $0 === newTransaction }
+        }
     }
     
     // MARK: - READ Methods for Transaction
@@ -253,23 +220,63 @@ class CoreDataHelper {
     }
     
     // MARK: - UPDATE Methods for Transaction
-    func updateTransaction(for transaction: Transaction, on wallet: Wallet, type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, note: String? = nil, attachments: [UIImage]? = nil) {
-        for (i, trans) in transactionsArray.enumerated() {
-            if trans == transaction {
-                // Should update specific transaction
-                let trx = transactionsArray[i]
-                trx.transType = type.rawValue
-                trx.transCategory = category
-                trx.transDateTime = transactionDate
-                trx.transAmount = amount
-                trx.transPaymentMethod = method.rawValue
-                trx.transLocationItem = location
-                
-                // Should also update the balance or the total income / expense
-                
-                save()
+    @discardableResult
+    func updateTransaction(for transaction: Transaction, on wallet: Wallet, type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
+        guard transaction.parentWallet == wallet else { return false }
+        guard transaction.transCategory != Self.openingBalanceCategory else { return false }
+        guard amount > 0 else { return false }
+        
+        transaction.transType = type.rawValue
+        transaction.transCategory = category
+        transaction.transDateTime = transactionDate
+        transaction.transAmount = amount
+        transaction.transPaymentMethod = type == .expense ? method.rawValue : nil
+        transaction.transLocationItem = location
+        transaction.transLocationKeyword = location?.name
+        transaction.transNotes = note
+        if let attachments = attachments {
+            transaction.transAttachments = attachments as NSObject
+        }
+        
+        do {
+            try reconcileWalletTotals(for: wallet)
+        } catch {
+            context.rollback()
+            return false
+        }
+        
+        return save()
+    }
+    
+    private func reconcileWalletTotals(for wallet: Wallet) throws {
+        let transactionRequest: NSFetchRequest<Transaction> = Transaction.fetchRequest()
+        transactionRequest.predicate = NSPredicate(format: "parentWallet == %@", wallet)
+        let walletTransactions = try context.fetch(transactionRequest)
+        
+        var cashBalance = 0.0
+        var cashIncome = 0.0
+        var cashExpense = 0.0
+        var creditCardExpense = 0.0
+        
+        for transaction in walletTransactions {
+            let amount = transaction.transAmount
+            if transaction.transType == TransactionType.income.rawValue {
+                cashBalance += amount
+                if transaction.transCategory != Self.openingBalanceCategory {
+                    cashIncome += amount
+                }
+            } else if transaction.transPaymentMethod == WalletStatusType.cc.rawValue {
+                creditCardExpense += amount
+            } else {
+                cashExpense += amount
+                cashBalance -= amount
             }
         }
+        
+        wallet.walletBaseBalance = cashBalance
+        wallet.walletCashTotalIncome = cashIncome
+        wallet.walletCashTotalExpense = cashExpense
+        wallet.walletCreditCardExpense = creditCardExpense
     }
     
     // MARK: - DELETE Methods for Transaction
@@ -315,11 +322,15 @@ class CoreDataHelper {
     
     // MARK: - Save datas after performing CRUD methods.
     
-    func save() {
+    @discardableResult
+    func save() -> Bool {
+        guard context.hasChanges else { return true }
         do {
             try context.save()
+            return true
         } catch {
-            print("Error saving context \(error)")
+            context.rollback()
+            return false
         }
     }
 }

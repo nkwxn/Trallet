@@ -1,0 +1,181 @@
+# Trallet | System Architecture
+
+Status: proposed incremental target architecture, 2026-12-06. Baseline: main tree `a3da161f7f0f01b85236d9151465ffba465e4927`. Do not mistake target folders or schemas for implemented source.
+
+## 1. Existing architecture (verified in repository)
+
+- `Trallet.xcodeproj`: one application target, iOS 18.0 app target (project defaults are 13.4), Swift 5 language mode, bundle ID `com.nkwxn.Trallet`.
+- `Supporting Files/AppDelegate.swift`: UIKit application entry and NSPersistentContainer named Trallet.
+- `Supporting Files/SceneDelegate.swift`: installs UIHostingController(rootView: TabContainerView()).
+- `Features/Tab Container/TabContainerView.swift`: Wallets, Analysis and Profile tabs. Wallets hosts TripWalletsSwiftUIWrapper; Analysis and Profile are placeholders.
+- `Controllers/TripWallets.swift`: UIViewControllerRepresentable wraps storyboard TripWallets in UINavigationController. Legacy wallet and transaction flows use storyboard segues, UITableViewController and XIB cells.
+- `Models/CoreDataHelper.swift`: fetches and caches managed objects, creates opening balance entries, updates stored totals and saves directly. Transaction create and update (T1.5b, 2026-12-06) apply all edited fields on the live object and derive cached wallet totals from the wallet's committed ledger through one shared reconcile, in a single save that returns a success flag and rolls back on failure with cached-array cleanup; opening-balance edits and non-positive amounts are rejected; income totals exclude the protected opening-funding entry while cash balance includes it. Deletion still uses name matching and unsafe array access; fetch-error logging remains. AppDelegate has fatalError paths and a `#if DEBUG` `-uitest-store-path` launch hook that isolates UI-test stores.
+- Transaction edit refresh (T1.5b): save → `TransactionDetailController` refreshes via the restored `PreviousPageDelegate` chain from `NewTransactionController`, then notifies `WalletDetailController` through an `onTransactionUpdated` closure wired at segue preparation. Wallet list refreshes on pop-back via `viewWillAppear`. The chain must not depend on modal presentation lifecycle (`viewWillAppear` is unreliable under page-sheet dismissal).
+- `Models/Trallet.xcdatamodeld`: Wallet and Transaction entities. Transaction has a to-one parentWallet with Nullify deletion rule, no inverse declared. Values use Double; no persistent UUID attributes.
+- `Models/JSONModel.swift`, `Controllers/Custom View/TableView/New Wallet View/MoneyConversionCell.swift`: FX response model and URLSession request embedded in UIKit cell. `homeCurrency` is stored in UserDefaults. Audit credential handling and retire direct network access from cells.
+- `Models/LocationManager.swift`, `Controllers/SelectLocationViewController.swift`: MapKit/CoreLocation integration. LocationManager.findLocations is a stub. Optional image attachments and map items are transformables. Verify the working flows instead of assuming completeness.
+
+## 2. Target architecture and stack
+
+| Layer | Choice | Responsibility |
+|---|---|---|
+| Legacy presentation | UIKit, Storyboards, XIB | Existing flows; bug fixes remain UIKit |
+| New presentation | SwiftUI, Observation (`@Observable`), Swift Charts | Profile, budget, insights, new standalone views |
+| State | MVVM, `@MainActor`, explicit DI | UI state, validation feedback, actions |
+| Domain | Foundation, value types, pure calculations | Money, ledger rules, currency, budget and reporting |
+| Data | Core Data, NSPersistentContainer, SQLite persistent store | Local transactions, migration, repositories |
+| Settings | UserDefaults | Non-sensitive preferences, preserve homeCurrency |
+| Media | PhotosUI, existing UIKit camera where needed, protected local storage | Receipt selection and rendering |
+| Location | MapKit, CoreLocation | Optional location selection and text fallback |
+| Services | Foundation, URLSession only if approved, OSLog | Export, optional FX, sanitized errors |
+| Testing | XCTest, XCUITest; isolated Core Data stores | Domain, integration, migration, UI regression |
+| Distribution | Xcode archive, TestFlight, GitHub Actions macOS runner | Build checks and controlled releases |
+
+No backend, authentication, SwiftData, third-party persistence, analytics or cloud sync in v1. Keep existing lifecycle and build target. Swift 6 language mode is a separate decision. Use dependency injection, not a framework, for the app environment.
+
+## 3. Proposed folder structure
+
+Preserve existing paths until a task explicitly moves them; do not perform a bulk reorganization. Paths below are relative to the repository root.
+
+```text
+Trallet/
+  Controllers/                    # existing UIKit controllers/custom views
+  Views/                          # existing storyboard/XIB resources
+  Models/                         # existing managed model and compatibility helpers
+    Trallet.xcdatamodeld/
+    CoreDataHelper.swift           # transitional adapter; retire only after parity
+  Supporting Files/               # existing lifecycle, Info.plist, Assets.xcassets
+  Features/
+    Tab Container/                # existing SwiftUI root
+    Profile/                      # new SwiftUI views/view models
+    Budget/                       # new SwiftUI views/view models
+    Insights/                     # new SwiftUI views/view models
+    TransactionFilters/           # optional hosted SwiftUI filter sheet
+  App/                            # app environment, dependency composition
+  Domain/
+    Models/                       # WalletSnapshot, LedgerEntry, Money, Currency
+    Ledger/                       # validation, aggregation and reconciliation
+    Repositories/                 # narrow repository protocols
+  Data/
+    Persistence/                  # container access, migration and store recovery
+    Repositories/                 # Core Data implementations
+    Mappers/                      # managed objects <-> value types
+  Services/                       # FX (manual first), export, settings, media
+  DesignSystem/                   # tokens, SwiftUI components and UIKit adapters
+  Resources/                      # Localizable.xcstrings and bundled fixtures if needed
+TralletTests/                     # proposed unit/integration test target
+TralletUITests/                   # proposed UI test target
+.github/workflows/                # proposed CI
+AGENTS.md ... MEMORY.md           # root project governance
+```
+
+Keep storyboards, IBOutlet/IBAction references and reuse IDs valid. Add new source/resource files to the target and inspect project-file diffs. Avoid moving asset catalogs until their usages are audited.
+
+## 4. Current persistence schema (v1 legacy)
+
+Exact persisted identifiers from the existing model, grouped for readability.
+
+| Entity | Attributes / relationships | Type |
+|---|---|---|
+| Wallet | walletName, walletBaseCurrency, walletThumb | String |
+| Wallet | walletCreationDate | Date |
+| Wallet | walletBaseBalance | Double |
+| Wallet | walletCashTotalExpense, walletCashTotalIncome, walletOriginConvertionCash, conversionRate, walletCreditCardExpense, walletCreditCardLimit | optional Double (scalar generated accessors) |
+| Wallet | walletOriginCurrency, walletCreditCardCurrency | optional String |
+| Wallet | walletThumbBG | Transformable |
+| Transaction | transAmount | Double |
+| Transaction | transCategory, transType | String |
+| Transaction | transDateTime | optional Date |
+| Transaction | transNotes, transPaymentMethod, transLocationKeyword | optional String |
+| Transaction | transAttachments, transLocationItem | optional Transformable |
+| Transaction | parentWallet | to-one Wallet, Nullify, no inverse in model |
+
+Legacy string enums are `Income`, `Expense`, `Cash`, `Credit Card`; income category `Opening Balance` is created automatically. Existing income writes usually omit payment method. No standalone profile entity exists. Do not remove legacy fields in the first migration.
+
+## 5. Proposed versioned schema (logical contract)
+
+Implement these as additive fields to existing entities where practical, then populate through an explicit, tested migration/backfill. Use a new model version, preserve the original version and configure the current model. Field naming may adapt to Core Data conventions, but document any deviation. Requiredness below describes validated post-migration data, not necessarily first-stage model optionality.
+
+| Entity | Field | Type / rule |
+|---|---|---|
+| Wallet | id | UUID, stable unique, backfilled once |
+| Wallet | walletName, walletBaseCurrency, walletCreationDate | existing fields retained; name trimmed/nonempty, currency ISO 4217 |
+| Wallet | currencyScale | Int16, immutable fraction digits (e.g. JPY 0, USD 2, KWD 3) |
+| Wallet | updatedAt, archivedAt | Date; archivedAt optional |
+| Wallet | budgetMinor | Int64 optional (Core Data NSNumber accessor or explicit presence); >0 when set |
+| Wallet | homeCurrencyCode, homeCurrencyScale | optional String / Int16; both present or both absent |
+| Wallet | defaultHomeRate, defaultRateAt, defaultRateSource | Decimal / Date / String optional; home units per trip unit, manual or approved provider |
+| Wallet | cardLimitMinor, cardLimitCurrencyCode | optional Int64 / String; limit informational, scale from stored currency metadata |
+| Wallet | transactions | to-many Transaction, inverse parentWallet, Cascade |
+| Transaction | id | UUID, stable unique |
+| Transaction | parentWallet | required to-one Wallet after backfill, inverse transactions; Nullify from transaction side |
+| Transaction | kind | String enum: openingBalance, topUp, expense |
+| Transaction | amountMinor, currencyCode, currencyScale | Int64 >=0 (expense/topUp >0), String, Int16; match parent wallet |
+| Transaction | paymentMethod | String enum cash/card; nil for funding (funding always cash) |
+| Transaction | transCategory, transDateTime, transNotes | reuse legacy columns; date required for new records (legacy unknown dates preserved), notes optional |
+| Transaction | createdAt, updatedAt | Date; optional for unresolved legacy records, required for new records; backfill creation timestamp from known transaction date where possible |
+| Transaction | homeCurrencyCode, homeCurrencyScale, homeRate, homeRateAt, homeRateSource, homeAmountMinor | optional snapshot fields; either valid complete snapshot or no conversion |
+| Transaction | locationName, latitude, longitude | optional String / Double / Double; coordinate pair present together and valid, not money |
+| Transaction | attachments | to-many Attachment, Cascade; preserve legacy transformable until verified migration |
+| Attachment | id, transaction, content, mimeType, createdAt | UUID, inverse required to-one Transaction (Nullify), Binary Data with external storage allowed, String, Date |
+
+Retain legacy thumbnail text and transformable color until safe conversion is independently approved. Store attachment data in Core Data Binary Data (external storage allowed), use bounded decoded images/thumbnails, and migrate without degrading existing originals. For new receipts, proposed limit: 5 images per transaction, 5 MB encoded each; downsample or explain why a file exceeds the limit. Never truncate old attachments during migration.
+
+`ProfileSettings` is a value type persisted in UserDefaults: optional display name, home currency code (`homeCurrency` legacy key retained or migrated), appearance enum `system/light/dark`. No password or real account. App reset removes all wallet/transaction/attachment records and app-owned preferences; use one safe store operation, handle failure and restore defaults only on success. Do not promise erasure of copies already exported or held in OS backups.
+
+## 6. Money, ledger and conversion rules
+
+- `Money` stores `Int64 minorUnits`, currency code and scale. Parse locale-aware input via Decimal; reject unsupported currency, excessive fractional digits, invalid/negative amounts and integer overflow. Round calculated conversions using a documented midpoint policy (proposed bankers rounding) exactly once at target currency precision; do not round original input silently. Never use Double for money after migration except compatibility adapters. Decimal exchange rates must be positive, finite and representable; same-currency rate = 1.
+- One wallet has one accounting currency. All entries, including card expenses, are normalized by entering amounts in this currency. No third-currency tender in v1. Home equivalent is optional; snapshot a rate per new expense or funding entry when available. The rate is home currency units per accounting unit. Example: 100 USD at 16,000 IDR/USD = 1,600,000 IDR. Preserve the original snapshot when editing amount; recompute home amount using that rate. Changing rate requires explicit user action. Do not sum different home currencies; suppress a complete home total if any expense lacks a comparable snapshot, or label the subtotal and coverage clearly.
+- Use checked addition/subtraction and Decimal conversions. A single protected opening balance (zero allowed) per wallet. Top-ups and opening balance are cash funding, not spending. Cash income is not revenue. No card top-up. Negative cash balance and budget overruns are valid recorded states with warning, not validation failures.
+- Cash available = opening balance + top-ups - cash expenses. Card spend = sum of card expenses. Total trip spend = cash expenses + card expenses. Budget remaining = budget - total trip spend. Card limit remaining = comparable same-currency limit - card spend; otherwise display reference only. A missing budget/rate/limit is absent, not zero.
+- Never independently increment legacy cached totals for an edit/delete. Authoritative values derive from the ledger. During coexistence, recompute compatibility cache fields within the same save, with a tested mapping of legacy cash vs card totals. Prefer direct repository aggregation later.
+- Protect against rapid repeated save actions. Use stable draft operation identity, disable Save while in flight, and retry the same operation without duplicate creation after an ambiguous result.
+- Archived wallets are read-only until restored. Delete by persistent ID and use explicit inverse/cascade after migration; before migration use a wallet object-ID predicate and transaction-specific deletion. Do not delete by name. Confirm and test cascade; never remove records from other wallets.
+
+### Worked example
+
+USD wallet: opening $500, top-up $100, cash expense $75, card expense $50, budget $400. Cash available $525; card spend $50; total spend $125; remaining budget $275. Edit cash expense to $80: $520 cash, $130 spend, $270 budget remaining. Delete the card expense: $80 spend, $320 remaining. No double-counting funding.
+
+## 7. Migration and recovery
+
+1. Add regression fixtures for real schema shapes using synthetic data, including duplicate names, missing dates, mismatched legacy totals, both currency fields and attachments. Use temporary SQLite stores, not only in-memory.
+2. Preserve the legacy model and create an additive model version. Test lightweight inference; use explicit migration where relationship/transformable changes require it. Backfill stable UUIDs and new optional columns idempotently. Do not make new fields required until every valid row has been mapped.
+3. Convert legacy Double using a documented Decimal-from-text strategy and currency scale; report material precision loss. Map legacy type/method strings exactly. Inspect missing/unknown values and inconsistencies; never infer card denomination from a card limit or fabricate opening amounts, rate timestamps, dates or locations. Missing dates may be displayed as Unknown date for legacy records; new writes require dates. If migration cannot establish a trustworthy ledger, preserve the original store and enter a recoverable read-only state, with a sanitized diagnostic and retry path.
+4. Compare pre/post counts, per-wallet amounts, attachment readability, relationships, and derived vs stored legacy totals. A known cache mismatch can be recomputed only from unambiguous transactions; document the reconciliation in tests. If source ledger is ambiguous, block mutation and ask for maintainer-approved repair logic. Do not silently discard history.
+5. Back up a consistent store (including SQLite sidecars where applicable, via supported Core Data store APIs, not a live file copy) before any irreversible migration; protect backups as private data and clean temporary copies after successful verification. On failure do not replace, delete or reseed user data. Show safe recovery state instead of crashing.
+6. Roll out with both UIKit and SwiftUI using the same repository. Remove legacy fields/helpers only in a later approved migration with upgrade and rollback strategy.
+
+## 8. Data flow and interoperability
+
+```mermaid
+flowchart TD
+    A[AppDelegate / SceneDelegate] --> B[App environment and persistent container]
+    B --> C[SwiftUI TabContainerView]
+    C --> D[UIKit wallet navigation wrapper]
+    C --> E[SwiftUI Profile]
+    D --> F[Existing UIKit screens]
+    D --> G[Hosted SwiftUI Budget / Insights / Filters]
+    E --> H[Settings service]
+    F --> I[Shared ledger / repository adapter]
+    G --> J[SwiftUI view model]
+    J --> I
+    I --> K[Domain validation and calculations]
+    I --> L[Core Data repository]
+    L --> M[(Local Core Data store)]
+    L --> N[Immutable snapshots / changes]
+    N --> F
+    N --> J
+    J --> O[Export service]
+    F --> P[Optional media / location services]
+```
+
+Mutation sequence: screen creates a draft -> shared service validates -> repository performs changes on its context queue -> reconcile derived compatibility fields -> save once -> return value snapshot or typed error -> refresh observers after successful save. On failure roll back and retain draft; no success animation or stale totals. Use an injected repository shared by existing CoreDataHelper facade and new view models. Define context merge strategy explicitly (`automaticallyMergesChangesFromParent` where applicable) and observe committed changes for refresh; avoid duplicate arrays as source of truth. Keep UI on main actor. Core Data objects stay within the owning context; transfer UUIDs/object IDs or immutable snapshots.
+
+Reads use predicates by wallet ID, stable sorting by transaction date (nil handled explicitly), then creation time and UUID. Group dates in the current display timezone using Calendar; do not group by formatted strings. Use indexed attributes/fetch limits where measurement warrants. No network calls from a cell or SwiftUI body. FX refresh is optional, disabled until approved, injected and mockable. Location/manual fallback remains independent of financial saves.
+
+## 9. Security, reliability and validation
+
+Use app sandbox and appropriate iOS file protection; confirm store and attachments accessibility after device unlock. Avoid private details in OSLog, crash reports, preview fixtures or CI. No private API credentials in a distributed binary; audit legacy FX source and rotate exposed credentials if present. Use native photo picker without broad library access where possible. Request camera/location only when needed and retain manual alternatives. Review actual Info.plist usage descriptions and privacy manifest requirements for the shipped target. No unapproved data egress.
+
+Tests: pure ledger/rounding; repository CRUD, atomic rollback, duplicate submissions, archived-wallet guards, deletion isolation, migration and relaunch with SQLite; CSV escaping/formula defense; profile defaults; UI smoke and permission refusal, offline, large text, dark mode. Use mock services and synthetic data. CI uses a macOS runner and a discovered simulator, a shared scheme, and no secrets for simulator tests. Build/archive on the actual Xcode toolchain. Document checks and evidence in TASKS/MEMORY.

@@ -45,7 +45,28 @@
 		D5CCAF61264E6DF100002F9D /* AnnotationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = D5CCAF60264E6DF100002F9D /* AnnotationView.xib */; };
 		D5DC6B7D26422FC300414B30 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D5DC6B7C26422FC300414B30 /* Launch Screen.storyboard */; };
 		D5DC6B7F2642305300414B30 /* OrangeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5DC6B7E2642305300414B30 /* OrangeTextField.swift */; };
+		A10000000000000000000041 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000031 /* TestSupport.swift */; };
+		A10000000000000000000042 /* CoreDataHelperTransactionUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */; };
+		A10000000000000000000043 /* PersistenceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000033 /* PersistenceIntegrationTests.swift */; };
+		A20000000000000000000041 /* TransactionEditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000031 /* TransactionEditUITests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A10000000000000000000071 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D529A75126391F93009D118A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D529A75826391F93009D118A;
+			remoteInfo = Trallet;
+		};
+		A20000000000000000000071 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D529A75126391F93009D118A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D529A75826391F93009D118A;
+			remoteInfo = Trallet;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		4F3F183330A1AAB900E2EE64 /* TabContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabContainerView.swift; sourceTree = "<group>"; };
@@ -88,10 +109,30 @@
 		D5CCAF60264E6DF100002F9D /* AnnotationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AnnotationView.xib; sourceTree = "<group>"; };
 		D5DC6B7C26422FC300414B30 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		D5DC6B7E2642305300414B30 /* OrangeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrangeTextField.swift; sourceTree = "<group>"; };
+		A10000000000000000000010 /* TralletTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TralletTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000031 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataHelperTransactionUpdateTests.swift; sourceTree = "<group>"; };
+		A10000000000000000000033 /* PersistenceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceIntegrationTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* TralletUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TralletUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000031 /* TransactionEditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEditUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		D529A75626391F93009D118A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000061 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A20000000000000000000061 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -121,6 +162,8 @@
 			isa = PBXGroup;
 			children = (
 				D529A75B26391F93009D118A /* Trallet */,
+				A10000000000000000000020 /* TralletTests */,
+				A20000000000000000000020 /* TralletUITests */,
 				D529A75A26391F93009D118A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -129,6 +172,8 @@
 			isa = PBXGroup;
 			children = (
 				D529A75926391F93009D118A /* Trallet.app */,
+				A10000000000000000000010 /* TralletTests.xctest */,
+				A20000000000000000000010 /* TralletUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -259,6 +304,24 @@
 			path = TableView;
 			sourceTree = "<group>";
 		};
+		A10000000000000000000020 /* TralletTests */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000031 /* TestSupport.swift */,
+				A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */,
+				A10000000000000000000033 /* PersistenceIntegrationTests.swift */,
+			);
+			path = TralletTests;
+			sourceTree = "<group>";
+		};
+		A20000000000000000000020 /* TralletUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000031 /* TransactionEditUITests.swift */,
+			);
+			path = TralletUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -279,6 +342,42 @@
 			productReference = D529A75926391F93009D118A /* Trallet.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A10000000000000000000050 /* TralletTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000090 /* Build configuration list for PBXNativeTarget "TralletTests" */;
+			buildPhases = (
+				A10000000000000000000060 /* Sources */,
+				A10000000000000000000061 /* Frameworks */,
+				A10000000000000000000062 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A10000000000000000000070 /* PBXTargetDependency */,
+			);
+			name = TralletTests;
+			productName = TralletTests;
+			productReference = A10000000000000000000010 /* TralletTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A20000000000000000000050 /* TralletUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A20000000000000000000090 /* Build configuration list for PBXNativeTarget "TralletUITests" */;
+			buildPhases = (
+				A20000000000000000000060 /* Sources */,
+				A20000000000000000000061 /* Frameworks */,
+				A20000000000000000000062 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A20000000000000000000070 /* PBXTargetDependency */,
+			);
+			name = TralletUITests;
+			productName = TralletUITests;
+			productReference = A20000000000000000000010 /* TralletUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -290,6 +389,14 @@
 				TargetAttributes = {
 					D529A75826391F93009D118A = {
 						CreatedOnToolsVersion = 12.4;
+					};
+					A10000000000000000000050 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = D529A75826391F93009D118A;
+					};
+					A20000000000000000000050 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = D529A75826391F93009D118A;
 					};
 				};
 			};
@@ -307,6 +414,8 @@
 			projectRoot = "";
 			targets = (
 				D529A75826391F93009D118A /* Trallet */,
+				A10000000000000000000050 /* TralletTests */,
+				A20000000000000000000050 /* TralletUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -323,6 +432,20 @@
 				D5358A5D263EA10000332F7A /* TransactionHistoryHeader.xib in Resources */,
 				D5358A5B263E6AC300332F7A /* TransactionHistoryCell.xib in Resources */,
 				D5DC6B7D26422FC300414B30 /* Launch Screen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000062 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A20000000000000000000062 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -367,7 +490,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000060 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000041 /* TestSupport.swift in Sources */,
+				A10000000000000000000042 /* CoreDataHelperTransactionUpdateTests.swift in Sources */,
+				A10000000000000000000043 /* PersistenceIntegrationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A20000000000000000000060 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000000000000000000041 /* TransactionEditUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A10000000000000000000070 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D529A75826391F93009D118A /* Trallet */;
+			targetProxy = A10000000000000000000071 /* PBXContainerItemProxy */;
+		};
+		A20000000000000000000070 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D529A75826391F93009D118A /* Trallet */;
+			targetProxy = A20000000000000000000071 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		D529A76226391F93009D118A /* Main.storyboard */ = {
@@ -541,6 +695,72 @@
 			};
 			name = Release;
 		};
+		A10000000000000000000080 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nkwxn.TralletTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Trallet.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Trallet";
+			};
+			name = Debug;
+		};
+		A10000000000000000000081 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nkwxn.TralletTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Trallet.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Trallet";
+			};
+			name = Release;
+		};
+		A20000000000000000000080 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nkwxn.TralletUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Trallet;
+			};
+			name = Debug;
+		};
+		A20000000000000000000081 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nkwxn.TralletUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Trallet;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -558,6 +778,24 @@
 			buildConfigurations = (
 				D529A77126391F95009D118A /* Debug */,
 				D529A77226391F95009D118A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000090 /* Build configuration list for PBXNativeTarget "TralletTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000080 /* Debug */,
+				A10000000000000000000081 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A20000000000000000000090 /* Build configuration list for PBXNativeTarget "TralletUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A20000000000000000000080 /* Debug */,
+				A20000000000000000000081 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

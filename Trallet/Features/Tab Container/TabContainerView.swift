@@ -22,6 +22,11 @@ struct TabContainerView: View {
                         .toolbarBackground(backgroundColor, for: .tabBar)
                         .toolbarBackground(.visible, for: .tabBar)
                 }
+                Tab("Analysis", systemImage: "chart.line.uptrend.xyaxis") {
+                    Text("Feature under development")
+                        .toolbarBackground(backgroundColor, for: .tabBar)
+                        .toolbarBackground(.visible, for: .tabBar)
+                }
                 Tab("Profile", systemImage: "person.fill") {
                     Text("Feature under development")
                         .toolbarBackground(backgroundColor, for: .tabBar)
