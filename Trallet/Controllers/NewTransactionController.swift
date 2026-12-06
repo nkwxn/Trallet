@@ -209,6 +209,7 @@ class NewTransactionController: UITableViewController {
             
             // Configure the cell...
             cell.textLabel?.text = "Category"
+            cell.accessibilityIdentifier = "TransactionCategoryRow"
             if let type = self.type,
                let cat = self.category {
                 cell.detailTextLabel?.text = "\(type.rawValue): \(cat)"
@@ -223,6 +224,7 @@ class NewTransactionController: UITableViewController {
             cell.category = .dateTimeTransaction
             cell.pickerDelegate = self
             cell.datePicker.date = dateTime
+            cell.accessibilityIdentifier = "TransactionDateRow"
             
             return cell
         case 2:
@@ -230,6 +232,7 @@ class NewTransactionController: UITableViewController {
             
             // Configure the cell...
             cell.textLabel?.text = "Location"
+            cell.accessibilityIdentifier = "TransactionLocationRow"
             if let locationItem = self.locationItem {
                 cell.detailTextLabel?.text = locationItem.name
             }
@@ -252,6 +255,7 @@ class NewTransactionController: UITableViewController {
             
             // Configure the cell...
             cell.textLabel?.text = "Payment Method"
+            cell.accessibilityIdentifier = "TransactionPaymentMethodRow"
             
             if let trx = transTBU {
                 cell.detailTextLabel?.text = trx.transPaymentMethod
@@ -263,6 +267,7 @@ class NewTransactionController: UITableViewController {
             
             // Configure the cell...
             cell.delegate = self
+            cell.txtNotes.accessibilityIdentifier = "TransactionNotesField"
             
             if let notes = notes {
                 cell.txtNotes.text = notes

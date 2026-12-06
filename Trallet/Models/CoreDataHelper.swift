@@ -98,8 +98,15 @@ class CoreDataHelper {
     }
     
     // MARK: - UPDATE Methods for Wallet
-    func updateWalletInfo() {
-        
+    /// Updates wallet metadata (name and thumbnail) in one save, identified by
+    /// the managed object itself. Returns false and rolls back on save failure.
+    /// Balances and currencies are intentionally not touched here.
+    @discardableResult
+    func updateWalletInfo(_ wallet: Wallet, name: String, thumbText: String, thumbBackground: UIColor) -> Bool {
+        wallet.walletName = name
+        wallet.walletThumb = thumbText
+        wallet.walletThumbBG = thumbBackground
+        return save()
     }
     
     // MARK: - DELETE Methods for Wallet

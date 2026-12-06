@@ -27,6 +27,7 @@ class TripWallets: UITableViewController {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         self.navigationItem.leftBarButtonItem = self.editButtonItem
+        navigationItem.rightBarButtonItem?.accessibilityIdentifier = "AddWalletButton"
         tableView.accessibilityIdentifier = "WalletList"
     }
     

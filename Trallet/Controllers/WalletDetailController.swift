@@ -30,6 +30,8 @@ class WalletDetailController: UITableViewController {
         nf.maximumFractionDigits = 2
         
         tableView.accessibilityIdentifier = "TransactionHistory"
+        navigationItem.rightBarButtonItems?.first?.accessibilityIdentifier = "AddTransactionButton"
+        navigationItem.rightBarButtonItems?.last?.accessibilityIdentifier = "EditWalletButton"
         
         registerViewsToTableView()
     }
@@ -190,6 +192,10 @@ class WalletDetailController: UITableViewController {
             // ini buat nge nil
             newWallet.walletCollections = nil
             newWallet.cdHelper = self.cdHelper
+            // Pass the wallet being edited so the shared form can pre-fill
+            // name/thumbnail, and a delegate to refresh this screen on save.
+            newWallet.editWallet = self.cdWallet
+            newWallet.prevDelegate = self
         }
     }
     

@@ -104,6 +104,9 @@ class WalletStatusCell: UITableViewCell {
         cardBackground.layer.cornerRadius = 8.0
         cardBackground.layer.masksToBounds = true;
         baseCurrencyBalanceLabel.accessibilityIdentifier = "WalletStatusBalance"
+        totalIncomeLabel.accessibilityIdentifier = "WalletStatusTotalIncome"
+        totalExpenseLabel.accessibilityIdentifier = "WalletStatusTotalExpense"
+        homeCurrencyBalanceLabel.accessibilityIdentifier = "WalletStatusHomeAmount"
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

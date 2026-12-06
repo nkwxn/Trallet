@@ -74,15 +74,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     #if DEBUG
     private func seedUITestData(in container: NSPersistentContainer) {
-        guard ProcessInfo.processInfo.arguments.contains("-uitest-seed") else { return }
+        let arguments = ProcessInfo.processInfo.arguments
+        let seedBasic = arguments.contains("-uitest-seed")
+        let seedAudit = arguments.contains("-uitest-seed-audit")
+        guard seedBasic || seedAudit else { return }
         let context = container.viewContext
         let walletRequest = NSFetchRequest<Wallet>(entityName: "Wallet")
         guard let walletCount = try? context.count(for: walletRequest), walletCount == 0 else { return }
         
         let helper = CoreDataHelper(context: context)
-        helper.createNewWallet(thumbBackground: .systemOrange, thumbText: "UI", name: "UITest Trip", baseCurrency: "USD", baseCash: 500)
-        guard let wallet = helper.walletsArray.last else { return }
-        helper.createTransaction(wallet, for: .expense, category: "Food", date: Date(timeIntervalSince1970: 1_700_000_000), amount: 25, paymentMethod: .cash)
+        if seedBasic {
+            helper.createNewWallet(thumbBackground: .systemOrange, thumbText: "UI", name: "UITest Trip", baseCurrency: "USD", baseCash: 500)
+            guard let wallet = helper.walletsArray.last else { return }
+            helper.createTransaction(wallet, for: .expense, category: "Food", date: Date(timeIntervalSince1970: 1_700_000_000), amount: 25, paymentMethod: .cash)
+        }
+        if seedAudit {
+            helper.createNewWallet(thumbBackground: .systemOrange, thumbText: "AU", name: "Audit Trip", baseCurrency: "USD", baseCash: 500)
+            guard let wallet = helper.walletsArray.last else { return }
+            helper.createTransaction(wallet, for: .expense, category: "Food", date: Date(timeIntervalSince1970: 1_700_000_000), amount: 25, paymentMethod: .cash)
+            helper.createTransaction(wallet, for: .expense, category: "Transport", date: Date(timeIntervalSince1970: 1_700_086_400), amount: 10, paymentMethod: .cash)
+            helper.createTransaction(wallet, for: .income, category: "Top up", date: Date(timeIntervalSince1970: 1_700_086_400), amount: 100, paymentMethod: .cash)
+        }
     }
     #endif
 

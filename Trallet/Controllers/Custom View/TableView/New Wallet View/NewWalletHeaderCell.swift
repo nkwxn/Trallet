@@ -37,12 +37,15 @@ class NewWalletHeaderCell: UITableViewCell {
 
 extension NewWalletHeaderCell: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        headerDelegate?.passWalletName(walletName: "\(textField.text!)\(string)")
+        // Predict the post-edit text with the delegate's range so deletions
+        // and replacements keep the stored name in sync with the field.
+        let updatedText = ((textField.text ?? "") as NSString).replacingCharacters(in: range, with: string)
+        headerDelegate?.passWalletName(walletName: updatedText)
         return true
     }
     func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason) {
         print("Ended editing. Text captured: \(textField.text!)")
-        headerDelegate?.passWalletName(walletName: "\(textField.text!)")
+        headerDelegate?.passWalletName(walletName: textField.text)
     }
 }
 

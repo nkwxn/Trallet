@@ -81,25 +81,61 @@ class WalletThumbnailController: UIViewController {
     }
 }
 
+/// Pure validation for the wallet icon text field: the icon is either exactly
+/// one emoji or up to two non-emoji characters, never a mix. Kept free of
+/// UIKit input state so the rule is unit testable.
+enum WalletIconInput {
+    
+    /// Returns the text the field should end up with when `replacement` is
+    /// applied at `range`, or `nil` when the edit must be rejected.
+    ///
+    /// A valid new icon typed while an emoji icon is already set replaces the
+    /// old one. That keeps the legacy "swap the icon" intent of the previous
+    /// `removeLast()` strip, which corrupted UIKit's pending edit by mutating
+    /// `textField.text` mid-callback (the stale UTF-16 `range` no longer matched
+    /// the mutated string, so emoji input was dropped).
+    static func acceptedIcon(currentText: String, range: NSRange, replacement: String) -> String? {
+        let updatedText = (currentText as NSString).replacingCharacters(in: range, with: replacement)
+        if isValidIcon(updatedText) {
+            return updatedText
+        }
+        if currentText.containsEmoji, isValidIcon(replacement) {
+            return replacement
+        }
+        return nil
+    }
+    
+    static func isValidIcon(_ text: String) -> Bool {
+        if text.isEmpty {
+            return true
+        }
+        if text.containsEmoji {
+            return text.isSingleEmoji
+        }
+        return text.count <= 2
+    }
+}
+
 extension WalletThumbnailController: UITextFieldDelegate {
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        if let text = textField.text {
-            if text.containsEmoji {
-                var textV = text
-                textV.removeLast()
-                textField.text = textV
-            }
+        let currentText = textField.text ?? ""
+        guard let acceptedIcon = WalletIconInput.acceptedIcon(currentText: currentText, range: range, replacement: string) else {
+            return false
         }
         
-        let limit: Int = textField.text?.isSingleEmoji ?? false ? 1 : 2
-        return self.textLimit(existingText: textField.text, newText: string, limit: limit)
-    }
-    
-    private func textLimit(existingText: String?, newText: String, limit: Int) -> Bool {
-        let text = existingText ?? ""
-        let isAtLimit = text.count + newText.count <= limit
-        return isAtLimit
+        let updatedText = (currentText as NSString).replacingCharacters(in: range, with: string)
+        if acceptedIcon == updatedText {
+            // Let UIKit apply the edit itself. Never mutate `textField.text`
+            // while returning true: UIKit would replay the pending edit at the
+            // original UTF-16 range against the mutated string and drop it.
+            return true
+        }
+        
+        // Replacement semantics (new icon swapped for the old one): cancel
+        // UIKit's pending edit and assign the accepted icon directly.
+        textField.text = acceptedIcon
+        return false
     }
 }
 

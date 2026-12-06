@@ -11,6 +11,11 @@ class NewWalletController: UITableViewController {
     var walletCollections: TripWallets!
     var cdHelper: CoreDataHelper!
     
+    // Edit mode: when set, this screen updates the existing wallet's name and
+    // thumbnail instead of creating a new wallet.
+    var editWallet: Wallet?
+    var prevDelegate: PreviousPageDelegate?
+    
     @IBOutlet weak var btnDone: UIBarButtonItem!
     
     var goingOverseas: Bool = false
@@ -36,14 +41,21 @@ class NewWalletController: UITableViewController {
 
         // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
         // self.navigationItem.rightBarButtonItem = self.editButtonItem
-    }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
         
-        thumbBG = #colorLiteral(red: 0.5882352941, green: 0.6078431373, blue: 0.6470588235, alpha: 1)
-        thumbTxt = ""
-        tableView.reloadData()
+        // Seed the form state once. This must not run in viewDidAppear:
+        // re-appearing (e.g. after the icon picker is dismissed) would wipe the
+        // chosen thumbnail and any pre-filled edit values.
+        if let editWallet = editWallet {
+            walletName = editWallet.walletName
+            thumbTxt = editWallet.walletThumb
+            thumbBG = editWallet.walletThumbBG as? UIColor
+        }
+        if thumbBG == nil {
+            thumbBG = #colorLiteral(red: 0.5882352941, green: 0.6078431373, blue: 0.6470588235, alpha: 1)
+        }
+        if thumbTxt == nil {
+            thumbTxt = ""
+        }
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -54,6 +66,25 @@ class NewWalletController: UITableViewController {
     // MARK: - Bar Button Pressed
     @IBAction func barButtonPressed(_ sender: UIBarButtonItem) {
         if sender.isEqual(self.btnDone) {
+            if let editWallet = editWallet {
+                // Update mode: only the wallet name and thumbnail are editable
+                // on this shared screen; balances/currencies stay untouched.
+                if let thumbBG = thumbBG,
+                   let thumbTxt = thumbTxt,
+                   let walletName = walletName {
+                    if self.cdHelper.updateWalletInfo(editWallet, name: walletName, thumbText: thumbTxt, thumbBackground: thumbBG) {
+                        self.dismiss(animated: true) {
+                            self.prevDelegate?.reloadTable()
+                        }
+                    } else {
+                        showAlert(title: "Unable to update wallet")
+                    }
+                } else {
+                    showAlert(title: "Unable to update wallet")
+                }
+                return
+            }
+            
             // Unwrapping the optional value
             if let thumbBG = thumbBG,
                let thumbTxt = thumbTxt,
@@ -82,8 +113,8 @@ class NewWalletController: UITableViewController {
         }
     }
 
-    func showAlert() {
-        let alertView = UIAlertController(title: "Unable to create new wallet", message: "Please check all of the required fields", preferredStyle: .alert)
+    func showAlert(title: String = "Unable to create new wallet", message: String = "Please check all of the required fields") {
+        let alertView = UIAlertController(title: title, message: message, preferredStyle: .alert)
         alertView.addAction(UIAlertAction(title: "Okay", style: .default))
         self.present(alertView, animated: true)
     }
@@ -103,6 +134,14 @@ class NewWalletController: UITableViewController {
             // Configure the cell...
             cell.newWalletView = self
             cell.headerDelegate = self
+            // Populate the shared form from its current state (seeded from the
+            // edited wallet in update mode) so name/emoji are always visible.
+            cell.tfWalletName.text = walletName
+            cell.lblThumbnail.text = thumbTxt
+            cell.bgThumbnail.backgroundColor = thumbBG
+            cell.accessibilityIdentifier = "NewWalletHeader"
+            cell.tfWalletName.accessibilityIdentifier = "WalletNameField"
+            cell.lblThumbnail.accessibilityIdentifier = "WalletThumbnailText"
 
             return cell
         case 1:
@@ -111,6 +150,7 @@ class NewWalletController: UITableViewController {
             // Configure the cell...
             cell.switchEnum = .goingOverseas
             cell.newWalletView = self
+            cell.switchConfig.accessibilityIdentifier = "GoingOverseasSwitch"
             return cell
         case 2:
             let cell = tableView.dequeueReusableCell(withIdentifier: "CurrencyAmountInput", for: indexPath) as! AmountMoneyCell
@@ -118,6 +158,9 @@ class NewWalletController: UITableViewController {
             // Configure the cell...
             cell.enumWallet = .cash
             cell.amountDelegate = self
+            cell.accessibilityIdentifier = "WalletCashSection"
+            cell.tfAmount.accessibilityIdentifier = "WalletCashAmountField"
+            cell.tfCurrency.accessibilityIdentifier = "WalletCashCurrencyField"
 
             return cell
         case 3:
@@ -130,7 +173,12 @@ class NewWalletController: UITableViewController {
 
             // Configure the cell...
             cell.conversionDelegate = self
-            
+            cell.accessibilityIdentifier = "WalletConversionSection"
+            cell.originCurencyTF.accessibilityIdentifier = "WalletOriginCurrencyField"
+            cell.targetCurrencyTF.accessibilityIdentifier = "WalletTargetCurrencyField"
+            cell.originAmountTF.accessibilityIdentifier = "WalletOriginAmountField"
+            cell.targetAmountTF.accessibilityIdentifier = "WalletTargetAmountField"
+
             return cell
         case 5:
             let cell = tableView.dequeueReusableCell(withIdentifier: "SwitchRow", for: indexPath) as! SwitchCell
@@ -138,6 +186,7 @@ class NewWalletController: UITableViewController {
             // Configure the cell...
             cell.switchEnum = .planUseCC
             cell.newWalletView = self
+            cell.switchConfig.accessibilityIdentifier = "PlanCreditCardSwitch"
             return cell
         case 6:
             let cell = tableView.dequeueReusableCell(withIdentifier: "CurrencyAmountInput", for: indexPath) as! AmountMoneyCell
@@ -145,6 +194,9 @@ class NewWalletController: UITableViewController {
             // Configure the cell...
             cell.enumWallet = .cc
             cell.amountDelegate = self
+            cell.accessibilityIdentifier = "WalletCCSection"
+            cell.tfAmount.accessibilityIdentifier = "WalletCCLimitField"
+            cell.tfCurrency.accessibilityIdentifier = "WalletCCCurrencyField"
 
             return cell
         default:
@@ -203,20 +255,27 @@ class NewWalletController: UITableViewController {
         case "changeImage":
             let dest = segue.destination as! UINavigationController
             let thumb = dest.viewControllers[0] as! WalletThumbnailController
-            let firstRow = self.tableView.visibleCells[0] as! NewWalletHeaderCell
             thumb.newWalletView = self
-            thumb.bgColor = firstRow.bgThumbnail.backgroundColor
-            thumb.thumb = firstRow.lblThumbnail.text
+            thumb.bgColor = thumbBG
+            thumb.thumb = thumbTxt ?? ""
         default:
             print("Segue not identified")
         }
     }
     
     func changeThumb(thumb: String, bg: UIColor) {
-        let firstRow = self.tableView.visibleCells[0] as! NewWalletHeaderCell
-        
-        firstRow.bgThumbnail.backgroundColor = bg
-        firstRow.lblThumbnail.text = thumb
+        thumbTxt = thumb
+        thumbBG = bg
+        // Update the header only when it is on screen; the cell is repopulated
+        // from the state above in cellForRowAt after any reload.
+        if let firstRow = headerCell() {
+            firstRow.bgThumbnail.backgroundColor = bg
+            firstRow.lblThumbnail.text = thumb
+        }
+    }
+    
+    private func headerCell() -> NewWalletHeaderCell? {
+        return tableView.cellForRow(at: IndexPath(row: 0, section: 0)) as? NewWalletHeaderCell
     }
 
 }

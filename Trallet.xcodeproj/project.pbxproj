@@ -17,6 +17,7 @@
 		D529A76426391F93009D118A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D529A76226391F93009D118A /* Main.storyboard */; };
 		D529A76726391F93009D118A /* Trallet.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = D529A76526391F93009D118A /* Trallet.xcdatamodeld */; };
 		D529A76926391F95009D118A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D529A76826391F95009D118A /* Assets.xcassets */; };
+		A50000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A50000000000000000000010 /* PrivacyInfo.xcprivacy */; };
 		D530CC392649601100A0F6AF /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D530CC382649601100A0F6AF /* LocationManager.swift */; };
 		D5358A56263DA21800332F7A /* JSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5358A55263DA21800332F7A /* JSONModel.swift */; };
 		D5358A5A263E6AC300332F7A /* TransactionHistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5358A58263E6AC300332F7A /* TransactionHistoryCell.swift */; };
@@ -49,6 +50,9 @@
 		A10000000000000000000042 /* CoreDataHelperTransactionUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */; };
 		A10000000000000000000043 /* PersistenceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000033 /* PersistenceIntegrationTests.swift */; };
 		A20000000000000000000041 /* TransactionEditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000031 /* TransactionEditUITests.swift */; };
+		A30000000000000000000041 /* LegacyFixturesAndModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000031 /* LegacyFixturesAndModelTests.swift */; };
+		A30000000000000000000042 /* WalletIconInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000032 /* WalletIconInputTests.swift */; };
+		A40000000000000000000041 /* LegacyFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000031 /* LegacyFlowUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,6 +85,7 @@
 		D529A76626391F93009D118A /* Trallet.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Trallet.xcdatamodel; sourceTree = "<group>"; };
 		D529A76826391F95009D118A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D529A76D26391F95009D118A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A50000000000000000000010 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		D530CC382649601100A0F6AF /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		D5358A55263DA21800332F7A /* JSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONModel.swift; sourceTree = "<group>"; };
 		D5358A58263E6AC300332F7A /* TransactionHistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionHistoryCell.swift; sourceTree = "<group>"; };
@@ -115,6 +120,9 @@
 		A10000000000000000000033 /* PersistenceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceIntegrationTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000010 /* TralletUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TralletUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000000000000000000031 /* TransactionEditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEditUITests.swift; sourceTree = "<group>"; };
+		A30000000000000000000031 /* LegacyFixturesAndModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFixturesAndModelTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000032 /* WalletIconInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletIconInputTests.swift; sourceTree = "<group>"; };
+		A40000000000000000000031 /* LegacyFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFlowUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -276,6 +284,7 @@
 				D529A75E26391F93009D118A /* SceneDelegate.swift */,
 				D529A76826391F95009D118A /* Assets.xcassets */,
 				D529A76D26391F95009D118A /* Info.plist */,
+				A50000000000000000000010 /* PrivacyInfo.xcprivacy */,
 			);
 			path = "Supporting Files";
 			sourceTree = "<group>";
@@ -310,6 +319,8 @@
 				A10000000000000000000031 /* TestSupport.swift */,
 				A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */,
 				A10000000000000000000033 /* PersistenceIntegrationTests.swift */,
+				A30000000000000000000031 /* LegacyFixturesAndModelTests.swift */,
+				A30000000000000000000032 /* WalletIconInputTests.swift */,
 			);
 			path = TralletTests;
 			sourceTree = "<group>";
@@ -318,6 +329,7 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000031 /* TransactionEditUITests.swift */,
+				A40000000000000000000031 /* LegacyFlowUITests.swift */,
 			);
 			path = TralletUITests;
 			sourceTree = "<group>";
@@ -432,6 +444,7 @@
 				D5358A5D263EA10000332F7A /* TransactionHistoryHeader.xib in Resources */,
 				D5358A5B263E6AC300332F7A /* TransactionHistoryCell.xib in Resources */,
 				D5DC6B7D26422FC300414B30 /* Launch Screen.storyboard in Resources */,
+				A50000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -497,6 +510,8 @@
 				A10000000000000000000041 /* TestSupport.swift in Sources */,
 				A10000000000000000000042 /* CoreDataHelperTransactionUpdateTests.swift in Sources */,
 				A10000000000000000000043 /* PersistenceIntegrationTests.swift in Sources */,
+				A30000000000000000000041 /* LegacyFixturesAndModelTests.swift in Sources */,
+				A30000000000000000000042 /* WalletIconInputTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -505,6 +520,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A20000000000000000000041 /* TransactionEditUITests.swift in Sources */,
+				A40000000000000000000041 /* LegacyFlowUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

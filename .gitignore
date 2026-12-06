@@ -79,4 +79,5 @@ fastlane/test_output
 iOSInjectionProject/
 .DS_Store
 *.xcscheme
+!Trallet.xcodeproj/xcshareddata/xcschemes/*.xcscheme
 .kilo/
