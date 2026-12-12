@@ -57,6 +57,14 @@
 		F1A000000000000000000011 /* MoneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A000000000000000000031 /* MoneyTests.swift */; };
 		F1A000000000000000000012 /* CurrencyMetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A000000000000000000032 /* CurrencyMetadataTests.swift */; };
 		A40000000000000000000041 /* LegacyFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000031 /* LegacyFlowUITests.swift */; };
+		F10000000000000000000002 /* TransactionKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* TransactionKind.swift */; };
+		F10000000000000000000003 /* ExchangeRateSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000021 /* ExchangeRateSnapshot.swift */; };
+		F10000000000000000000004 /* WalletSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000022 /* WalletSnapshot.swift */; };
+		F10000000000000000000005 /* LedgerCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000023 /* LedgerCalculator.swift */; };
+		F10000000000000000000006 /* TransactionGrouper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000024 /* TransactionGrouper.swift */; };
+		F10000000000000000000007 /* LedgerCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000025 /* LedgerCalculatorTests.swift */; };
+		F10000000000000000000008 /* ExchangeRateSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000026 /* ExchangeRateSnapshotTests.swift */; };
+		F10000000000000000000009 /* TransactionGrouperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000027 /* TransactionGrouperTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -131,6 +139,14 @@
 		A30000000000000000000031 /* LegacyFixturesAndModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFixturesAndModelTests.swift; sourceTree = "<group>"; };
 		A30000000000000000000032 /* WalletIconInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletIconInputTests.swift; sourceTree = "<group>"; };
 		A40000000000000000000031 /* LegacyFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFlowUITests.swift; sourceTree = "<group>"; };
+		F10000000000000000000020 /* TransactionKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionKind.swift; sourceTree = "<group>"; };
+		F10000000000000000000021 /* ExchangeRateSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeRateSnapshot.swift; sourceTree = "<group>"; };
+		F10000000000000000000022 /* WalletSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletSnapshot.swift; sourceTree = "<group>"; };
+		F10000000000000000000023 /* LedgerCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerCalculator.swift; sourceTree = "<group>"; };
+		F10000000000000000000024 /* TransactionGrouper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionGrouper.swift; sourceTree = "<group>"; };
+		F10000000000000000000025 /* LedgerCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerCalculatorTests.swift; sourceTree = "<group>"; };
+		F10000000000000000000026 /* ExchangeRateSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeRateSnapshotTests.swift; sourceTree = "<group>"; };
+		F10000000000000000000027 /* TransactionGrouperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionGrouperTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -223,6 +239,9 @@
 			children = (
 				F1A000000000000000000021 /* CurrencyMetadata.swift */,
 				F1A000000000000000000022 /* Money.swift */,
+				F10000000000000000000020 /* TransactionKind.swift */,
+				F10000000000000000000021 /* ExchangeRateSnapshot.swift */,
+				F10000000000000000000022 /* WalletSnapshot.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -230,6 +249,8 @@
 		F1A000000000000000000043 /* Ledger */ = {
 			isa = PBXGroup;
 			children = (
+				F10000000000000000000023 /* LedgerCalculator.swift */,
+				F10000000000000000000024 /* TransactionGrouper.swift */,
 			);
 			path = Ledger;
 			sourceTree = "<group>";
@@ -373,6 +394,9 @@
 				A30000000000000000000032 /* WalletIconInputTests.swift */,
 				F1A000000000000000000031 /* MoneyTests.swift */,
 				F1A000000000000000000032 /* CurrencyMetadataTests.swift */,
+				F10000000000000000000025 /* LedgerCalculatorTests.swift */,
+				F10000000000000000000026 /* ExchangeRateSnapshotTests.swift */,
+				F10000000000000000000027 /* TransactionGrouperTests.swift */,
 			);
 			path = TralletTests;
 			sourceTree = "<group>";
@@ -554,6 +578,11 @@
 				F1A000000000000000000001 /* CurrencyMetadata.swift in Sources */,
 				F1A000000000000000000002 /* Money.swift in Sources */,
 				F1A000000000000000000003 /* MoneyFormatter.swift in Sources */,
+				F10000000000000000000002 /* TransactionKind.swift in Sources */,
+				F10000000000000000000003 /* ExchangeRateSnapshot.swift in Sources */,
+				F10000000000000000000004 /* WalletSnapshot.swift in Sources */,
+				F10000000000000000000005 /* LedgerCalculator.swift in Sources */,
+				F10000000000000000000006 /* TransactionGrouper.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -568,6 +597,9 @@
 				A30000000000000000000042 /* WalletIconInputTests.swift in Sources */,
 				F1A000000000000000000011 /* MoneyTests.swift in Sources */,
 				F1A000000000000000000012 /* CurrencyMetadataTests.swift in Sources */,
+				F10000000000000000000007 /* LedgerCalculatorTests.swift in Sources */,
+				F10000000000000000000008 /* ExchangeRateSnapshotTests.swift in Sources */,
+				F10000000000000000000009 /* TransactionGrouperTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
