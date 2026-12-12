@@ -107,7 +107,7 @@ enum StoreBackfiller {
             }
             if wallet.updatedAt == nil { wallet.updatedAt = wallet.walletCreationDate }
 
-            if wallet.cardLimitMinor == nil,
+            if wallet.primitiveValue(forKey: "cardLimitMinor") == nil,
                wallet.walletCreditCardCurrency != nil,
                let limitCurrency = wallet.walletCreditCardCurrency.flatMap(CurrencyMetadata.init) ?? walletCurrency {
                 let converted = Money.legacy(wallet.walletCreditCardLimit, currency: limitCurrency)
@@ -159,7 +159,7 @@ enum StoreBackfiller {
             duplicates += count - 1
         }
 
-        try reconcileLegacyTotals(wallets: wallets, anomalies: &anomalies)
+        reconcileLegacyTotals(wallets: wallets, anomalies: &anomalies)
 
         // Validate before saving so a failure rolls back only this backfill.
         for wallet in wallets {

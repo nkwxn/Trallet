@@ -89,7 +89,7 @@ final class PersistentStoreController {
         storeURLOverride: URL?,
         lastReport: inout MigrationReport?
     ) -> StorageState {
-        guard var description = container.persistentStoreDescriptions.first else {
+        guard let description = container.persistentStoreDescriptions.first else {
             return .unavailable(.storeUnavailable)
         }
         description.shouldMigrateStoreAutomatically = true

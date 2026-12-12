@@ -8,9 +8,9 @@ Goal: reproduce the existing app and obtain trustworthy regression evidence. Tas
 
 Deliverables: clean simulator build, baseline flow inventory, test targets and synthetic legacy fixture, asset/reference and privacy audit. Document any pre-existing failure and effective build settings. Exit: baseline builds or an owner-approved remediation is completed; fixture opens; critical risks have explicit tasks; no production data touched.
 
-## Phase 1 | Correctness and persistence
+## Phase 1 | Correctness and persistence — COMPLETE (2026-12-12)
 
-Goal: make wallet transactions reliable before introducing new spending insights. Tasks T1.1–T1.8.
+Goal: make wallet transactions reliable before introducing new spending insights. Tasks T1.1–T1.8 (all complete; see TASKS.md evidence and `PHASE1_REPORT.md`).
 
 Deliverables: Money value type, pure ledger, tested versioned migration, shared repository, atomic UIKit CRUD, stable IDs, save failure/recovery, legacy media preservation and optional network decoupling. Exit: all critical domain/repository/migration tests pass; legacy records survive upgrade; edit/delete/relaunch totals reconcile; duplicate wallet names and retries do not cross-contaminate or duplicate entries. Existing UIKit flows remain usable.
 

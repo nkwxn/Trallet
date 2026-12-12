@@ -141,3 +141,23 @@ Resolved in T1.5b. Root causes were: disconnected delegate chain (`TransactionDe
 6. **Thumbnail palette (W-07)**: cycle segments/colors and confirm the created wallet retains them.
 
 Manual results are not recorded as Pass; they remain Blocked pending the maintainer's interactive verification or later automated coverage.
+
+## Phase 1 resolution index (2026-12-12)
+
+Historical findings above are unchanged. This index maps them to the Phase 1 implementation (commits `de35155`, `0c6ffa8`, `af40209`, `35857dd`, `b46a07c`, `679a2ea`). Details and tests: TASKS.md T1.1–T1.8, ARCHITECTURE §12, PHASE1_REPORT.md.
+
+| Finding | Status | Resolution |
+|---|---|---|
+| D-01 nil `transDateTime` crashed grouped history | Resolved | `TransactionGrouper` domain + adapter grouping with a trailing Unknown-date section; header/cell handle nil; `TransactionGrouperTests` |
+| D-02 wallet-edit pencil populated duplicate record | Resolved (T2.3a, prior) | Edit mode seeds once and updates in place; regression UI tests |
+| D-03 name-matching/positional wallet + transaction deletion | Resolved | Repository resolves by UUID; name-based `deleteTransaction(for:)` removed; identical-name isolation tests |
+| D-04 no individual transaction deletion | Resolved | Detail toolbar Delete + history swipe, both confirmed; repository `deleteTransaction(id:)`; UI + repository tests |
+| D-05 embedded FX credential / presentation networking | Code resolved; owner action open | URL/credential/`URLSession` and dead `JSONModel.swift` removed (`de35155`); no history rewrite; key rotation remains a maintainer-owned external action and security remediation is not claimed closed until verified |
+| D-06 no persisted exchange-rate snapshot | Resolved for new data | `ExchangeRateSnapshot` + wallet default manual rate; opening entry snapshotted; edits reuse stored snapshot; legacy rows get none (no fabrication) |
+| D-09 data-bearing console logging | Resolved | 24 prints replaced/removed; `AppLog` (os.Logger) logs counts/types only |
+| D-12 no store file protection / backup policy | Resolved | `NSFileProtectionType.completeUntilFirstUserAuthentication` on store and backup; OS backup inclusion documented (maintainer confirmation listed) |
+| D-16 local/remote divergence | Resolved by maintainer before Phase 1 | Local `main` clean and in sync through `b37b0d6` |
+| D-17 create path accepted invalid amounts | Resolved | Repository validation (`nonPositiveAmount`, currency match, rate checks) plus UI guard before submit |
+| Insecure transformables (build warnings) | Partially mitigated, documented | Custom secure transformer names are ignored by the iOS 27 SDK (verified experimentally; writes fail), so legacy columns stay read-only compatibility fields and warnings remain; receipts/locations now use the `Attachment` entity and primitive coordinates, and no new authoritative data is written to transformables |
+| Two independent financial implementations | Resolved | `LedgerCalculator` is the only summary implementation; `ManagedMapper` is the only legacy-cache reconciliation; `CoreDataHelper` is a facade |
+| `fatalError` / silent save failures | Resolved | Typed `StorageState` + recovery UI; rollback on save failure; no store deletion/recreation |

@@ -81,6 +81,7 @@ iOSInjectionProject/
 *.xcscheme
 !Trallet.xcodeproj/xcshareddata/xcschemes/*.xcscheme
 .kilo/
+graphify-out/
 
 # Python
 __pycache__/
