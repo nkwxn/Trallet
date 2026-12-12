@@ -25,7 +25,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         window.backgroundColor = backgroundColor
         hostingController.view.backgroundColor = backgroundColor
-        window.rootViewController = hostingController
+        window.rootViewController = SplashViewController { [weak window] in
+            window?.rootViewController = hostingController
+        }
         self.window = window
         window.makeKeyAndVisible()
     }

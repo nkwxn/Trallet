@@ -81,3 +81,7 @@ iOSInjectionProject/
 *.xcscheme
 !Trallet.xcodeproj/xcshareddata/xcschemes/*.xcscheme
 .kilo/
+
+# Python
+__pycache__/
+*.pyc

@@ -40,11 +40,11 @@
 		D5B8E991263A6B4700BC192F /* TransactionCategoriesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E990263A6B4600BC192F /* TransactionCategoriesController.swift */; };
 		D5B8E99B263A8D1100BC192F /* CircleThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E99A263A8D1100BC192F /* CircleThumbnailView.swift */; };
 		D5B8E99F263A8D3400BC192F /* NewWalletHeaderCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E99E263A8D3400BC192F /* NewWalletHeaderCell.swift */; };
+		AB12CD34EF56000000000001 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB12CD34EF56000000000002 /* SplashViewController.swift */; };
 		D5B8E9A2263A966300BC192F /* SwitchCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E9A1263A966300BC192F /* SwitchCell.swift */; };
 		D5B8E9A5263A96A900BC192F /* DateTimePickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E9A4263A96A900BC192F /* DateTimePickerCell.swift */; };
 		D5B8E9A8263ABC2500BC192F /* CircularButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E9A7263ABC2500BC192F /* CircularButton.swift */; };
 		D5CCAF61264E6DF100002F9D /* AnnotationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = D5CCAF60264E6DF100002F9D /* AnnotationView.xib */; };
-		D5DC6B7D26422FC300414B30 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D5DC6B7C26422FC300414B30 /* Launch Screen.storyboard */; };
 		D5DC6B7F2642305300414B30 /* OrangeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5DC6B7E2642305300414B30 /* OrangeTextField.swift */; };
 		A10000000000000000000041 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000031 /* TestSupport.swift */; };
 		A10000000000000000000042 /* CoreDataHelperTransactionUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */; };
@@ -108,11 +108,11 @@
 		D5B8E990263A6B4600BC192F /* TransactionCategoriesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionCategoriesController.swift; sourceTree = "<group>"; };
 		D5B8E99A263A8D1100BC192F /* CircleThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleThumbnailView.swift; sourceTree = "<group>"; };
 		D5B8E99E263A8D3400BC192F /* NewWalletHeaderCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewWalletHeaderCell.swift; sourceTree = "<group>"; };
+		AB12CD34EF56000000000002 /* SplashViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewController.swift; sourceTree = "<group>"; };
 		D5B8E9A1263A966300BC192F /* SwitchCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitchCell.swift; sourceTree = "<group>"; };
 		D5B8E9A4263A96A900BC192F /* DateTimePickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimePickerCell.swift; sourceTree = "<group>"; };
 		D5B8E9A7263ABC2500BC192F /* CircularButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularButton.swift; sourceTree = "<group>"; };
 		D5CCAF60264E6DF100002F9D /* AnnotationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AnnotationView.xib; sourceTree = "<group>"; };
-		D5DC6B7C26422FC300414B30 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		D5DC6B7E2642305300414B30 /* OrangeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrangeTextField.swift; sourceTree = "<group>"; };
 		A10000000000000000000010 /* TralletTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TralletTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000031 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
@@ -244,7 +244,7 @@
 			children = (
 				D5358A57263E6A6B00332F7A /* Transaction History Table Set */,
 				D529A76226391F93009D118A /* Main.storyboard */,
-				D5DC6B7C26422FC300414B30 /* Launch Screen.storyboard */,
+				AB12CD34EF56000000000002 /* SplashViewController.swift */,
 				D5CCAF60264E6DF100002F9D /* AnnotationView.xib */,
 			);
 			path = Views;
@@ -443,7 +443,6 @@
 				D5CCAF61264E6DF100002F9D /* AnnotationView.xib in Resources */,
 				D5358A5D263EA10000332F7A /* TransactionHistoryHeader.xib in Resources */,
 				D5358A5B263E6AC300332F7A /* TransactionHistoryCell.xib in Resources */,
-				D5DC6B7D26422FC300414B30 /* Launch Screen.storyboard in Resources */,
 				A50000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -497,6 +496,7 @@
 				D5B8E99B263A8D1100BC192F /* CircleThumbnailView.swift in Sources */,
 				4F3F183430A1AAB900E2EE64 /* TabContainerView.swift in Sources */,
 				D5B8E99F263A8D3400BC192F /* NewWalletHeaderCell.swift in Sources */,
+				AB12CD34EF56000000000001 /* SplashViewController.swift in Sources */,
 				D560D141264105EB00F284BB /* TableCollectionViewExtension.swift in Sources */,
 				D5B8E991263A6B4700BC192F /* TransactionCategoriesController.swift in Sources */,
 				D5B8E985263A652100BC192F /* NewWalletController.swift in Sources */,

@@ -122,3 +122,63 @@ Use a native share sheet for one wallet CSV; show progress if generation takes t
 - Contrast: target WCAG AA as a design benchmark, 4.5:1 normal text, 3:1 large text and meaningful non-text control boundaries; test actual rendered colors. Support Increase Contrast and Reduce Motion.
 - Test on small and large iPhone simulators, light/dark, locale variations (en_US, id_ID, ja_JP), no permissions, airplane mode, and physical device before release. Use actual localized currency examples (JPY 0, USD/IDR 2, KWD 3 decimals; Indonesian retail display conventions do not change accounting precision).
 - Review previews and actual screenshots for empty, normal, long content, error and archived states. Do not claim accessibility compliance solely from previews.
+
+## 9. App icon and brand identity
+
+Approved concept (T2.6, 2026-12-08): **"Pinpoint Wallet"** — a travel wallet whose flap clasp is a location pin. The wallet silhouette carries the financial meaning; the pin fused into the clasp carries travel. Two symbols, one composition. No text, letters, gradients, shadows, baked masks or system-generated effects.
+
+### Symbol geometry
+
+Single master geometry shared by every appearance (pixels on a 1024x1024 canvas; source of truth is `MASTER_GEOMETRY` in `Scripts/generate_app_icon.py`):
+
+- Wallet body: rounded rectangle centred at (512, 515), 620 x 470 px, corner radius 92.
+- Flap band: top portion of the wallet with a straight seam at y = 470, sharing the wallet outline and top corner radius.
+- Pin clasp: head circle radius 122 centred on the seam at (512, 470); tapered tail from a 192 px base tucked under the head to a point at (512, 690).
+- The pin never touches the canvas background; it is always wallet-on-background and pin-on-wallet. The operating system applies the icon mask; never bake rounded corners.
+
+### Appearance palettes
+
+Icon-only colors; the app-wide assets in §2 are unchanged. Masters are 8-bit PNGs with an explicit sRGB chunk. The terracotta values are sRGB encodings of the Display P3 accent (P3 `#D6724C` → sRGB `#E46A41`; P3 `#DD8B60` → sRGB `#EA8F55`) so the icon matches the in-app accent on wide-gamut displays.
+
+| Element | Light / Any (RGB, opaque) | Dark (RGBA, transparent canvas) | Tinted (RGB, opaque grayscale) |
+|---|---|---|---|
+| Background | `#ECEBDB` (BackgroundColor) | transparent — system dark background shows | `#1C1C1C` |
+| Wallet body | `#E46A41` | `#EA8F55` | `#EEEEEE` |
+| Flap band | `#B44E2A` | `#A95433` | `#B2B2B2` |
+| Pin | `#FFFFFF` | `#1E2521` (BackgroundColor dark) | `#2A2A2A` |
+
+- Light: fully opaque, RGB color type (no alpha channel) — App Store compliant. White pin and deep flap band stay legible when the system frosts or desaturates artwork for the Clear icon style.
+- Dark: transparent canvas on Apple's guidance so the system-provided dark background shows through; the pin is a solid brand-dark fill, so the variant is not a simple colour inversion.
+- Tinted: grayscale with a dark background and a bright glyph, matching the platform convention — iOS maps luminance onto the user's tint colour, so a light-background grayscale renders as a washed-out pale square while system icons use dark tinted backgrounds with light glyphs. The pin stays dark inside the bright wallet. No per-tint artwork exists; the system manages the user's tint.
+- Fallback: if a future system expects a glyph-on-transparent tinted source, regenerate with `--tinted-transparent` (one command, same geometry).
+
+### Master artwork and generation
+
+- Master design and generator: `Scripts/generate_app_icon.py` (Python standard library only; not a member of any Xcode target).
+- Regenerate: `python3 Scripts/generate_app_icon.py` writes the three masters and `Contents.json`; add `--sheet <file>` for a comparison sheet (masters, rounded-mask previews, small sizes, five tint simulations), `--svg <file>` for an editable vector export of the light master, `--clean` to remove obsolete legacy icon PNGs not referenced by `Contents.json`, and `--validate` for static asset checks (dimensions, decode, color type, transparency rules, grayscale, palette probes, catalog metadata).
+- Never hand-edit the master PNGs; change `MASTER_GEOMETRY` / `MASTER_PALETTE` and regenerate so all appearances stay derived from one geometry.
+- Any colour, geometry or filename change must be followed by `--validate` and a simulator build; `actool` warnings are release blockers.
+
+### Asset catalog structure
+
+`Trallet/Supporting Files/Assets.xcassets/AppIcon.appiconset/`: `Contents.json` (Xcode single-size schema, `universal`/`ios`, 1024x1024) plus `AppIcon-Light.png`, `AppIcon-Dark.png`, `AppIcon-Tinted.png`. `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon` is unchanged in Debug and Release, and Xcode derives every device icon size (iPhone and iPad) from the single masters. Legacy multi-size files and the dead watchOS entries were removed in T2.6.
+
+### Platform compatibility
+
+- Conventional asset catalog works from iOS 18.0 (the unchanged deployment target) upward; dark and tinted variants are iOS 18+ features, so older systems simply use the light master.
+- iOS 26 Home Screen icon styles are system-managed: Default uses the light master, Dark uses the dark master on the system background, and Clear/Tinted derive from the provided artwork and the user's tint. Do not implement alternate icon switching or per-tint assets.
+- Icon Composer `.icon` layering was evaluated and rejected for now: it is not installed locally, adds tool/build maintenance, and its differentiated benefits target iOS 26+ clear/Liquid Glass designs, which are out of scope. Revisit only if such an appearance becomes a requirement.
+
+### Launch screen
+
+Launch experience is two coordinated layers (T2.6). It stays static: no spinners, no motion beyond a short crossfade.
+
+1. **System launch screen** — `Info.plist` uses the `UILaunchScreen` dictionary with `UIColorName = BackgroundColor` only. The OS paints the brand background instantly in light and dark. Do not add `UIImageName` artwork: on current runtimes the launch image is scaled/cropped unpredictably (observed distortion at 3.85x), and legacy `UILaunchStoryboardName` screens are not presented at all. The original `Launch Screen.storyboard` was removed in T2.6 for this reason.
+2. **In-app brand moment** — `SplashViewController` (UIKit, programmatic) replaces the window root at scene connect and shows the master symbol (`SplashScreenIcon.imageset`) above the "trallet" wordmark (system font, semibold 34, `AccentColor`), vertically centred with a slight upward optical offset. After 0.9 s it crossfades (0.3 s, skipped under Reduce Motion) to the existing `TabContainerView`. It is the same geometry and palette as the app icon, so icon → splash → app reads as one identity.
+
+- `SplashScreenIcon.imageset` contains `SplashLogo.png` (light) and `SplashLogo-Dark.png` (dark): 677 x 527 transparent RGBA tightly cropped around the wallet + pin, generated by `Scripts/generate_app_icon.py` from the same master geometry. Never hand-edit these PNGs; run the generator and keep the two filenames stable.
+- Keep the splash free of data loading: it must not wait on Core Data, network or permissions, and the app's real UI must be fully functional when it appears.
+
+### Future maintenance
+
+Keep the three filenames and the single-size schema; keep the sequence "edit master → regenerate → validate → build → check Home Screen appearances on a device". Appearance changes must be verified with the system's Home Screen customization controls (Default, Dark, Clear, Tinted), not by toggling the app's own UI theme.
