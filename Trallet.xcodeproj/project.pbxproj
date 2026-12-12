@@ -19,7 +19,6 @@
 		D529A76926391F95009D118A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D529A76826391F95009D118A /* Assets.xcassets */; };
 		A50000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A50000000000000000000010 /* PrivacyInfo.xcprivacy */; };
 		D530CC392649601100A0F6AF /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D530CC382649601100A0F6AF /* LocationManager.swift */; };
-		D5358A56263DA21800332F7A /* JSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5358A55263DA21800332F7A /* JSONModel.swift */; };
 		D5358A5A263E6AC300332F7A /* TransactionHistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5358A58263E6AC300332F7A /* TransactionHistoryCell.swift */; };
 		D5358A5B263E6AC300332F7A /* TransactionHistoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = D5358A59263E6AC300332F7A /* TransactionHistoryCell.xib */; };
 		D5358A5D263EA10000332F7A /* TransactionHistoryHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = D5358A5C263EA10000332F7A /* TransactionHistoryHeader.xib */; };
@@ -87,7 +86,6 @@
 		D529A76D26391F95009D118A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A50000000000000000000010 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		D530CC382649601100A0F6AF /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
-		D5358A55263DA21800332F7A /* JSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONModel.swift; sourceTree = "<group>"; };
 		D5358A58263E6AC300332F7A /* TransactionHistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionHistoryCell.swift; sourceTree = "<group>"; };
 		D5358A59263E6AC300332F7A /* TransactionHistoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TransactionHistoryCell.xib; sourceTree = "<group>"; };
 		D5358A5C263EA10000332F7A /* TransactionHistoryHeader.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TransactionHistoryHeader.xib; sourceTree = "<group>"; };
@@ -271,7 +269,6 @@
 			children = (
 				D529A76526391F93009D118A /* Trallet.xcdatamodeld */,
 				D54F1050263C5FC500E42BCF /* CoreDataHelper.swift */,
-				D5358A55263DA21800332F7A /* JSONModel.swift */,
 				D530CC382649601100A0F6AF /* LocationManager.swift */,
 			);
 			path = Models;
@@ -485,7 +482,6 @@
 				D560D14326412FA800F284BB /* TransactionDetailController.swift in Sources */,
 				D54F1051263C5FC500E42BCF /* CoreDataHelper.swift in Sources */,
 				D5A1F47E263FE667004B037E /* TransactionNotesCell.swift in Sources */,
-				D5358A56263DA21800332F7A /* JSONModel.swift in Sources */,
 				D5A1F47C263FCC38004B037E /* TransactionAmountSpentCell.swift in Sources */,
 				D5B8E9A8263ABC2500BC192F /* CircularButton.swift in Sources */,
 				D5B8E9A5263A96A900BC192F /* DateTimePickerCell.swift in Sources */,
