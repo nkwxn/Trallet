@@ -93,8 +93,8 @@ class CoreDataHelper {
         return walletsArray[index]
     }
     
-    func getSpecificWallet(_ id: ObjectIdentifier) -> Wallet {
-        return walletsArray.filter { $0.id == id }[0]
+    func getSpecificWallet(matching objectID: NSManagedObjectID) -> Wallet? {
+        return walletsArray.first { $0.objectID == objectID }
     }
     
     // MARK: - UPDATE Methods for Wallet

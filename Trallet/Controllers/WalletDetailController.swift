@@ -205,8 +205,9 @@ extension WalletDetailController: PreviousPageDelegate {
     func reloadTable() {
         self.tableView.reloadData()
         
-        // add function to update the content
-        let id = cdWallet.id
-        cdWallet = cdHelper.getSpecificWallet(id)
+        // Re-resolve the wallet by persistent object identity (never by name or
+        // array position) so an in-place metadata edit keeps the same record.
+        let objectID = cdWallet.objectID
+        cdWallet = cdHelper.getSpecificWallet(matching: objectID) ?? cdWallet
     }
 }

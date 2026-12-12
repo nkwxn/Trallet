@@ -163,3 +163,131 @@ struct LegacyWalletFixture {
         )
     }
 }
+
+/// Builds genuine legacy (v1 model) SQLite stores using only legacy keys, so
+/// migration tests exercise the real upgrade path. Never used against real data.
+enum LegacyStoreBuilder {
+    enum BuilderError: Error {
+        case modelUnavailable
+    }
+
+    static let creationDate = SyntheticData.baseDate
+
+    static func legacyModel() throws -> NSManagedObjectModel {
+        guard let momd = Bundle(for: AppDelegate.self).url(forResource: "Trallet", withExtension: "momd") else {
+            throw BuilderError.modelUnavailable
+        }
+        let momURL = momd.appendingPathComponent("Trallet.mom")
+        guard let model = NSManagedObjectModel(contentsOf: momURL) else {
+            throw BuilderError.modelUnavailable
+        }
+        return model
+    }
+
+    /// Creates a complete legacy store at `url` and returns the coordinator so
+    /// the caller can keep the store alive or migrate it.
+    @discardableResult
+    static func makeLegacyStore(at url: URL) throws -> NSPersistentStoreCoordinator {
+        let coordinator = NSPersistentStoreCoordinator(managedObjectModel: try legacyModel())
+        try coordinator.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: nil)
+
+        let context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+        context.persistentStoreCoordinator = coordinator
+
+        let domestic = wallet(
+            named: "Domestic Trip",
+            currency: "IDR",
+            opening: 2_000_000,
+            creditCardCurrency: "IDR",
+            creditCardLimit: 5_000_000,
+            into: context
+        )
+        _ = transaction(into: context, wallet: domestic, type: "Income", category: "Opening Balance", amount: 2_000_000, date: creationDate, payment: nil)
+        _ = transaction(into: context, wallet: domestic, type: "Expense", category: "Food", amount: 25_000, date: creationDate, payment: "Cash")
+        _ = transaction(into: context, wallet: domestic, type: "Expense", category: "Food", amount: 100_000, date: creationDate, payment: "Credit Card")
+        _ = transaction(into: context, wallet: domestic, type: "Income", category: "Top up", amount: 500_000, date: creationDate.addingTimeInterval(86_400), payment: nil)
+        _ = transaction(into: context, wallet: domestic, type: "Expense", category: "Souvenirs", amount: 15_000, date: creationDate, payment: "Cash")
+        _ = transaction(into: context, wallet: domestic, type: "Expense", category: "Food", amount: 5_000, date: creationDate, payment: "Cash", notes: "Synthetic note")
+        _ = transaction(into: context, wallet: domestic, type: "Expense", category: "Food", amount: 1_000, date: nil, payment: "Cash")
+        _ = transaction(into: context, wallet: domestic, type: "Expense", category: "Food", amount: 2_000, date: creationDate, payment: nil)
+        _ = transaction(into: context, wallet: domestic, type: "Expense", category: "Food", amount: 3_000, date: creationDate, payment: "Cash", attachment: Data([0x00, 0x01, 0x02]))
+
+        let overseas = wallet(
+            named: "Overseas Trip",
+            currency: "JPY",
+            opening: 50_000,
+            creditCardCurrency: "JPY",
+            creditCardLimit: 100_000,
+            into: context
+        )
+        _ = transaction(into: context, wallet: overseas, type: "Income", category: "Opening Balance", amount: 50_000, date: creationDate, payment: nil)
+        let placemark = MKPlacemark(coordinate: CLLocationCoordinate2D(latitude: -37.8136, longitude: 144.9631))
+        let mapItem = MKMapItem(placemark: placemark)
+        mapItem.name = "Synthetic Place"
+        _ = transaction(into: context, wallet: overseas, type: "Expense", category: "Food", amount: 3_000, date: creationDate, payment: "Cash", location: mapItem, locationKeyword: "Synthetic Place")
+
+        let twinA = wallet(named: "Twin Trip", currency: "USD", opening: 100, into: context)
+        let twinB = wallet(named: "Twin Trip", currency: "USD", opening: 100, into: context)
+        _ = transaction(into: context, wallet: twinA, type: "Income", category: "Opening Balance", amount: 100, date: creationDate, payment: nil)
+        _ = transaction(into: context, wallet: twinA, type: "Expense", category: "Food", amount: 10, date: creationDate, payment: "Cash")
+        _ = transaction(into: context, wallet: twinB, type: "Income", category: "Opening Balance", amount: 100, date: creationDate, payment: nil)
+        _ = transaction(into: context, wallet: twinB, type: "Expense", category: "Food", amount: 20, date: creationDate, payment: "Cash")
+
+        try context.save()
+        return coordinator
+    }
+
+    private static func wallet(
+        named name: String,
+        currency: String,
+        opening: Double,
+        creditCardCurrency: String? = nil,
+        creditCardLimit: Double = 0,
+        into context: NSManagedObjectContext
+    ) -> NSManagedObject {
+        let wallet = NSEntityDescription.insertNewObject(forEntityName: "Wallet", into: context)
+        wallet.setValue(name, forKey: "walletName")
+        wallet.setValue(currency, forKey: "walletBaseCurrency")
+        wallet.setValue(String(currency.prefix(2)), forKey: "walletThumb")
+        wallet.setValue(UIColor.systemOrange, forKey: "walletThumbBG")
+        wallet.setValue(creationDate, forKey: "walletCreationDate")
+        wallet.setValue(opening, forKey: "walletBaseBalance")
+        wallet.setValue(0.0, forKey: "walletCashTotalExpense")
+        wallet.setValue(0.0, forKey: "walletCashTotalIncome")
+        wallet.setValue(0.0, forKey: "conversionRate")
+        if let creditCardCurrency = creditCardCurrency {
+            wallet.setValue(creditCardCurrency, forKey: "walletCreditCardCurrency")
+            wallet.setValue(creditCardLimit, forKey: "walletCreditCardLimit")
+        }
+        return wallet
+    }
+
+    @discardableResult
+    private static func transaction(
+        into context: NSManagedObjectContext,
+        wallet: NSManagedObject,
+        type: String,
+        category: String,
+        amount: Double,
+        date: Date?,
+        payment: String?,
+        notes: String? = nil,
+        attachment: Any? = nil,
+        location: MKMapItem? = nil,
+        locationKeyword: String? = nil
+    ) -> NSManagedObject {
+        let transaction = NSEntityDescription.insertNewObject(forEntityName: "Transaction", into: context)
+        transaction.setValue(type, forKey: "transType")
+        transaction.setValue(category, forKey: "transCategory")
+        transaction.setValue(amount, forKey: "transAmount")
+        transaction.setValue(date, forKey: "transDateTime")
+        transaction.setValue(payment, forKey: "transPaymentMethod")
+        transaction.setValue(notes, forKey: "transNotes")
+        transaction.setValue(attachment, forKey: "transAttachments")
+        transaction.setValue(location, forKey: "transLocationItem")
+        transaction.setValue(locationKeyword, forKey: "transLocationKeyword")
+        transaction.setValue(wallet, forKey: "parentWallet")
+        return transaction
+    }
+}
+

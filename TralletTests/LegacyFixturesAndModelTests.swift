@@ -43,7 +43,7 @@ final class LegacyFixturesAndModelTests: XCTestCase {
     func testWalletRetrievalByIdentityAndCurrencies() {
         let fixture = LegacyWalletFixture.load(into: helper)
 
-        XCTAssertTrue(helper.getSpecificWallet(fixture.domesticWallet.id) === fixture.domesticWallet)
+        XCTAssertTrue(helper.getSpecificWallet(matching: fixture.domesticWallet.objectID) === fixture.domesticWallet)
         XCTAssertEqual(fixture.domesticWallet.walletName, "Domestic Trip")
         XCTAssertEqual(fixture.domesticWallet.walletBaseCurrency, "IDR")
         XCTAssertEqual(fixture.domesticWallet.walletCreditCardCurrency, "IDR")

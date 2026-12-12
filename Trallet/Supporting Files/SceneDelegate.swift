@@ -12,57 +12,66 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let windowScene = (scene as? UIWindowScene) else { return }
 
         let window = UIWindow(windowScene: windowScene)
-        let hostingController = UIHostingController(rootView: TabContainerView())
         let backgroundColor = UIColor(named: "BackgroundColor")
 
         window.backgroundColor = backgroundColor
-        hostingController.view.backgroundColor = backgroundColor
-        window.rootViewController = SplashViewController { [weak window] in
-            window?.rootViewController = hostingController
-        }
         self.window = window
         window.makeKeyAndVisible()
+
+        showRoot(in: window)
+    }
+
+    private func showRoot(in window: UIWindow) {
+        let state = (UIApplication.shared.delegate as? AppDelegate)?.storageState ?? .unavailable(.unknown)
+
+        let content: UIViewController
+        if state.isReady {
+            let hostingController = UIHostingController(rootView: TabContainerView())
+            hostingController.view.backgroundColor = UIColor(named: "BackgroundColor")
+            content = hostingController
+        } else {
+            content = recoveryViewController(for: state)
+        }
+
+        window.rootViewController = SplashViewController { [weak window] in
+            window?.rootViewController = content
+        }
+    }
+
+    private func recoveryViewController(for state: StorageState) -> UIViewController {
+        let view = StorageRecoveryView(state: state) { [weak self] in
+            _ = (UIApplication.shared.delegate as? AppDelegate)?.retryStorage()
+            guard let self = self, let window = self.window else { return }
+            self.showRoot(in: window)
+        }
+        let hostingController = UIHostingController(rootView: view)
+        hostingController.view.backgroundColor = UIColor(named: "BackgroundColor")
+        return hostingController
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
         // Called as the scene is being released by the system.
-        // This occurs shortly after the scene enters the background, or when its session is discarded.
-        // Release any resources associated with this scene that can be re-created the next time the scene connects.
-        // The scene may re-connect later, as its session was not necessarily discarded (see `application:didDiscardSceneSessions` instead).
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
-        // Called when the scene has moved from an inactive state to an active state.
-        // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
+        // Restart any tasks that were paused while the scene was inactive.
     }
 
     func sceneWillResignActive(_ scene: UIScene) {
-        // Called when the scene will move from an active state to an inactive state.
-        // This may occur due to temporary interruptions (ex. an incoming phone call).
+        // Sent when the scene will move from an active to an inactive state.
     }
 
     func sceneWillEnterForeground(_ scene: UIScene) {
-        // Called as the scene transitions from the background to the foreground.
-        // Use this method to undo the changes made on entering the background.
+        // Undo changes made on entering the background.
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
-        // Called as the scene transitions from the foreground to the background.
-        // Use this method to save data, release shared resources, and store enough scene-specific state information
-        // to restore the scene back to its current state.
-
-        // Save changes in the application's managed object context when the application transitions to the background.
+        // Save changes in the application's managed object context when the
+        // application transitions to the background.
         (UIApplication.shared.delegate as? AppDelegate)?.saveContext()
     }
-
-
 }
-

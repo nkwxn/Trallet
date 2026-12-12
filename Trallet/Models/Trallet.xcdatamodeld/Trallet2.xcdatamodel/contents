@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="18154" systemVersion="20G80" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Attachment" representedClassName="Attachment" syncable="YES" codeGenerationType="class">
+        <attribute name="content" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="mimeType" optional="YES" attributeType="String"/>
+        <attribute name="sortOrder" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="transaction" maxCount="1" deletionRule="Nullify" destinationEntity="Transaction" inverseName="attachments" inverseEntity="Transaction"/>
+    </entity>
+    <entity name="Transaction" representedClassName="Transaction" syncable="YES" codeGenerationType="class">
+        <attribute name="amountMinor" optional="YES" attributeType="Integer 64" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="currencyCode" optional="YES" attributeType="String"/>
+        <attribute name="currencyScale" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
+        <attribute name="homeAmountMinor" optional="YES" attributeType="Integer 64" usesScalarValueType="YES"/>
+        <attribute name="homeCurrencyCode" optional="YES" attributeType="String"/>
+        <attribute name="homeCurrencyScale" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
+        <attribute name="homeRate" optional="YES" attributeType="Decimal" usesScalarValueType="NO"/>
+        <attribute name="homeRateAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="homeRateSource" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="kind" optional="YES" attributeType="String"/>
+        <attribute name="latitude" optional="YES" attributeType="Double" usesScalarValueType="YES"/>
+        <attribute name="locationName" optional="YES" attributeType="String"/>
+        <attribute name="longitude" optional="YES" attributeType="Double" usesScalarValueType="YES"/>
+        <attribute name="paymentMethod" optional="YES" attributeType="String"/>
+        <attribute name="transAmount" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="transAttachments" optional="YES" attributeType="Transformable"/>
+        <attribute name="transCategory" attributeType="String"/>
+        <attribute name="transDateTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="transLocationItem" optional="YES" attributeType="Transformable"/>
+        <attribute name="transLocationKeyword" optional="YES" attributeType="String"/>
+        <attribute name="transNotes" optional="YES" attributeType="String"/>
+        <attribute name="transPaymentMethod" optional="YES" attributeType="String"/>
+        <attribute name="transType" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="attachments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Attachment" inverseName="transaction" inverseEntity="Attachment"/>
+        <relationship name="parentWallet" maxCount="1" deletionRule="Nullify" destinationEntity="Wallet" inverseName="transactions" inverseEntity="Wallet"/>
+    </entity>
+    <entity name="Wallet" representedClassName="Wallet" syncable="YES" codeGenerationType="class">
+        <attribute name="archivedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="budgetMinor" optional="YES" attributeType="Integer 64" usesScalarValueType="YES"/>
+        <attribute name="cardLimitCurrencyCode" optional="YES" attributeType="String"/>
+        <attribute name="cardLimitMinor" optional="YES" attributeType="Integer 64" usesScalarValueType="YES"/>
+        <attribute name="conversionRate" optional="YES" attributeType="Double" usesScalarValueType="YES"/>
+        <attribute name="currencyScale" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
+        <attribute name="defaultHomeRate" optional="YES" attributeType="Decimal" usesScalarValueType="NO"/>
+        <attribute name="defaultRateAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="defaultRateSource" optional="YES" attributeType="String"/>
+        <attribute name="homeCurrencyCode" optional="YES" attributeType="String"/>
+        <attribute name="homeCurrencyScale" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="walletBaseBalance" attributeType="Double" usesScalarValueType="YES"/>
+        <attribute name="walletBaseCurrency" attributeType="String"/>
+        <attribute name="walletCashTotalExpense" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="walletCashTotalIncome" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="walletCreationDate" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="walletCreditCardCurrency" optional="YES" attributeType="String"/>
+        <attribute name="walletCreditCardExpense" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="walletCreditCardLimit" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="walletName" attributeType="String"/>
+        <attribute name="walletOriginConvertionCash" optional="YES" attributeType="Double" usesScalarValueType="YES"/>
+        <attribute name="walletOriginCurrency" optional="YES" attributeType="String"/>
+        <attribute name="walletThumb" attributeType="String"/>
+        <attribute name="walletThumbBG" attributeType="Transformable"/>
+        <relationship name="transactions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Transaction" inverseName="parentWallet" inverseEntity="Transaction"/>
+    </entity>
+    <elements>
+        <element name="Attachment" positionX="105.8386840820312" positionY="-37.7220458984375" width="128" height="179"/>
+        <element name="Transaction" positionX="400" positionY="-37.7220458984375" width="128" height="179"/>
+        <element name="Wallet" positionX="-358.9405517578125" positionY="-43.11566162109375" width="177.85107421875" height="253"/>
+    </elements>
+</model>

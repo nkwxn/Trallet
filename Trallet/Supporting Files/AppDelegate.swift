@@ -11,8 +11,22 @@ import CoreData
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
+    private(set) var storeController = PersistentStoreController(
+        storeURLOverride: AppDelegate.debugStoreURLOverride()
+    )
+
+    private lazy var bootstrapOnce: Void = {
+        let state = storeController.bootstrap()
+        #if DEBUG
+        if state.isReady {
+            seedUITestData(in: storeController.container)
+        }
+        #endif
+        AppLog.persistence.info("Storage state: \(String(describing: state), privacy: .public)")
+    }()
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        _ = bootstrapOnce
         return true
     }
 
@@ -26,52 +40,44 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>) {
         // Called when the user discards a scene session.
-        // If any sessions were discarded while the application was not running, this will be called shortly after application:didFinishLaunchingWithOptions.
-        // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
     }
 
     // MARK: - Core Data stack
 
-    lazy var persistentContainer: NSPersistentContainer = {
-        /*
-         The persistent container for the application. This implementation
-         creates and returns a container, having loaded the store for the
-         application to it. This property is optional since there are legitimate
-         error conditions that could cause the creation of the store to fail.
-        */
-        let container = NSPersistentContainer(name: "Trallet")
+    var persistentContainer: NSPersistentContainer {
+        _ = bootstrapOnce
+        return storeController.container
+    }
+
+    var storageState: StorageState {
+        _ = bootstrapOnce
+        return storeController.state
+    }
+
+    /// Safely retries storage initialization with a fresh controller. The
+    /// existing store files are never deleted or recreated.
+    func retryStorage() -> StorageState {
+        storeController = PersistentStoreController(storeURLOverride: AppDelegate.debugStoreURLOverride())
+        let state = storeController.bootstrap()
+        #if DEBUG
+        if state.isReady {
+            seedUITestData(in: storeController.container)
+        }
+        #endif
+        return state
+    }
+
+    static func debugStoreURLOverride() -> URL? {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         if let storePathIndex = arguments.firstIndex(of: "-uitest-store-path"),
            storePathIndex + 1 < arguments.count {
-            let storeURL = URL(fileURLWithPath: arguments[storePathIndex + 1])
-            let description = NSPersistentStoreDescription(url: storeURL)
-            description.type = NSSQLiteStoreType
-            container.persistentStoreDescriptions = [description]
+            return URL(fileURLWithPath: arguments[storePathIndex + 1])
         }
         #endif
-        container.loadPersistentStores(completionHandler: { (storeDescription, error) in
-            if let error = error as NSError? {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-                 
-                /*
-                 Typical reasons for an error here include:
-                 * The parent directory does not exist, cannot be created, or disallows writing.
-                 * The persistent store is not accessible, due to permissions or data protection when the device is locked.
-                 * The device is out of space.
-                 * The store could not be migrated to the current model version.
-                 Check the error message to determine what the actual problem was.
-                 */
-                fatalError("Unresolved error \(error), \(error.userInfo)")
-            }
-        })
-        #if DEBUG
-        seedUITestData(in: container)
-        #endif
-        return container
-    }()
-    
+        return nil
+    }
+
     #if DEBUG
     private func seedUITestData(in container: NSPersistentContainer) {
         let arguments = ProcessInfo.processInfo.arguments
@@ -81,7 +87,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let context = container.viewContext
         let walletRequest = NSFetchRequest<Wallet>(entityName: "Wallet")
         guard let walletCount = try? context.count(for: walletRequest), walletCount == 0 else { return }
-        
+
         let helper = CoreDataHelper(context: context)
         if seedBasic {
             helper.createNewWallet(thumbBackground: .systemOrange, thumbText: "UI", name: "UITest Trip", baseCurrency: "USD", baseCash: 500)
@@ -100,19 +106,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     // MARK: - Core Data Saving support
 
-    func saveContext () {
+    func saveContext() {
         let context = persistentContainer.viewContext
-        if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-                let nserror = error as NSError
-                fatalError("Unresolved error \(nserror), \(nserror.userInfo)")
-            }
+        guard context.hasChanges else { return }
+        do {
+            try context.save()
+        } catch {
+            AppLog.persistence.error("Background save failed: \(String(describing: type(of: error)))")
         }
     }
-
 }
-
