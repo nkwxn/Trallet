@@ -41,6 +41,7 @@ class NewTransactionController: UITableViewController {
     // Data passed through and set into a controller
     var prevDelegate: PreviousPageDelegate?
     var cdHelper: CoreDataHelper!
+    private var isSaving = false
     var cdWallet: Wallet! {
         didSet {
             print(cdWallet!)
@@ -95,6 +96,9 @@ class NewTransactionController: UITableViewController {
     // Top bar button
     @IBAction func BarButtonPressed(_ sender: UIBarButtonItem) {
         if sender.isEqual(self.btnDone) {
+            guard !isSaving else { return }
+            isSaving = true
+            defer { isSaving = false }
             if let transTBU = self.transTBU {
                 // Should update transaction
                 if self.type == .income {
@@ -151,7 +155,7 @@ class NewTransactionController: UITableViewController {
                    let safeAmount = self.amountMoney,
                    let safePaymentMethod = self.paymentType {
                     
-                    self.cdHelper.createTransaction(
+                    let didCreate = self.cdHelper.createTransaction(
                         self.cdWallet,
                         for: safeType,
                         category: safeCategory,
@@ -163,8 +167,12 @@ class NewTransactionController: UITableViewController {
                         attachments: self.attachments
                     )
                     
-                    self.dismiss(animated: true) {
-                        self.prevDelegate?.reloadTable()
+                    if didCreate {
+                        self.dismiss(animated: true) {
+                            self.prevDelegate?.reloadTable()
+                        }
+                    } else {
+                        showSaveFailedAlert()
                     }
                     
                 } else {

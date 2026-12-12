@@ -141,6 +141,9 @@ struct TransactionDraft {
     let rateSnapshot: ExchangeRateSnapshot?
     let location: LocationInfo?
     let attachments: [AttachmentDraft]
+    /// True when `attachments` replaces the stored set; false appends new
+    /// attachments only and keeps untouched ones (legacy nil-means-unchanged).
+    let replacesAttachments: Bool
 
     init(
         operationID: UUID = UUID(),
@@ -153,7 +156,8 @@ struct TransactionDraft {
         notes: String? = nil,
         rateSnapshot: ExchangeRateSnapshot? = nil,
         location: LocationInfo? = nil,
-        attachments: [AttachmentDraft] = []
+        attachments: [AttachmentDraft] = [],
+        replacesAttachments: Bool = false
     ) {
         self.operationID = operationID
         self.walletID = walletID
@@ -166,6 +170,7 @@ struct TransactionDraft {
         self.rateSnapshot = rateSnapshot
         self.location = location
         self.attachments = attachments
+        self.replacesAttachments = replacesAttachments
     }
 }
 

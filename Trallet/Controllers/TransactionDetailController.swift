@@ -53,6 +53,8 @@ class TransactionDetailController: UIViewController {
 
         // Do any additional setup after loading the view.
         loadData()
+
+        configureDeleteAction()
         
         // Collection View Flow Layout
         let layout = UICollectionViewFlowLayout()
@@ -119,6 +121,47 @@ class TransactionDetailController: UIViewController {
     
     @IBAction func btnDonePressed(_ sender: Any) {
         self.dismiss(animated: true, completion: nil)
+    }
+
+    // MARK: - Delete Transaction
+
+    private func configureDeleteAction() {
+        // The protected opening balance entry can never be deleted.
+        guard cdTransaction.transCategory != CoreDataHelper.openingBalanceCategory else { return }
+        let deleteItem = UIBarButtonItem(title: "Delete", style: .plain, target: self, action: #selector(deleteTapped))
+        deleteItem.tintColor = .systemRed
+        deleteItem.accessibilityIdentifier = "DeleteTransactionButton"
+        toolbarItems = [
+            UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
+            deleteItem,
+            UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        ]
+        navigationController?.setToolbarHidden(false, animated: false)
+    }
+
+    @objc private func deleteTapped() {
+        let alert = UIAlertController(
+            title: "Delete Transaction?",
+            message: "This permanently removes the transaction from the wallet.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { [weak self] _ in
+            guard let self = self else { return }
+            guard self.coreDataHlp.deleteTransaction(self.cdTransaction) else {
+                let failure = UIAlertController(
+                    title: "Unable to delete transaction",
+                    message: "Nothing was removed. Please try again.",
+                    preferredStyle: .alert
+                )
+                failure.addAction(UIAlertAction(title: "Okay", style: .default))
+                self.present(failure, animated: true)
+                return
+            }
+            self.onTransactionUpdated?()
+            self.dismiss(animated: true, completion: nil)
+        })
+        present(alert, animated: true)
     }
 
     // MARK: - Navigation

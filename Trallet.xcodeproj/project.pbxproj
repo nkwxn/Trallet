@@ -71,6 +71,10 @@
 		F20000000000000000000004 /* StoreBackfiller.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000022 /* StoreBackfiller.swift */; };
 		F20000000000000000000005 /* StorageRecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000023 /* StorageRecoveryView.swift */; };
 		F30000000000000000000001 /* MigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000031 /* MigrationTests.swift */; };
+		F40000000000000000000001 /* LedgerRepositories.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4000000000000000000001F /* LedgerRepositories.swift */; };
+		F40000000000000000000002 /* ManagedMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000020 /* ManagedMapper.swift */; };
+		F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000021 /* CoreDataLedgerRepository.swift */; };
+		F40000000000000000000101 /* RepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000131 /* RepositoryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -160,6 +164,10 @@
 		F20000000000000000000022 /* StoreBackfiller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreBackfiller.swift; sourceTree = "<group>"; };
 		F20000000000000000000023 /* StorageRecoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageRecoveryView.swift; sourceTree = "<group>"; };
 		F30000000000000000000031 /* MigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MigrationTests.swift; sourceTree = "<group>"; };
+		F4000000000000000000001F /* LedgerRepositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerRepositories.swift; sourceTree = "<group>"; };
+		F40000000000000000000020 /* ManagedMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedMapper.swift; sourceTree = "<group>"; };
+		F40000000000000000000021 /* CoreDataLedgerRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataLedgerRepository.swift; sourceTree = "<group>"; };
+		F40000000000000000000131 /* RepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepositoryTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -215,6 +223,7 @@
 				F1A000000000000000000031 /* MoneyTests.swift */,
 				F1A000000000000000000032 /* CurrencyMetadataTests.swift */,
 				F30000000000000000000031 /* MigrationTests.swift */,
+				F40000000000000000000131 /* RepositoryTests.swift */,
 				F10000000000000000000025 /* LedgerCalculatorTests.swift */,
 				F10000000000000000000026 /* ExchangeRateSnapshotTests.swift */,
 				F10000000000000000000027 /* TransactionGrouperTests.swift */,
@@ -385,6 +394,7 @@
 			children = (
 				F1A000000000000000000042 /* Models */,
 				F1A000000000000000000043 /* Ledger */,
+				F4C000000000000000000001 /* Repositories */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -410,6 +420,14 @@
 			path = Ledger;
 			sourceTree = "<group>";
 		};
+		F4C000000000000000000001 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				F4000000000000000000001F /* LedgerRepositories.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
 		F1A000000000000000000045 /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -423,6 +441,8 @@
 			isa = PBXGroup;
 			children = (
 				F2000000000000000000002A /* Persistence */,
+				F40000000000000000000029 /* Mappers */,
+				F4000000000000000000002A /* Repositories */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -446,6 +466,23 @@
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
+
+		F40000000000000000000029 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				F40000000000000000000020 /* ManagedMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		F4000000000000000000002A /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				F40000000000000000000021 /* CoreDataLedgerRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
 
 /* Begin PBXNativeTarget section */
 		A10000000000000000000050 /* TralletTests */ = {
@@ -587,6 +624,7 @@
 				F1A000000000000000000011 /* MoneyTests.swift in Sources */,
 				F1A000000000000000000012 /* CurrencyMetadataTests.swift in Sources */,
 				F30000000000000000000001 /* MigrationTests.swift in Sources */,
+				F40000000000000000000101 /* RepositoryTests.swift in Sources */,
 				F10000000000000000000007 /* LedgerCalculatorTests.swift in Sources */,
 				F10000000000000000000008 /* ExchangeRateSnapshotTests.swift in Sources */,
 				F10000000000000000000009 /* TransactionGrouperTests.swift in Sources */,
@@ -650,6 +688,9 @@
 				F20000000000000000000003 /* StoreMigrator.swift in Sources */,
 				F20000000000000000000004 /* StoreBackfiller.swift in Sources */,
 				F20000000000000000000005 /* StorageRecoveryView.swift in Sources */,
+				F40000000000000000000001 /* LedgerRepositories.swift in Sources */,
+				F40000000000000000000002 /* ManagedMapper.swift in Sources */,
+				F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -4,6 +4,10 @@
 //
 //  Created by Nicholas on 30/04/21.
 //
+//  Transitional compatibility facade over the shared repository. All financial
+//  writes go through the repository and the ledger; the Double parameters and
+//  legacy fields at this boundary are a documented legacy compatibility layer.
+//
 
 import Foundation
 import UIKit
@@ -11,311 +15,297 @@ import CoreData
 import MapKit
 
 class CoreDataHelper {
-    
+
     // MARK: - Variables (Context and Arrays)
-    
+
     static let openingBalanceCategory = "Opening Balance"
-    
+
     let context: NSManagedObjectContext
-    
+    private let repository: CoreDataLedgerRepository
+
     // Array of Wallets and Transactions
     var walletsArray = [Wallet]()
     var transactionsArray = [Transaction]()
-    
+
     // DateFormatter to record if this created at the same day
     var dateFormat = DateFormatter()
     var today = Date()
-    
+
     init(context: NSManagedObjectContext) {
         self.context = context
+        self.repository = CoreDataLedgerRepository(context: context)
         load()
         dateFormat.dateStyle = .full
         dateFormat.timeStyle = .none
     }
-    
+
     convenience init() {
         let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
         self.init(context: context)
     }
-    
-    deinit {
-        print("CoreDataHelper is not used anymore")
-    }
-    
+
     // MARK: - CREATE Methods for Wallet
-    
-    // Base: Mata uang yang akan digunakan dalam pencatatan transaksi
-    // Origin: Mata uang yang akan digunakan sebagai dasar conversion rate
-    func createNewWallet(thumbBackground: UIColor, thumbText: String, name: String, baseCurrency: String, baseCash: Double, originCurrency: String? = nil, originCash: Double? = nil, moneyChangedDate: Date? = nil, ccCurrency: String? = nil, ccLimit: Double? = nil) {
-        let creationDate = Date()
-        
-        // Initializing new wallet
-        let newWallet = Wallet(context: context)
-        newWallet.walletThumbBG = thumbBackground
-        newWallet.walletThumb = thumbText
-        newWallet.walletName = name
-        newWallet.walletCreationDate = creationDate
-        newWallet.walletBaseCurrency = baseCurrency
-        newWallet.walletBaseBalance = baseCash
-        
-        if let originCash = originCash,
-           let originCurrency = originCurrency {
-            newWallet.walletOriginCurrency = originCurrency
-            newWallet.walletOriginConvertionCash = originCash
+
+    // Base: currency used for recording transactions
+    // Origin: currency used as the basis for the conversion rate
+    @discardableResult
+    func createNewWallet(thumbBackground: UIColor, thumbText: String, name: String, baseCurrency: String, baseCash: Double, originCurrency: String? = nil, originCash: Double? = nil, moneyChangedDate: Date? = nil, ccCurrency: String? = nil, ccLimit: Double? = nil) -> Bool {
+        guard let currency = CurrencyMetadata(code: baseCurrency) else {
+            AppLog.persistence.error("Wallet creation rejected: unsupported currency code")
+            return false
         }
-        
+
+        var homeCurrency: CurrencyMetadata?
+        var defaultRate: ExchangeRateSnapshot?
+        if let originCurrency = originCurrency, let origin = CurrencyMetadata(code: originCurrency) {
+            homeCurrency = origin
+            if origin.code == currency.code {
+                defaultRate = try? ExchangeRateSnapshot(homeCurrency: origin, rate: 1, source: .manual, capturedAt: moneyChangedDate ?? Date())
+            } else if let originCash = originCash, originCash > 0, baseCash > 0 {
+                let originDecimal = Decimal(string: String(describing: originCash), locale: Locale(identifier: "en_US_POSIX")) ?? 0
+                let baseDecimal = Decimal(string: String(describing: baseCash), locale: Locale(identifier: "en_US_POSIX")) ?? 0
+                if baseDecimal > 0 {
+                    defaultRate = try? ExchangeRateSnapshot(
+                        homeCurrency: origin,
+                        rate: originDecimal / baseDecimal,
+                        source: .manual,
+                        capturedAt: moneyChangedDate ?? Date()
+                    )
+                }
+            }
+        }
+
+        var cardLimit: Money?
+        var cardLimitCurrency: CurrencyMetadata?
         if let ccCurrency = ccCurrency,
+           let limitCurrency = CurrencyMetadata(code: ccCurrency),
            let ccLimit = ccLimit {
-            newWallet.walletCreditCardCurrency = ccCurrency
-            newWallet.walletCreditCardLimit = ccLimit
+            cardLimit = Money.legacy(ccLimit, currency: limitCurrency).money
+            cardLimitCurrency = limitCurrency
         }
-        
-        walletsArray.append(newWallet)
-        
-        // For opening balance (money on a wallet)
-        let openingBalanceTransaction = Transaction(context: context)
-        openingBalanceTransaction.parentWallet = newWallet
-        openingBalanceTransaction.transCategory = "Opening Balance"
-        openingBalanceTransaction.transType = TransactionType.income.rawValue
-        openingBalanceTransaction.transDateTime = creationDate
-        openingBalanceTransaction.transAmount = baseCash
-        
-        transactionsArray.append(openingBalanceTransaction)
-        
-        if !save() {
-            walletsArray.removeAll { $0 === newWallet }
-            transactionsArray.removeAll { $0 === openingBalanceTransaction }
+
+        let draft = WalletDraft(
+            name: name,
+            currency: currency,
+            openingBalance: Money.legacy(baseCash, currency: currency).money,
+            homeCurrency: homeCurrency,
+            defaultRate: defaultRate,
+            cardLimit: cardLimit,
+            cardLimitCurrency: cardLimitCurrency,
+            thumbText: thumbText,
+            thumbBackgroundData: Self.thumbBackgroundData(from: thumbBackground)
+        )
+
+        do {
+            let snapshot = try repository.createWallet(draft)
+            load()
+            moveWalletToEnd(id: snapshot.id)
+            return true
+        } catch {
+            AppLog.persistence.error("Wallet creation failed: \(String(describing: error))")
+            return false
         }
     }
-    
+
     // MARK: - READ Methods for Wallet
     func getSpecificWallet(at index: Int) -> Wallet {
         return walletsArray[index]
     }
-    
+
     func getSpecificWallet(matching objectID: NSManagedObjectID) -> Wallet? {
         return walletsArray.first { $0.objectID == objectID }
     }
-    
+
     // MARK: - UPDATE Methods for Wallet
     /// Updates wallet metadata (name and thumbnail) in one save, identified by
-    /// the managed object itself. Returns false and rolls back on save failure.
+    /// persistent identity. Returns false and rolls back on save failure.
     /// Balances and currencies are intentionally not touched here.
     @discardableResult
     func updateWalletInfo(_ wallet: Wallet, name: String, thumbText: String, thumbBackground: UIColor) -> Bool {
-        wallet.walletName = name
-        wallet.walletThumb = thumbText
-        wallet.walletThumbBG = thumbBackground
-        return save()
-    }
-    
-    // MARK: - DELETE Methods for Wallet
-    func deleteWallet(at index: Int) {
-        // Delete the transaction relates to the wallet
-        deleteTransaction(for: walletsArray[index])
-        
-        // Delete the wallet and done
-        context.delete(walletsArray[index])
-        walletsArray.remove(at: index)
-        save()
-    }
-    
-    // MARK: - CREATE Methods for Transaction
-    func createTransaction(_ wallet: Wallet, for type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, note: String? = nil, attachments: [UIImage]? = nil) {
-        let newTransaction = Transaction(context: context)
-        
-        // Mandatory fields
-        newTransaction.transType = String(type.rawValue)
-        newTransaction.transCategory = category
-        newTransaction.transDateTime = transactionDate
-        newTransaction.parentWallet = wallet
-        newTransaction.transAmount = amount
-        
-        newTransaction.transNotes = note
-        
-        if type == .expense {
-            newTransaction.transPaymentMethod = method.rawValue
-        } else {
-            newTransaction.transPaymentMethod = nil
-        }
-        
-        if let attachments = attachments {
-            newTransaction.transAttachments = attachments as NSObject
-        }
-        
-        if let location = location {
-            newTransaction.transLocationItem = location
-            newTransaction.transLocationKeyword = location.name
-        }
-        
-        transactionsArray.append(newTransaction)
-        
+        guard let identity = ensureIdentity(for: wallet) else { return false }
+        let metadata = WalletMetadataUpdate(
+            name: name,
+            thumbText: thumbText,
+            thumbBackgroundData: Self.thumbBackgroundData(from: thumbBackground)
+        )
         do {
-            try reconcileWalletTotals(for: wallet)
+            try repository.updateWallet(id: identity, metadata: metadata)
+            load()
+            return true
         } catch {
-            context.rollback()
-            transactionsArray.removeAll { $0 === newTransaction }
-            return
-        }
-        
-        if !save() {
-            transactionsArray.removeAll { $0 === newTransaction }
+            AppLog.persistence.error("Wallet update failed: \(String(describing: error))")
+            return false
         }
     }
-    
+
+    // MARK: - DELETE Methods
+    @discardableResult
+    func deleteWallet(at index: Int) -> Bool {
+        guard walletsArray.indices.contains(index) else { return false }
+        return deleteWallet(walletsArray[index])
+    }
+
+    /// Deletes a wallet by persistent identity (never by name or position).
+    @discardableResult
+    func deleteWallet(_ wallet: Wallet) -> Bool {
+        guard let identity = ensureIdentity(for: wallet) else { return false }
+        do {
+            try repository.deleteWallet(id: identity, operationID: UUID())
+            load()
+            return true
+        } catch {
+            AppLog.persistence.error("Wallet deletion failed: \(String(describing: error))")
+            return false
+        }
+    }
+
+    /// Deletes one transaction by persistent identity. The protected opening
+    /// balance entry is rejected.
+    @discardableResult
+    func deleteTransaction(_ transaction: Transaction) -> Bool {
+        guard transaction.transCategory != Self.openingBalanceCategory,
+              transaction.kind.flatMap(TransactionKind.init(rawValue:)) != .openingBalance,
+              let identity = transaction.id else { return false }
+        do {
+            try repository.deleteTransaction(id: identity, operationID: UUID())
+            load()
+            return true
+        } catch {
+            AppLog.persistence.error("Transaction deletion failed: \(String(describing: error))")
+            return false
+        }
+    }
+
+    // MARK: - CREATE Methods for Transaction
+    @discardableResult
+    func createTransaction(_ wallet: Wallet, for type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
+        guard let walletID = ensureIdentity(for: wallet),
+              let currency = ManagedMapper.currency(for: wallet) else { return false }
+
+        let kind: TransactionKind = type == .income ? .topUp : (method == .cc ? .cardExpense : .cashExpense)
+        let draft = TransactionDraft(
+            walletID: walletID,
+            kind: kind,
+            amount: Money.legacy(amount, currency: currency).money,
+            category: category,
+            date: transactionDate,
+            paymentMethod: PaymentMethod.forKind(kind),
+            notes: note,
+            location: Self.locationInfo(from: location),
+            attachments: Self.attachmentDrafts(from: attachments),
+            replacesAttachments: attachments != nil
+        )
+
+        do {
+            let snapshot = try repository.createTransaction(draft)
+            load()
+            moveTransactionToEnd(id: snapshot.id)
+            if let created = transactionsArray.first(where: { $0.id == snapshot.id }) {
+                mirrorLegacyPayload(on: created, images: attachments, item: location, clearsLocation: false)
+            }
+            return true
+        } catch {
+            AppLog.persistence.error("Transaction creation failed: \(String(describing: error))")
+            return false
+        }
+    }
+
     // MARK: - READ Methods for Transaction
-    // Sort and return array
-    func getTransactionsHeader(for wallet: Wallet) -> [Date] {
-        var header = [Date]()
-        
-        // Looping the original transaction header
-        transactionsArray.sort { left, right in
-            guard let leftDate = left.transDateTime else { return true }
-            guard let rightDate = right.transDateTime else { return true }
-            return leftDate < rightDate
+
+    /// Day headers in ascending order; `nil` marks the trailing unknown-date
+    /// section for legacy rows. Never crashes on missing dates.
+    func getTransactionsHeader(for wallet: Wallet) -> [Date?] {
+        return transactionSections(for: wallet).map { $0.day }
+    }
+
+    func readAllTransactions(for wallet: Wallet) -> [[Transaction]] {
+        return transactionSections(for: wallet).map { $0.items }
+    }
+
+    private func transactionSections(for wallet: Wallet) -> [(day: Date?, items: [Transaction])] {
+        let calendar = Calendar.current
+        let walletTransactions = transactionsArray.filter { transaction in
+            guard let parent = transaction.parentWallet else { return false }
+            return parent.objectID == wallet.objectID
         }
-        
-        for tran in transactionsArray {
-            guard let safeParent = tran.parentWallet else { return header }
-            if safeParent.isEqual(wallet) {
-                guard let dateTime = tran.transDateTime else { return header }
-                
-                if let lastIndex = header.last {
-                    if dateFormat.string(from: lastIndex) != dateFormat.string(from: dateTime) {
-                        header.append(dateTime)
-                    }
-                } else {
-                    header.append(dateTime)
+
+        func stableOrder(_ lhs: Transaction, _ rhs: Transaction) -> Bool {
+            let leftStamp = lhs.updatedAt ?? lhs.createdAt ?? lhs.transDateTime ?? .distantPast
+            let rightStamp = rhs.updatedAt ?? rhs.createdAt ?? rhs.transDateTime ?? .distantPast
+            if leftStamp != rightStamp { return leftStamp > rightStamp }
+            return (lhs.id?.uuidString ?? "") < (rhs.id?.uuidString ?? "")
+        }
+
+        let dated = walletTransactions.filter { $0.transDateTime != nil }.sorted { lhs, rhs in
+            guard let leftDate = lhs.transDateTime, let rightDate = rhs.transDateTime else { return false }
+            if leftDate != rightDate { return leftDate < rightDate }
+            return !stableOrder(lhs, rhs)
+        }
+        let undated = walletTransactions.filter { $0.transDateTime == nil }.sorted(by: stableOrder)
+
+        var sections: [(day: Date?, items: [Transaction])] = []
+        var currentDay: Date?
+        var currentItems: [Transaction] = []
+
+        for transaction in dated {
+            guard let date = transaction.transDateTime else { continue }
+            let day = calendar.startOfDay(for: date)
+            if let existingDay = currentDay, existingDay == day {
+                currentItems.append(transaction)
+            } else {
+                if let existingDay = currentDay {
+                    sections.append((existingDay, currentItems))
                 }
+                currentDay = day
+                currentItems = [transaction]
             }
         }
-        return header
-    }
-    
-    func readAllTransactions(for wallet: Wallet) -> [[Transaction]]  {
-        var transaction = [[Transaction]]()
-        
-        // Looping the original transaction header
-        transactionsArray.sort { left, right in
-            guard let leftDate = left.transDateTime else { return true }
-            guard let rightDate = right.transDateTime else { return true }
-            return leftDate < rightDate
+        if let existingDay = currentDay {
+            sections.append((existingDay, currentItems))
         }
-        
-        var tranDaily = [Transaction]()
-        let transactionHeader = self.getTransactionsHeader(for: wallet)
-        var currentDateIndex = 0
-        
-        for tran in transactionsArray {
-            if wallet.isEqual(tran.parentWallet) {
-                if let tranDate = tran.transDateTime {
-                    if dateFormat.string(from: transactionHeader[currentDateIndex]) == dateFormat.string(from: tranDate) {
-                        tranDaily.append(tran)
-                    } else {
-                        transaction.append(tranDaily)
-                        currentDateIndex += 1
-                        tranDaily.removeAll()
-                        tranDaily.append(tran)
-                    }
-                }
-            }
+        if !undated.isEmpty {
+            sections.append((nil, undated))
         }
-        
-        transaction.append(tranDaily)
-        
-        return transaction
+        return sections
     }
-    
+
     // MARK: - UPDATE Methods for Transaction
     @discardableResult
     func updateTransaction(for transaction: Transaction, on wallet: Wallet, type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
         guard transaction.parentWallet == wallet else { return false }
         guard transaction.transCategory != Self.openingBalanceCategory else { return false }
         guard amount > 0 else { return false }
-        
-        transaction.transType = type.rawValue
-        transaction.transCategory = category
-        transaction.transDateTime = transactionDate
-        transaction.transAmount = amount
-        transaction.transPaymentMethod = type == .expense ? method.rawValue : nil
-        transaction.transLocationItem = location
-        transaction.transLocationKeyword = location?.name
-        transaction.transNotes = note
-        if let attachments = attachments {
-            transaction.transAttachments = attachments as NSObject
-        }
-        
+        guard let transactionID = ensureIdentity(for: transaction),
+              let walletID = wallet.id,
+              let currency = ManagedMapper.currency(for: wallet) else { return false }
+
+        let kind: TransactionKind = type == .income ? .topUp : (method == .cc ? .cardExpense : .cashExpense)
+        let draft = TransactionDraft(
+            walletID: walletID,
+            kind: kind,
+            amount: Money.legacy(amount, currency: currency).money,
+            category: category,
+            date: transactionDate,
+            paymentMethod: PaymentMethod.forKind(kind),
+            notes: note,
+            location: Self.locationInfo(from: location),
+            attachments: Self.attachmentDrafts(from: attachments),
+            replacesAttachments: attachments != nil
+        )
+
         do {
-            try reconcileWalletTotals(for: wallet)
+            _ = try repository.updateTransaction(id: transactionID, draft: draft)
+            load()
+            mirrorLegacyPayload(on: transaction, images: attachments, item: location, clearsLocation: true)
+            return true
         } catch {
-            context.rollback()
+            AppLog.persistence.error("Transaction update failed: \(String(describing: error))")
             return false
         }
-        
-        return save()
     }
-    
-    private func reconcileWalletTotals(for wallet: Wallet) throws {
-        let transactionRequest: NSFetchRequest<Transaction> = Transaction.fetchRequest()
-        transactionRequest.predicate = NSPredicate(format: "parentWallet == %@", wallet)
-        let walletTransactions = try context.fetch(transactionRequest)
-        
-        var cashBalance = 0.0
-        var cashIncome = 0.0
-        var cashExpense = 0.0
-        var creditCardExpense = 0.0
-        
-        for transaction in walletTransactions {
-            let amount = transaction.transAmount
-            if transaction.transType == TransactionType.income.rawValue {
-                cashBalance += amount
-                if transaction.transCategory != Self.openingBalanceCategory {
-                    cashIncome += amount
-                }
-            } else if transaction.transPaymentMethod == WalletStatusType.cc.rawValue {
-                creditCardExpense += amount
-            } else {
-                cashExpense += amount
-                cashBalance -= amount
-            }
-        }
-        
-        wallet.walletBaseBalance = cashBalance
-        wallet.walletCashTotalIncome = cashIncome
-        wallet.walletCashTotalExpense = cashExpense
-        wallet.walletCreditCardExpense = creditCardExpense
-    }
-    
-    // MARK: - DELETE Methods for Transaction
-    func deleteTransaction(for wallet: Wallet) {
-        let transactionRequest: NSFetchRequest<Transaction> = Transaction.fetchRequest()
-        
-        let predicate = NSPredicate(format: "parentWallet.walletName MATCHES %@", wallet.walletName!)
-        
-        transactionRequest.predicate = predicate
 
-        var sortedTransactions = [Transaction]()
-        
-        do {
-            sortedTransactions = try context.fetch(transactionRequest)
-        } catch {
-            print("Error fetching data from context \(error)")
-        }
-        
-        for transaction in sortedTransactions {
-            guard let parentWallet = transaction.parentWallet else { return }
-            if parentWallet.isEqual(wallet) {
-                context.delete(sortedTransactions.last!)
-                sortedTransactions.removeLast()
-            }
-        }
-        
-        save()
-        
-        load()
-    }
-    
-    // MARK: - Load all data to array of Subjects and Schedules
+    // MARK: - Load all data to arrays
+
     func load() {
         let transactionRequest: NSFetchRequest<Transaction> = Transaction.fetchRequest()
         let walletRequest: NSFetchRequest<Wallet> = Wallet.fetchRequest()
@@ -323,12 +313,12 @@ class CoreDataHelper {
             walletsArray = try context.fetch(walletRequest)
             transactionsArray = try context.fetch(transactionRequest)
         } catch {
-            print("Error fetching data from context \(error)")
+            AppLog.persistence.error("Fetch failed: \(String(describing: type(of: error)))")
         }
     }
-    
-    // MARK: - Save datas after performing CRUD methods.
-    
+
+    // MARK: - Save data after performing CRUD methods.
+
     @discardableResult
     func save() -> Bool {
         guard context.hasChanges else { return true }
@@ -338,6 +328,84 @@ class CoreDataHelper {
         } catch {
             context.rollback()
             return false
+        }
+    }
+
+    // MARK: - Identity helpers
+
+    /// Fetch order is not guaranteed by Core Data, so newly created records are
+    /// moved to the end of the compatibility arrays (legacy callers use `.last`).
+    private func moveWalletToEnd(id: UUID) {
+        guard let index = walletsArray.firstIndex(where: { $0.id == id }) else { return }
+        let wallet = walletsArray.remove(at: index)
+        walletsArray.append(wallet)
+    }
+
+    private func moveTransactionToEnd(id: UUID) {
+        guard let index = transactionsArray.firstIndex(where: { $0.id == id }) else { return }
+        let transaction = transactionsArray.remove(at: index)
+        transactionsArray.append(transaction)
+    }
+
+    private func ensureIdentity(for wallet: Wallet) -> UUID? {
+        if let id = wallet.id { return id }
+        guard let currency = ManagedMapper.currency(for: wallet) else { return nil }
+        let id = UUID()
+        wallet.id = id
+        wallet.currencyScale = currency.scale
+        wallet.updatedAt = wallet.walletCreationDate
+        return save() ? id : nil
+    }
+
+    private func ensureIdentity(for transaction: Transaction) -> UUID? {
+        if let id = transaction.id { return id }
+        let id = UUID()
+        transaction.id = id
+        return save() ? id : nil
+    }
+
+    // MARK: - Legacy conversion helpers
+
+    /// Derives the legacy render payload (`transAttachments`, `transLocationItem`)
+    /// from what the user just provided so existing UIKit screens keep working
+    /// until T1.7 switches them to the Attachment model. The attachment rows and
+    /// primitive location fields remain authoritative.
+    private func mirrorLegacyPayload(on transaction: Transaction, images: [UIImage]?, item: MKMapItem?, clearsLocation: Bool) {
+        var changed = false
+        if let images = images {
+            transaction.transAttachments = images as NSObject
+            changed = true
+        }
+        if let item = item {
+            transaction.transLocationItem = item
+            transaction.transLocationKeyword = item.name
+            changed = true
+        } else if clearsLocation {
+            transaction.transLocationItem = nil
+            changed = true
+        }
+        if changed { _ = save() }
+    }
+
+    static func thumbBackgroundData(from color: UIColor) -> Data? {
+        return try? NSKeyedArchiver.archivedData(withRootObject: color, requiringSecureCoding: true)
+    }
+
+    static func locationInfo(from item: MKMapItem?) -> LocationInfo? {
+        guard let item = item else { return nil }
+        let name = item.name ?? item.placemark.title ?? "Location"
+        return LocationInfo(
+            name: name,
+            latitude: item.placemark.coordinate.latitude,
+            longitude: item.placemark.coordinate.longitude
+        )
+    }
+
+    static func attachmentDrafts(from images: [UIImage]?) -> [AttachmentDraft] {
+        guard let images = images else { return [] }
+        return images.compactMap { image in
+            guard let data = image.pngData() else { return nil }
+            return AttachmentDraft(data: data, mimeType: "image/png", capturedAt: nil)
         }
     }
 }

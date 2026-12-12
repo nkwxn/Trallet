@@ -72,16 +72,31 @@ class TripWallets: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-        if editingStyle == .delete {
-            tableView.beginUpdates()
-            
-            // TODO: Masukkan query delete disini
-            cdHelper.deleteWallet(at: indexPath.row)
-            tableView.deleteRows(at: [indexPath], with: .automatic)
-            
-            tableView.endUpdates()
-            print(cdHelper.walletsArray)
-        }
+        guard editingStyle == .delete else { return }
+        guard cdHelper.walletsArray.indices.contains(indexPath.row) else { return }
+        let wallet = cdHelper.walletsArray[indexPath.row]
+
+        let alert = UIAlertController(
+            title: "Delete Wallet?",
+            message: "This permanently deletes the wallet and all of its transactions.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { [weak self] _ in
+            guard let self = self else { return }
+            if self.cdHelper.deleteWallet(wallet) {
+                self.tableView.reloadData()
+            } else {
+                let failure = UIAlertController(
+                    title: "Unable to delete wallet",
+                    message: "Nothing was removed. Please try again.",
+                    preferredStyle: .alert
+                )
+                failure.addAction(UIAlertAction(title: "Okay", style: .default))
+                self.present(failure, animated: true)
+            }
+        })
+        present(alert, animated: true)
     }
     
     // MARK: - Navigation
@@ -101,7 +116,7 @@ class TripWallets: UITableViewController {
             guard let indexPath = self.tableView.indexPathForSelectedRow else { return }
             dest.cdWallet = cdHelper.getSpecificWallet(at: indexPath.row) // Get this from selected row
         default:
-            print("Error: Segue not identified for data transfer")
+            AppLog.ui.error("Unhandled segue in wallet list")
         }
     }
 }

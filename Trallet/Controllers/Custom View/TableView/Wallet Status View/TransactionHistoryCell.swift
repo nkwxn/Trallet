@@ -41,12 +41,17 @@ class TransactionHistoryHeader: UITableViewHeaderFooterView, MaskedCorner {
     @IBOutlet weak var borderView: UIView!
     @IBOutlet weak var lblDate: UILabel!
     var formatter = DateFormatter()
-    
-    var transactionDate: Date! {
+
+    /// `nil` renders the trailing unknown-date section for legacy rows.
+    var transactionDate: Date? {
         didSet {
             formatter.dateStyle = .full
             formatter.timeStyle = .none
-            lblDate.text = formatter.string(from: transactionDate)
+            if let transactionDate = transactionDate {
+                lblDate.text = formatter.string(from: transactionDate)
+            } else {
+                lblDate.text = "Unknown date"
+            }
         }
     }
     
@@ -106,8 +111,12 @@ class TransactionHistoryCell: UITableViewCell {
             let timeFormat = DateFormatter()
             timeFormat.timeStyle = .short
             timeFormat.dateStyle = .none
-            guard let tDateTime = cdTransaction.transDateTime else { return }
-            transactionTimeLabel.text = timeFormat.string(from: tDateTime)
+            if let tDateTime = cdTransaction.transDateTime {
+                transactionTimeLabel.text = timeFormat.string(from: tDateTime)
+            } else {
+                // Legacy rows without a date stay visible; the date is unknown.
+                transactionTimeLabel.text = "Unknown time"
+            }
             
             // Declare safe variables (optional -> non-optionals)
             guard let type = cdTransaction.transType else { return }
@@ -170,8 +179,6 @@ class TransactionHistoryCell: UITableViewCell {
     
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-        print("Selected transaction: \(cdTransaction!)")
-        
     }
 }
 

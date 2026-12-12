@@ -132,6 +132,48 @@ class WalletDetailController: UITableViewController {
         }
     }
     
+    // MARK: - Swipe to Delete
+    override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        guard indexPath.section > 0 else { return nil }
+        let sections = cdHelper.readAllTransactions(for: cdWallet)
+        guard indexPath.section - 1 < sections.count,
+              indexPath.row < sections[indexPath.section - 1].count else { return nil }
+        let transaction = sections[indexPath.section - 1][indexPath.row]
+
+        // The protected opening balance entry is never deletable.
+        if transaction.transCategory == CoreDataHelper.openingBalanceCategory { return nil }
+
+        let delete = UIContextualAction(style: .destructive, title: "Delete") { [weak self] _, _, completion in
+            // Complete the swipe first so the confirmation alert can present.
+            completion(true)
+            guard let self = self else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                let alert = UIAlertController(
+                    title: "Delete Transaction?",
+                    message: "This permanently removes the transaction from the wallet.",
+                    preferredStyle: .alert
+                )
+                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+                alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { _ in
+                    if self.cdHelper.deleteTransaction(transaction) {
+                        self.tableView.reloadData()
+                    } else {
+                        let failure = UIAlertController(
+                            title: "Unable to delete transaction",
+                            message: "Nothing was removed. Please try again.",
+                            preferredStyle: .alert
+                        )
+                        failure.addAction(UIAlertAction(title: "Okay", style: .default))
+                        self.present(failure, animated: true)
+                    }
+                })
+                self.present(alert, animated: true)
+            }
+        }
+        delete.accessibilityLabel = "Delete transaction"
+        return UISwipeActionsConfiguration(actions: [delete])
+    }
+    
     override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         switch section {
         case 0:

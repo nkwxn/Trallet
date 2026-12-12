@@ -188,51 +188,13 @@ enum StoreBackfiller {
         )
     }
 
-    /// Recomputes legacy cached totals from the transactions themselves. This is
-    /// the sanctioned legacy cache reconciliation (ARCHITECTURE §7.4); the new
-    /// schema is authoritative and the Double fields become derived values.
-    private static func reconcileLegacyTotals(wallets: [Wallet], anomalies: inout Int) throws {
-        for wallet in wallets {
-            guard let code = wallet.walletBaseCurrency,
-                  let currency = CurrencyMetadata(code: code) else { continue }
-            let transactions = wallet.transactions?.allObjects as? [Transaction] ?? []
-
-            var funding = Money.zero(currency)
-            var topUps = Money.zero(currency)
-            var cash = Money.zero(currency)
-            var card = Money.zero(currency)
-
-            do {
-                for transaction in transactions {
-                    guard let kind = transaction.kind.flatMap(TransactionKind.init(rawValue:)) else { continue }
-                    let amount = Money(minorUnits: transaction.amountMinor, currency: currency)
-                    switch kind {
-                    case .openingBalance:
-                        funding = try funding.adding(amount)
-                    case .topUp:
-                        funding = try funding.adding(amount)
-                        topUps = try topUps.adding(amount)
-                    case .cashExpense:
-                        cash = try cash.adding(amount)
-                    case .cardExpense:
-                        card = try card.adding(amount)
-                    }
-                }
-                let balance = try funding.subtracting(cash)
-                wallet.walletBaseBalance = decimalDouble(balance)
-                wallet.walletCashTotalIncome = decimalDouble(topUps)
-                wallet.walletCashTotalExpense = decimalDouble(cash)
-                wallet.walletCreditCardExpense = decimalDouble(card)
-            } catch {
-                // Ambiguous sums are preserved rather than guessed.
-                anomalies += 1
-                continue
-            }
+    /// Recomputes legacy cached totals from the transactions themselves through
+    /// the shared mapper (single reconciliation implementation).
+    private static func reconcileLegacyTotals(wallets: [Wallet], anomalies: inout Int) {
+        for wallet in wallets where ManagedMapper.reconcileLegacyTotals(for: wallet) == false {
+            // Unknown currency or unrepresentable sums: preserve recorded values.
+            anomalies += 1
         }
-    }
-
-    private static func decimalDouble(_ money: Money) -> Double {
-        NSDecimalNumber(decimal: money.majorUnits).doubleValue
     }
 
     private static func hasUnassignedIdentifiers(in context: NSManagedObjectContext) -> Bool {

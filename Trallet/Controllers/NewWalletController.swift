@@ -14,6 +14,7 @@ class NewWalletController: UITableViewController {
     // Edit mode: when set, this screen updates the existing wallet's name and
     // thumbnail instead of creating a new wallet.
     var editWallet: Wallet?
+    private var isSaving = false
     var prevDelegate: PreviousPageDelegate?
     
     @IBOutlet weak var btnDone: UIBarButtonItem!
@@ -91,6 +92,9 @@ class NewWalletController: UITableViewController {
                let walletName = walletName,
                let baseCurrency = baseCurrency,
                let baseCash = baseCash {
+                guard !isSaving else { return }
+                isSaving = true
+                defer { isSaving = false }
                 if !goingOverseas {
                     originCurrency = nil
                     originCash = nil
@@ -100,9 +104,13 @@ class NewWalletController: UITableViewController {
                     ccLimit = nil
                     ccCurrency = nil
                 }
-                self.dismiss(animated: true) {
-                    self.cdHelper.createNewWallet(thumbBackground: thumbBG, thumbText: thumbTxt, name: walletName, baseCurrency: baseCurrency, baseCash: baseCash, originCurrency: self.originCurrency, originCash: self.originCash, moneyChangedDate: self.moneyChangedDate, ccCurrency: self.ccCurrency, ccLimit: self.ccLimit)
-                    self.walletCollections.tableView.reloadData()
+                let didCreate = self.cdHelper.createNewWallet(thumbBackground: thumbBG, thumbText: thumbTxt, name: walletName, baseCurrency: baseCurrency, baseCash: baseCash, originCurrency: self.originCurrency, originCash: self.originCash, moneyChangedDate: self.moneyChangedDate, ccCurrency: self.ccCurrency, ccLimit: self.ccLimit)
+                if didCreate {
+                    self.dismiss(animated: true) {
+                        self.walletCollections.tableView.reloadData()
+                    }
+                } else {
+                    showAlert(title: "Unable to create new wallet", message: "Your details weren't saved. Please review the values and try again.")
                 }
             } else {
                 showAlert()

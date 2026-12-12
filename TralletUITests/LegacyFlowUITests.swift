@@ -284,7 +284,36 @@ final class LegacyFlowUITests: XCTestCase {
         XCTAssertTrue(deleteButton.waitForExistence(timeout: 5))
         deleteButton.tap()
 
+        // Wallet deletion now requires explicit confirmation.
+        let confirm = app.alerts.buttons["Delete"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Traveling really soon")).firstMatch.waitForExistence(timeout: 10))
+    }
+
+    func testTransactionDeletionFromHistoryWithConfirmation() {
+        launch(seed: true)
+        openAuditWallet()
+
+        let rows = app.tables["TransactionHistory"].cells.matching(identifier: "TransactionRow")
+        XCTAssertGreaterThan(rows.count, 0)
+        let rowCountBefore = rows.count
+
+        // Open the first transaction, delete it through the confirmed action.
+        rows.element(boundBy: 0).tap()
+        XCTAssertTrue(app.navigationBars["View Transaction"].waitForExistence(timeout: 5))
+
+        let deleteButton = app.toolbars.buttons["DeleteTransactionButton"].firstMatch
+        XCTAssertTrue(deleteButton.waitForExistence(timeout: 5))
+        deleteButton.tap()
+
+        let confirm = app.alerts.buttons["Delete"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+
+        XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
+        XCTAssertLessThan(app.tables["TransactionHistory"].cells.matching(identifier: "TransactionRow").count, rowCountBefore)
     }
 
     func testCreatedWalletSurvivesRelaunch() {
