@@ -57,7 +57,7 @@ class WalletThumbnailController: UIViewController {
     }
     
     @IBAction func settingChanged(_ sender: UISegmentedControl) {
-        print(sender.selectedSegmentIndex)
+
         switch sender.selectedSegmentIndex {
         case 0:
             enableTextEmoji(true)
@@ -65,7 +65,7 @@ class WalletThumbnailController: UIViewController {
         case 1:
             enableTextEmoji(false)
         default:
-            print("Segment not identified")
+            AppLog.ui.error("Unhandled thumbnail segment selection")
         }
     }
     

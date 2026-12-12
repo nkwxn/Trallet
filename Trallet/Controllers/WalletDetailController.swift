@@ -111,7 +111,7 @@ class WalletDetailController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         switch indexPath.section {
         case 0:
-            print("Nothing to select")
+            break
         default:
             performSegue(withIdentifier: "viewTransactionDetail", sender: self)
         }

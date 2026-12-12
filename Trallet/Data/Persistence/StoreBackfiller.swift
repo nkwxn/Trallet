@@ -8,6 +8,7 @@
 
 import CoreData
 import Foundation
+import MapKit
 
 struct MigrationReport: Equatable {
     let walletCount: Int
@@ -66,6 +67,12 @@ enum StoreBackfiller {
     /// report on first run and `nil` on later launches.
     @discardableResult
     static func runIfNeeded(container: NSPersistentContainer) throws -> MigrationReport? {
+        let report = try runCoreBackfillIfNeeded(container: container)
+        try runMediaMigrationIfNeeded(container: container)
+        return report
+    }
+
+    private static func runCoreBackfillIfNeeded(container: NSPersistentContainer) throws -> MigrationReport? {
         guard let store = container.persistentStoreCoordinator.persistentStores.first,
               let storeURL = store.url else { return nil }
 
@@ -205,5 +212,63 @@ enum StoreBackfiller {
         let walletCount = (try? context.count(for: walletRequest)) ?? 0
         let transactionCount = (try? context.count(for: transactionRequest)) ?? 0
         return walletCount > 0 || transactionCount > 0
+    }
+
+    // MARK: - Media and location migration (repeatable, idempotent)
+
+    private static func runMediaMigrationIfNeeded(container: NSPersistentContainer) throws {
+        guard let store = container.persistentStoreCoordinator.persistentStores.first,
+              let storeURL = store.url else { return }
+        let markerURL = StoreMigrator.mediaMarkerURL(forStoreAt: storeURL)
+        if FileManager.default.fileExists(atPath: markerURL.path) { return }
+
+        let context = container.viewContext
+        let transactions = try context.fetch(Transaction.fetchRequest())
+        var migratedAttachments = 0
+        var migratedLocations = 0
+
+        for transaction in transactions {
+            if transaction.locationName == nil,
+               let item = transaction.transLocationItem as? MKMapItem {
+                let name = item.name ?? item.placemark.title
+                if let name = name, !name.isEmpty {
+                    transaction.locationName = name
+                    let coordinate = item.placemark.coordinate
+                    if (-90...90).contains(coordinate.latitude), (-180...180).contains(coordinate.longitude) {
+                        transaction.latitude = coordinate.latitude
+                        transaction.longitude = coordinate.longitude
+                    }
+                    migratedLocations += 1
+                }
+            }
+
+            let existing = transaction.attachments as? Set<Attachment> ?? []
+            if existing.isEmpty,
+               let images = transaction.transAttachments as? [UIImage],
+               !images.isEmpty {
+                for (index, image) in images.enumerated() {
+                    guard let data = image.pngData() else { continue }
+                    let attachment = NSEntityDescription.insertNewObject(forEntityName: "Attachment", into: context) as? Attachment
+                    attachment?.id = UUID()
+                    attachment?.transaction = transaction
+                    attachment?.content = data
+                    attachment?.mimeType = "image/png"
+                    attachment?.createdAt = transaction.transDateTime ?? transaction.createdAt
+                    attachment?.sortOrder = Int16(index)
+                    migratedAttachments += 1
+                }
+            }
+        }
+
+        if context.hasChanges {
+            do {
+                try context.save()
+            } catch {
+                context.rollback()
+                throw error
+            }
+        }
+        try Data().write(to: markerURL, options: .atomic)
+        AppLog.media.info("Media migration finished: attachments \(migratedAttachments, privacy: .public), locations \(migratedLocations, privacy: .public)")
     }
 }

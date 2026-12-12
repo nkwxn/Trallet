@@ -75,6 +75,7 @@
 		F40000000000000000000002 /* ManagedMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000020 /* ManagedMapper.swift */; };
 		F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000021 /* CoreDataLedgerRepository.swift */; };
 		F40000000000000000000101 /* RepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000131 /* RepositoryTests.swift */; };
+		F50000000000000000000002 /* AttachmentLocationMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000032 /* AttachmentLocationMigrationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -168,6 +169,7 @@
 		F40000000000000000000020 /* ManagedMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedMapper.swift; sourceTree = "<group>"; };
 		F40000000000000000000021 /* CoreDataLedgerRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataLedgerRepository.swift; sourceTree = "<group>"; };
 		F40000000000000000000131 /* RepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepositoryTests.swift; sourceTree = "<group>"; };
+		F50000000000000000000032 /* AttachmentLocationMigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentLocationMigrationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -224,6 +226,7 @@
 				F1A000000000000000000032 /* CurrencyMetadataTests.swift */,
 				F30000000000000000000031 /* MigrationTests.swift */,
 				F40000000000000000000131 /* RepositoryTests.swift */,
+				F50000000000000000000032 /* AttachmentLocationMigrationTests.swift */,
 				F10000000000000000000025 /* LedgerCalculatorTests.swift */,
 				F10000000000000000000026 /* ExchangeRateSnapshotTests.swift */,
 				F10000000000000000000027 /* TransactionGrouperTests.swift */,
@@ -625,6 +628,7 @@
 				F1A000000000000000000012 /* CurrencyMetadataTests.swift in Sources */,
 				F30000000000000000000001 /* MigrationTests.swift in Sources */,
 				F40000000000000000000101 /* RepositoryTests.swift in Sources */,
+				F50000000000000000000002 /* AttachmentLocationMigrationTests.swift in Sources */,
 				F10000000000000000000007 /* LedgerCalculatorTests.swift in Sources */,
 				F10000000000000000000008 /* ExchangeRateSnapshotTests.swift in Sources */,
 				F10000000000000000000009 /* TransactionGrouperTests.swift in Sources */,

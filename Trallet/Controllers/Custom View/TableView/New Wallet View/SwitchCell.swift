@@ -43,14 +43,14 @@ class SwitchCell: UITableViewCell {
 
     @IBAction func switchValueChanged(_ sender: UISwitch) {
         // Identify which enum and change bool value
-        print(sender.isOn)
+
         switch switchEnum {
         case .goingOverseas:
             newWalletView.goingOverseas = sender.isOn
         case .planUseCC:
             newWalletView.planningUseCC = sender.isOn
         case .none:
-            print("None of the enums are here")
+            AppLog.ui.error("Unhandled wallet switch type")
         }
         
         // Reload the TableView

@@ -34,10 +34,8 @@ class WalletStatusCell: UITableViewCell {
                 exchangeCCTitleLabel.text = "Transaction Limit"
                 totalHeight.constant = 0
             default:
-                print("Unidentified")
+                AppLog.ui.error("Unhandled wallet status type")
             }
-            print(totalStackView.frame.size.height
-            )
         }
     }
     
@@ -64,6 +62,15 @@ class WalletStatusCell: UITableViewCell {
                 baseCurrencyBalanceLabel.text = nf.string(from: NSNumber(value: cdWallet.walletCreditCardExpense))
                 baseCurrencyLabel.text = cdWallet.walletBaseCurrency
                 
+                // A limit recorded in a different currency is reference
+                // information only; remaining limits are never calculated.
+                if let ccCurrency = cdWallet.walletCreditCardCurrency,
+                   ccCurrency != cdWallet.walletBaseCurrency {
+                    exchangeCCTitleLabel.text = "Transaction Limit (reference)"
+                } else {
+                    exchangeCCTitleLabel.text = "Transaction Limit"
+                }
+                
                 if let ccCurrency = cdWallet.walletCreditCardCurrency {
                     homeCurrencyLabel.text = ccCurrency
                     homeCurrencyBalanceLabel.text = nf.string(from: NSNumber(value: cdWallet.walletCreditCardLimit))
@@ -71,7 +78,7 @@ class WalletStatusCell: UITableViewCell {
                     exchangedLimitHeight.constant = 0
                 }
             case .none:
-                print("none")
+                break
             }
             
         }

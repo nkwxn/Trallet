@@ -5,6 +5,7 @@
 //  Created by Nicholas on 03/05/21.
 //
 
+import PhotosUI
 import UIKit
 
 class AttachmentCell: UITableViewCell {
@@ -43,9 +44,13 @@ class AttachmentCell: UITableViewCell {
     @IBAction func btnAddPressed(_ sender: UIButton) {
         let actionSheet = UIAlertController(title: "Add images from", message: nil, preferredStyle: .actionSheet)
         actionSheet.addAction(UIAlertAction(title: "Gallery", style: .default) { action in
-            // Open the image selector
-            self.imagePicker.sourceType = .savedPhotosAlbum
-            self.relatedView?.present(self.imagePicker, animated: true, completion: nil)
+            // PHPicker: no photo-library permission prompt is required.
+            var configuration = PHPickerConfiguration(photoLibrary: .shared())
+            configuration.filter = .images
+            configuration.selectionLimit = 0
+            let picker = PHPickerViewController(configuration: configuration)
+            picker.delegate = self
+            self.relatedView?.present(picker, animated: true, completion: nil)
         })
         actionSheet.addAction(UIAlertAction(title: "Camera", style: .default) { action in
             // Open the camera
@@ -53,7 +58,60 @@ class AttachmentCell: UITableViewCell {
             self.relatedView?.present(self.imagePicker, animated: true, completion: nil)
         })
         actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        if let popover = actionSheet.popoverPresentationController {
+            popover.sourceView = sender
+            popover.sourceRect = sender.bounds
+        }
         relatedView?.present(actionSheet, animated: true)
+    }
+}
+
+extension AttachmentCell: PHPickerViewControllerDelegate {
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true)
+        guard !results.isEmpty else { return }
+
+        let remaining = max(0, CoreDataLedgerRepository.maximumAttachmentsPerTransaction - (imgArray?.count ?? 0))
+        guard remaining > 0 else {
+            reportAttachmentLimit()
+            return
+        }
+        let acceptedResults = Array(results.prefix(remaining))
+
+        var loaded = [UIImage?](repeating: nil, count: acceptedResults.count)
+        let group = DispatchGroup()
+        let lock = NSLock()
+        for (index, result) in acceptedResults.enumerated() {
+            group.enter()
+            result.itemProvider.loadObject(ofClass: UIImage.self) { object, _ in
+                lock.lock()
+                loaded[index] = object as? UIImage
+                lock.unlock()
+                group.leave()
+            }
+        }
+        group.notify(queue: .main) { [weak self] in
+            guard let self = self else { return }
+            let images = loaded.compactMap { $0 }
+            self.imgArray?.append(contentsOf: images)
+            self.delegate?.sendAttachments(self.imgArray)
+            self.imgCollectionView.reloadData()
+            self.relatedView?.tableView.beginUpdates()
+            self.relatedView?.tableView.endUpdates()
+            if results.count > acceptedResults.count {
+                self.reportAttachmentLimit()
+            }
+        }
+    }
+
+    private func reportAttachmentLimit() {
+        let alert = UIAlertController(
+            title: "Attachment Limit",
+            message: "You can add up to \(CoreDataLedgerRepository.maximumAttachmentsPerTransaction) receipts per transaction.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Okay", style: .default))
+        relatedView?.present(alert, animated: true)
     }
 }
 

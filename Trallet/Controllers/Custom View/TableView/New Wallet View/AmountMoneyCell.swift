@@ -18,7 +18,7 @@ class AmountMoneyCell: UITableViewCell {
             case .cc:
                 title.text = "Credit Card Limit"
             default:
-                print("Unidentified")
+                AppLog.ui.error("Unhandled money cell type")
             }
         }
     }
@@ -72,7 +72,7 @@ extension AmountMoneyCell: CurrencyPickerDelegate, UITextFieldDelegate {
     }
     
     func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason) {
-        print("\(enumWallet.rawValue): \(tfCurrency.text!) \(tfAmount.text!)")
+
         amountDelegate?.sendData(enumWallet, currencyCode: tfCurrency.text!, amount: Double("\(tfAmount.text!)"))
     }
 }

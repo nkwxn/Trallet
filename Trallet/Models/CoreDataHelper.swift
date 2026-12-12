@@ -178,7 +178,7 @@ class CoreDataHelper {
 
     // MARK: - CREATE Methods for Transaction
     @discardableResult
-    func createTransaction(_ wallet: Wallet, for type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
+    func createTransaction(_ wallet: Wallet, for type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, manualLocationName: String? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
         guard let walletID = ensureIdentity(for: wallet),
               let currency = ManagedMapper.currency(for: wallet) else { return false }
 
@@ -191,7 +191,7 @@ class CoreDataHelper {
             date: transactionDate,
             paymentMethod: PaymentMethod.forKind(kind),
             notes: note,
-            location: Self.locationInfo(from: location),
+            location: Self.locationInfo(from: location, manualName: manualLocationName),
             attachments: Self.attachmentDrafts(from: attachments),
             replacesAttachments: attachments != nil
         )
@@ -271,7 +271,7 @@ class CoreDataHelper {
 
     // MARK: - UPDATE Methods for Transaction
     @discardableResult
-    func updateTransaction(for transaction: Transaction, on wallet: Wallet, type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
+    func updateTransaction(for transaction: Transaction, on wallet: Wallet, type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, manualLocationName: String? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
         guard transaction.parentWallet == wallet else { return false }
         guard transaction.transCategory != Self.openingBalanceCategory else { return false }
         guard amount > 0 else { return false }
@@ -288,7 +288,7 @@ class CoreDataHelper {
             date: transactionDate,
             paymentMethod: PaymentMethod.forKind(kind),
             notes: note,
-            location: Self.locationInfo(from: location),
+            location: Self.locationInfo(from: location, manualName: manualLocationName),
             attachments: Self.attachmentDrafts(from: attachments),
             replacesAttachments: attachments != nil
         )
@@ -391,14 +391,19 @@ class CoreDataHelper {
         return try? NSKeyedArchiver.archivedData(withRootObject: color, requiringSecureCoding: true)
     }
 
-    static func locationInfo(from item: MKMapItem?) -> LocationInfo? {
-        guard let item = item else { return nil }
-        let name = item.name ?? item.placemark.title ?? "Location"
-        return LocationInfo(
-            name: name,
-            latitude: item.placemark.coordinate.latitude,
-            longitude: item.placemark.coordinate.longitude
-        )
+    static func locationInfo(from item: MKMapItem?, manualName: String? = nil) -> LocationInfo? {
+        if let item = item {
+            let name = item.name ?? item.placemark.title ?? "Location"
+            return LocationInfo(
+                name: name,
+                latitude: item.placemark.coordinate.latitude,
+                longitude: item.placemark.coordinate.longitude
+            )
+        }
+        if let manualName = manualName?.trimmingCharacters(in: .whitespacesAndNewlines), !manualName.isEmpty {
+            return LocationInfo(name: manualName, latitude: nil, longitude: nil)
+        }
+        return nil
     }
 
     static func attachmentDrafts(from images: [UIImage]?) -> [AttachmentDraft] {

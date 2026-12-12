@@ -61,7 +61,7 @@ class NewWalletController: UITableViewController {
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(true)
-        print("View disappeared")
+
     }
     
     // MARK: - Bar Button Pressed
@@ -267,7 +267,7 @@ class NewWalletController: UITableViewController {
             thumb.bgColor = thumbBG
             thumb.thumb = thumbTxt ?? ""
         default:
-            print("Segue not identified")
+            AppLog.ui.error("Unhandled wallet form segue")
         }
     }
     
@@ -305,7 +305,7 @@ extension NewWalletController: NewWalletHeaderDelegate, AmountMoneyDelegate, Mon
         case .cash:
             baseCurrency = currencyCode!
             baseCash = amount ?? nil
-            print(baseCurrency!)
+
         case .cc:
             ccCurrency = currencyCode!
             ccLimit = amount ?? nil

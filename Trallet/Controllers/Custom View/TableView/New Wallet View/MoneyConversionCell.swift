@@ -59,35 +59,73 @@ class MoneyConversionCell: UITableViewCell {
     }
     
     @objc func textChanged(_ textField: UITextField) {
-        guard var text = textField.text else { return }
-        if text.contains(",") {
+        if var text = textField.text, text.contains(",") {
             text.removeLast()
             textField.text = "\(text)."
         }
-        
-        guard let originRate = Double(originRateTF.text ?? "") else { return }
-        guard let targetRate = Double(targetRateTF.text ?? "") else { return }
-        if textField == originAmountTF {
-            if let originAmount = Double(self.originAmountTF.text ?? "") {
-                let targetAmount = originAmount * (targetRate / originRate)
-                self.targetAmountTF.text = String(format: "%.2f", targetAmount)
-            }
-        } else if textField == targetAmountTF {
-            if let targetAmount = Double(self.targetAmountTF.text ?? "") {
-                let originAmount = targetAmount * (originRate / targetRate)
-                self.originAmountTF.text = String(format: "%.2f", originAmount)
-            }
-        } else { // Ini kalo rate origin atau target on
-            if let originAmount = Double(self.originAmountTF.text ?? "") {
-                let targetAmount = originAmount * (targetRate / originRate)
-                self.targetAmountTF.text = String(format: "%.2f", targetAmount)
-            } else if let targetAmount = Double(self.targetAmountTF.text ?? "") {
-                let originAmount = targetAmount * (originRate / targetRate)
-                self.originAmountTF.text = String(format: "%.2f", originAmount)
-            }
+
+        guard let originRate = decimal(from: originRateTF.text),
+              let targetRate = decimal(from: targetRateTF.text),
+              originRate > 0, targetRate > 0 else {
+            markRateFieldsValid(false)
+            conversionDelegate?.moneyConversionStack(
+                baseCurrency: targetCurrencyTF.text,
+                baseAmount: nil,
+                originCurrency: originCurencyTF.text,
+                originAmount: nil
+            )
+            return
         }
-        
-        conversionDelegate?.moneyConversionStack(baseCurrency: targetCurrencyTF.text, baseAmount: Double(targetAmountTF.text ?? ""), originCurrency: originCurencyTF.text, originAmount: Double(originAmountTF.text ?? ""))
+        markRateFieldsValid(true)
+
+        // Rate direction: target (accounting) units per origin (home) unit.
+        let ratio = targetRate / originRate
+
+        if textField == originAmountTF, let originAmount = decimal(from: originAmountTF.text) {
+            let targetAmount = originAmount * ratio
+            targetAmountTF.text = formatted(targetAmount, currencyCode: targetCurrencyTF.text)
+        } else if textField == targetAmountTF, let targetAmount = decimal(from: targetAmountTF.text) {
+            let originAmount = targetAmount / ratio
+            originAmountTF.text = formatted(originAmount, currencyCode: originCurencyTF.text)
+        } else if let originAmount = decimal(from: originAmountTF.text) {
+            let targetAmount = originAmount * ratio
+            targetAmountTF.text = formatted(targetAmount, currencyCode: targetCurrencyTF.text)
+        } else if let targetAmount = decimal(from: targetAmountTF.text) {
+            let originAmount = targetAmount / ratio
+            originAmountTF.text = formatted(originAmount, currencyCode: originCurencyTF.text)
+        }
+
+        conversionDelegate?.moneyConversionStack(
+            baseCurrency: targetCurrencyTF.text,
+            baseAmount: decimal(from: targetAmountTF.text).map { NSDecimalNumber(decimal: $0).doubleValue },
+            originCurrency: originCurencyTF.text,
+            originAmount: decimal(from: originAmountTF.text).map { NSDecimalNumber(decimal: $0).doubleValue }
+        )
+    }
+
+    // MARK: - Decimal helpers
+
+    private func decimal(from text: String?) -> Decimal? {
+        guard let text = text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return nil }
+        return Decimal(string: text, locale: Locale(identifier: "en_US_POSIX"))
+    }
+
+    /// Formats a calculated amount at the currency scale (banker's rounding),
+    /// without any binary floating point arithmetic.
+    private func formatted(_ value: Decimal, currencyCode: String?) -> String {
+        let scale = currencyCode.flatMap(CurrencyMetadata.init)?.scale ?? 2
+        let rounded = Money.rounded(value, scale: scale)
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.minimumFractionDigits = Int(scale)
+        formatter.maximumFractionDigits = Int(scale)
+        return formatter.string(from: NSDecimalNumber(decimal: rounded)) ?? NSDecimalNumber(decimal: rounded).stringValue
+    }
+
+    private func markRateFieldsValid(_ isValid: Bool) {
+        let color: UIColor = isValid ? .label : .systemRed
+        originRateTF.textColor = color
+        targetRateTF.textColor = color
     }
 }
 
@@ -114,11 +152,21 @@ extension MoneyConversionCell: CurrencyPickerDelegate, UITextFieldDelegate {
             originRateTF.text = ""
             targetRateTF.text = ""
         }
-        self.conversionDelegate?.moneyConversionStack(baseCurrency: self.targetCurrencyTF.text, baseAmount: Double(self.targetAmountTF.text ?? ""), originCurrency: self.originCurencyTF.text, originAmount: Double(self.originAmountTF.text ?? ""))
+        self.conversionDelegate?.moneyConversionStack(
+            baseCurrency: self.targetCurrencyTF.text,
+            baseAmount: decimal(from: self.targetAmountTF.text).map { NSDecimalNumber(decimal: $0).doubleValue },
+            originCurrency: self.originCurencyTF.text,
+            originAmount: decimal(from: self.originAmountTF.text).map { NSDecimalNumber(decimal: $0).doubleValue }
+        )
     }
     
     // MARK: - Text Field Delegate
     func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason) {
-        conversionDelegate?.moneyConversionStack(baseCurrency: targetCurrencyTF.text, baseAmount: Double(targetAmountTF.text ?? ""), originCurrency: originCurencyTF.text, originAmount: Double(originAmountTF.text ?? ""))
+        conversionDelegate?.moneyConversionStack(
+            baseCurrency: targetCurrencyTF.text,
+            baseAmount: decimal(from: targetAmountTF.text).map { NSDecimalNumber(decimal: $0).doubleValue },
+            originCurrency: originCurencyTF.text,
+            originAmount: decimal(from: originAmountTF.text).map { NSDecimalNumber(decimal: $0).doubleValue }
+        )
     }
 }

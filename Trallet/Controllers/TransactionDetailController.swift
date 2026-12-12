@@ -40,7 +40,12 @@ class TransactionDetailController: UIViewController {
     
     var cdTransaction: Transaction! {
         didSet {
-            arrImages = cdTransaction.transAttachments as? [UIImage] ?? [UIImage]()
+            let migrated = (cdTransaction.attachments as? Set<Attachment> ?? [])
+                .sorted { $0.sortOrder < $1.sortOrder }
+                .compactMap { $0.content.flatMap(UIImage.init(data:)) }
+            arrImages = migrated.isEmpty
+                ? (cdTransaction.transAttachments as? [UIImage] ?? [UIImage]())
+                : migrated
         }
     }
     
@@ -85,7 +90,10 @@ class TransactionDetailController: UIViewController {
         
         // Set the map height to 0 of no keyword
         transLocationMap.removeAnnotations(transLocationMap.annotations)
-        if cdTransaction.transLocationKeyword == nil && cdTransaction.transLocationItem == nil {
+        let hasKeyword = cdTransaction.transLocationKeyword != nil
+        let hasLegacyItem = cdTransaction.transLocationItem != nil
+        let hasPrimitiveName = cdTransaction.locationName != nil
+        if !hasKeyword && !hasLegacyItem && !hasPrimitiveName {
             transactionLocationImage.image = nil
             mapHeight.constant = 0
         } else {
@@ -99,6 +107,18 @@ class TransactionDetailController: UIViewController {
                 let span = MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
                 let region = MKCoordinateRegion(center: coordinate, span: span)
                 self.transLocationMap.setRegion(region, animated: true)
+            } else if cdTransaction.primitiveValue(forKey: "latitude") != nil,
+                      cdTransaction.primitiveValue(forKey: "longitude") != nil {
+                let coordinate = CLLocationCoordinate2D(
+                    latitude: cdTransaction.latitude,
+                    longitude: cdTransaction.longitude
+                )
+                let annotation = MKPointAnnotation()
+                annotation.coordinate = coordinate
+                annotation.title = cdTransaction.locationName
+                transLocationMap.addAnnotation(annotation)
+                let span = MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                self.transLocationMap.setRegion(MKCoordinateRegion(center: coordinate, span: span), animated: true)
             }
         }
         
@@ -179,7 +199,7 @@ class TransactionDetailController: UIViewController {
             newTransView.transTBU = self.cdTransaction
             
         } else if segue.identifier == "viewAttachment" {
-            print("N/A")
+            // Attachment previewing is handled by the collection view.
         }
     }
 }
@@ -227,6 +247,5 @@ extension TransactionDetailController: UICollectionViewDelegate, UICollectionVie
     
     // Final view controller
     func previewingContext(_ previewingContext: UIViewControllerPreviewing, commit viewControllerToCommit: UIViewController) {
-        print("")
     }
 }

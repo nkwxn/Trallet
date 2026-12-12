@@ -37,7 +37,7 @@ class DateTimePickerCell: UITableViewCell {
     }
     
     @IBAction func dateValueChanged(_ sender: UIDatePicker) {
-        print(sender.date)
+
         pickerDelegate?.fetchDateTime(sender.date)
     }
 

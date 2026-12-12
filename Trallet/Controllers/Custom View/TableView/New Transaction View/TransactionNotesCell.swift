@@ -24,7 +24,7 @@ class TransactionNotesCell: UITableViewCell {
     }
 
     @objc func getText(_ textField: UITextField) {
-        print(textField.text ?? "")
+
         delegate?.transactionNote(textField.text)
     }
 }

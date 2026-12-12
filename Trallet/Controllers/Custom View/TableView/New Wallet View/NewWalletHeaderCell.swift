@@ -44,7 +44,7 @@ extension NewWalletHeaderCell: UITextFieldDelegate {
         return true
     }
     func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason) {
-        print("Ended editing. Text captured: \(textField.text!)")
+
         headerDelegate?.passWalletName(walletName: textField.text)
     }
 }

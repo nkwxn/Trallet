@@ -165,7 +165,7 @@ extension SelectLocationViewController: CLLocationManagerDelegate {
     }
     
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        print("Error: \(error)")
+        AppLog.location.error("Local search failed: \(String(describing: type(of: error)))")
     }
 }
 
@@ -173,11 +173,11 @@ extension SelectLocationViewController: CLLocationManagerDelegate {
 extension SelectLocationViewController: MKMapViewDelegate {
     
     func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
-        print("\(view) selected")
+
     }
     
     func mapView(_ mapView: MKMapView, didDeselect view: MKAnnotationView) {
-        print("\(view) deselected")
+
     }
 }
 

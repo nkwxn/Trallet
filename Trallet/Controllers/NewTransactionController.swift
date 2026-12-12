@@ -28,6 +28,13 @@ class NewTransactionController: UITableViewController {
         }
     }
     
+    /// Name-only location entered manually (no coordinates).
+    var manualLocationName: String? {
+        didSet {
+            locationKeyword = manualLocationName
+        }
+    }
+    
     var locationKeyword: String? {
         didSet {
             let rowTV = self.tableView.cellForRow(at: IndexPath(row: 2, section: 0))
@@ -44,7 +51,7 @@ class NewTransactionController: UITableViewController {
     private var isSaving = false
     var cdWallet: Wallet! {
         didSet {
-            print(cdWallet!)
+
         }
     }
     
@@ -72,8 +79,16 @@ class NewTransactionController: UITableViewController {
                 self.paymentType = .none
             }
             self.locationItem = transTBU?.transLocationItem as? MKMapItem
+            if self.locationItem == nil, let locationName = transTBU?.locationName {
+                self.manualLocationName = locationName
+            }
             self.notes = transTBU?.transNotes
-            self.attachments = transTBU?.transAttachments as? [UIImage]
+            let migratedAttachments = (transTBU?.attachments as? Set<Attachment> ?? [])
+                .sorted { $0.sortOrder < $1.sortOrder }
+                .compactMap { $0.content.flatMap(UIImage.init(data:)) }
+            self.attachments = migratedAttachments.isEmpty
+                ? (transTBU?.transAttachments as? [UIImage] ?? [UIImage]())
+                : migratedAttachments
             
             // Confirm if everything alright
         }
@@ -129,6 +144,7 @@ class NewTransactionController: UITableViewController {
                         amount: safeAmount,
                         paymentMethod: safePaymentMethod,
                         location: self.locationItem,
+                        manualLocationName: self.manualLocationName,
                         note: self.notes,
                         attachments: self.attachments
                     )
@@ -163,6 +179,7 @@ class NewTransactionController: UITableViewController {
                         amount: safeAmount,
                         paymentMethod: safePaymentMethod,
                         location: self.locationItem,
+                        manualLocationName: self.manualLocationName,
                         note: self.notes,
                         attachments: self.attachments
                     )
@@ -241,9 +258,7 @@ class NewTransactionController: UITableViewController {
             // Configure the cell...
             cell.textLabel?.text = "Location"
             cell.accessibilityIdentifier = "TransactionLocationRow"
-            if let locationItem = self.locationItem {
-                cell.detailTextLabel?.text = locationItem.name
-            }
+            cell.detailTextLabel?.text = self.locationItem?.name ?? self.manualLocationName
             
             return cell
         case 3:
@@ -319,6 +334,47 @@ class NewTransactionController: UITableViewController {
         tableView.endUpdates()
     }
     
+    // MARK: - Location Options
+    
+    private func presentLocationOptions() {
+        let sheet = UIAlertController(title: "Location", message: nil, preferredStyle: .actionSheet)
+        sheet.addAction(UIAlertAction(title: "Choose on Map", style: .default) { [weak self] _ in
+            self?.performSegue(withIdentifier: "openMap", sender: self)
+        })
+        sheet.addAction(UIAlertAction(title: "Enter Name Manually", style: .default) { [weak self] _ in
+            self?.promptManualLocation()
+        })
+        sheet.addAction(UIAlertAction(title: "Clear Location", style: .destructive) { [weak self] _ in
+            self?.locationItem = nil
+            self?.manualLocationName = nil
+            self?.locationKeyword = nil
+            self?.tableView.reloadRows(at: [IndexPath(row: 2, section: 0)], with: .automatic)
+        })
+        sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        if let popover = sheet.popoverPresentationController {
+            popover.sourceView = tableView
+            popover.sourceRect = tableView.rectForRow(at: IndexPath(row: 2, section: 0))
+        }
+        present(sheet, animated: true)
+    }
+    
+    private func promptManualLocation() {
+        let alert = UIAlertController(title: "Enter Location", message: nil, preferredStyle: .alert)
+        alert.addTextField { field in
+            field.placeholder = "Location name"
+            field.accessibilityIdentifier = "ManualLocationField"
+        }
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Save", style: .default) { [weak self, weak alert] _ in
+            guard let self = self else { return }
+            let name = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines)
+            self.locationItem = nil
+            self.manualLocationName = (name?.isEmpty ?? true) ? nil : name
+            self.tableView.reloadRows(at: [IndexPath(row: 2, section: 0)], with: .automatic)
+        })
+        present(alert, animated: true)
+    }
+    
     // MARK: - TableView Delegate Methods
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -327,9 +383,7 @@ class NewTransactionController: UITableViewController {
             // Perform segue open the category page
             self.performSegue(withIdentifier: "OpenCategory", sender: self)
         case 2:
-            
-            // TODO: In the future put the code to perform segue open the mapview
-            self.performSegue(withIdentifier: "openMap", sender: self)
+            presentLocationOptions()
         case 4:
             // Show Action Sheet for choosing payment method
             let actionSheet = UIAlertController(title: "Choose Payment Method", message: nil, preferredStyle: .actionSheet)
@@ -344,7 +398,7 @@ class NewTransactionController: UITableViewController {
             actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
             self.present(actionSheet, animated: true, completion: nil)
         default:
-            print("Not identified")
+            AppLog.ui.error("Unhandled transaction menu action")
         }
         
         tableView.cellForRow(at: indexPath)?.isSelected = false
@@ -413,7 +467,7 @@ extension NewTransactionController: DateTimeCategoryDelegate, TransactionAmountD
 
 extension NewTransactionController: SelectLocationDelegate {
     func locationSelected(_ location: MKMapItem) {
-        print(location)
+        self.manualLocationName = nil
         self.locationItem = location
     }
 }
