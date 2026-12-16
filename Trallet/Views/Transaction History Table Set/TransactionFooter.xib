@@ -19,7 +19,7 @@
                     <rect key="frame" x="20" y="0.0" width="373" height="93"/>
                     <color key="backgroundColor">
                         <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                     </color>
                 </view>
@@ -42,7 +42,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
     <resources>
         <namedColor>
             <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
             <color red="1" green="1" blue="1" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

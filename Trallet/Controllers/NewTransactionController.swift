@@ -18,8 +18,14 @@ class NewTransactionController: UITableViewController {
     var type: TransactionType?
     var category: String?
     var dateTime: Date? = Date()
-    var amountMoney: Double?
+    var amountMoney: Money?
     var paymentType: WalletStatusType? // can be used for payment type
+
+    /// Stable operation identity so repeated Save taps and retries reuse the
+    /// same transaction instead of creating duplicates.
+    private let draftOperationID = UUID()
+    /// Tracks whether the user changed anything, for unsaved-change cancel.
+    private var hasUnsavedChanges = false
     
     // Location, Notes, Attachments
     var locationItem: MKMapItem? {
@@ -69,7 +75,10 @@ class NewTransactionController: UITableViewController {
             }
             self.category = transTBU?.transCategory
             self.dateTime = transTBU?.transDateTime
-            self.amountMoney = transTBU?.transAmount
+            if let currency = cdWallet?.walletBaseCurrency.flatMap(CurrencyMetadata.init),
+               let amount = transTBU?.transAmount {
+                self.amountMoney = Money.legacy(amount, currency: currency).money
+            }
             switch transTBU?.transPaymentMethod {
             case "Cash":
                 self.paymentType = .cash
@@ -99,13 +108,7 @@ class NewTransactionController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         btnDone.accessibilityIdentifier = "SaveTransactionButton"
-        
-        // Uncomment the following line to preserve selection between presentations
-        // self.clearsSelectionOnViewWillAppear = false
-        
-        // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-        // self.navigationItem.rightBarButtonItem = self.editButtonItem
-        
+        navigationController?.isModalInPresentation = false
     }
     
     // Top bar button
@@ -113,92 +116,109 @@ class NewTransactionController: UITableViewController {
         if sender.isEqual(self.btnDone) {
             guard !isSaving else { return }
             isSaving = true
-            defer { isSaving = false }
-            if let transTBU = self.transTBU {
-                // Should update transaction
-                if self.type == .income {
-                    self.paymentType = .cash
-                }
-                
-                if let safeType = self.type,
-                   let safeCategory = self.category,
-                   let safeDateTime = self.dateTime,
-                   let safeAmount = self.amountMoney,
-                   let safePaymentMethod = self.paymentType {
-                    if safeCategory == CoreDataHelper.openingBalanceCategory {
-                        showProtectedEntryAlert()
-                        return
-                    }
-                    
-                    guard safeAmount > 0 else {
-                        showAlert(title: "Unable to save transaction", message: "Enter an amount greater than zero")
-                        return
-                    }
-                    
-                    let didUpdate = self.cdHelper.updateTransaction(
-                        for: transTBU,
-                        on: self.cdWallet,
-                        type: safeType,
-                        category: safeCategory,
-                        date: safeDateTime,
-                        amount: safeAmount,
-                        paymentMethod: safePaymentMethod,
-                        location: self.locationItem,
-                        manualLocationName: self.manualLocationName,
-                        note: self.notes,
-                        attachments: self.attachments
-                    )
-                    
-                    if didUpdate {
-                        self.dismiss(animated: true) {
-                            self.prevDelegate?.reloadTable()
-                        }
-                    } else {
-                        showSaveFailedAlert()
-                    }
-                } else {
-                    showAlert(title: "Unable to save transaction")
-                }
-            } else {
-                // If any field is empty, show alert message unable to add new transaction
-                if self.type == .income {
-                    self.paymentType = .cash
-                }
-                
-                if let safeType = self.type,
-                   let safeCategory = self.category,
-                   let safeDateTime = self.dateTime,
-                   let safeAmount = self.amountMoney,
-                   let safePaymentMethod = self.paymentType {
-                    
-                    let didCreate = self.cdHelper.createTransaction(
-                        self.cdWallet,
-                        for: safeType,
-                        category: safeCategory,
-                        date: safeDateTime,
-                        amount: safeAmount,
-                        paymentMethod: safePaymentMethod,
-                        location: self.locationItem,
-                        manualLocationName: self.manualLocationName,
-                        note: self.notes,
-                        attachments: self.attachments
-                    )
-                    
-                    if didCreate {
-                        self.dismiss(animated: true) {
-                            self.prevDelegate?.reloadTable()
-                        }
-                    } else {
-                        showSaveFailedAlert()
-                    }
-                    
-                } else {
-                    showAlert()
-                }
+            btnDone.isEnabled = false
+            defer {
+                isSaving = false
+                btnDone.isEnabled = true
+            }
+            saveDraft()
+        } else {
+            confirmCancel()
+        }
+    }
+
+    private func saveDraft() {
+        if self.type == .income {
+            // Top-ups are cash funding; card is never applicable.
+            self.paymentType = .cash
+        }
+
+        guard let safeType = self.type,
+              let safeCategory = self.category,
+              let safeDateTime = self.dateTime,
+              let safePaymentMethod = self.paymentType else {
+            showAlert()
+            return
+        }
+
+        if safeCategory == CoreDataHelper.openingBalanceCategory {
+            showProtectedEntryAlert()
+            return
+        }
+
+        guard let amount = self.amountMoney, !amount.isZero, !amount.isNegative else {
+            showAlert(
+                title: "Unable to save transaction",
+                message: "Enter an amount greater than zero using the wallet currency."
+            )
+            return
+        }
+
+        let didSave: Bool
+        if let transTBU = self.transTBU {
+            didSave = self.cdHelper.updateTransaction(
+                for: transTBU,
+                on: self.cdWallet,
+                type: safeType,
+                category: safeCategory,
+                date: safeDateTime,
+                amount: amount,
+                paymentMethod: safePaymentMethod,
+                location: self.locationItem,
+                manualLocationName: self.manualLocationName,
+                note: self.notes,
+                attachments: self.attachments,
+                operationID: draftOperationID
+            )
+        } else {
+            didSave = self.cdHelper.createTransaction(
+                self.cdWallet,
+                for: safeType,
+                category: safeCategory,
+                date: safeDateTime,
+                amount: amount,
+                paymentMethod: safePaymentMethod,
+                location: self.locationItem,
+                manualLocationName: self.manualLocationName,
+                note: self.notes,
+                attachments: self.attachments,
+                operationID: draftOperationID
+            )
+        }
+
+        if didSave {
+            hasUnsavedChanges = false
+            navigationController?.isModalInPresentation = false
+            self.dismiss(animated: true) {
+                self.prevDelegate?.reloadTable()
             }
         } else {
-            self.dismiss(animated: true)
+            showSaveFailedAlert()
         }
+    }
+
+    /// Cancelling a modified draft asks before discarding; an untouched form
+    /// dismisses normally and never mutates committed data.
+    private func confirmCancel() {
+        guard hasUnsavedChanges else {
+            self.dismiss(animated: true)
+            return
+        }
+        let alert = UIAlertController(
+            title: "Discard changes?",
+            message: "Your unsaved transaction will be lost.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "Keep Editing", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Discard", style: .destructive) { [weak self] _ in
+            self?.dismiss(animated: true)
+        })
+        present(alert, animated: true)
+    }
+
+    private func markDirty() {
+        hasUnsavedChanges = true
+        navigationController?.isModalInPresentation = true
     }
     
     // Show the alert
@@ -263,27 +283,28 @@ class NewTransactionController: UITableViewController {
             return cell
         case 3:
             let cell = tableView.dequeueReusableCell(withIdentifier: "AmountSpent", for: indexPath) as! TransactionAmountSpentCell
-            
+
             // Configure the cell...
             cell.delegate = self
             cell.cdWallet = self.cdWallet
             cell.txtFieldAmount.accessibilityIdentifier = "TransactionAmountField"
-            if let amountMoney = amountMoney {
-                cell.txtFieldAmount.text = "\(amountMoney)"
-            }
-            
+            cell.prefill(amountMoney)
+
             return cell
         case 4:
             let cell = tableView.dequeueReusableCell(withIdentifier: "StandardCell", for: indexPath)
-            
+
             // Configure the cell...
             cell.textLabel?.text = "Payment Method"
             cell.accessibilityIdentifier = "TransactionPaymentMethodRow"
-            
-            if let trx = transTBU {
+            if self.type == .income {
+                cell.detailTextLabel?.text = "Cash (top-up)"
+            } else if let trx = transTBU, trx.transPaymentMethod != nil {
                 cell.detailTextLabel?.text = trx.transPaymentMethod
+            } else if let paymentType = self.paymentType {
+                cell.detailTextLabel?.text = paymentType.rawValue
             }
-            
+
             return cell
         case 5:
             let cell = tableView.dequeueReusableCell(withIdentifier: "Notes", for: indexPath) as! TransactionNotesCell
@@ -329,7 +350,16 @@ class NewTransactionController: UITableViewController {
     func unwindFromCategory(for transactionType: TransactionType, catName: String) {
         self.type = transactionType
         self.category = catName
-        
+
+        // Type transitions: top-ups are cash funded and never card. Switching
+        // back to an expense keeps a compatible method, defaulting to cash.
+        if transactionType == .income {
+            self.paymentType = .cash
+        } else if self.paymentType == nil {
+            self.paymentType = .cash
+        }
+
+        markDirty()
         tableView.beginUpdates()
         tableView.endUpdates()
     }
@@ -348,6 +378,7 @@ class NewTransactionController: UITableViewController {
             self?.locationItem = nil
             self?.manualLocationName = nil
             self?.locationKeyword = nil
+            self?.markDirty()
             self?.tableView.reloadRows(at: [IndexPath(row: 2, section: 0)], with: .automatic)
         })
         sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
@@ -370,6 +401,7 @@ class NewTransactionController: UITableViewController {
             let name = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines)
             self.locationItem = nil
             self.manualLocationName = (name?.isEmpty ?? true) ? nil : name
+            self.markDirty()
             self.tableView.reloadRows(at: [IndexPath(row: 2, section: 0)], with: .automatic)
         })
         present(alert, animated: true)
@@ -385,15 +417,18 @@ class NewTransactionController: UITableViewController {
         case 2:
             presentLocationOptions()
         case 4:
-            // Show Action Sheet for choosing payment method
+            // Top-ups are cash funding; card selection is not offered.
+            guard self.type != .income else { return }
             let actionSheet = UIAlertController(title: "Choose Payment Method", message: nil, preferredStyle: .actionSheet)
             actionSheet.addAction(UIAlertAction(title: "Cash", style: .default, handler: { alert in
                 tableView.cellForRow(at: indexPath)?.detailTextLabel?.text = "Cash"
                 self.paymentType = .cash
+                self.markDirty()
             }))
             actionSheet.addAction(UIAlertAction(title: "Credit Card", style: .default, handler: { alert in
                 tableView.cellForRow(at: indexPath)?.detailTextLabel?.text = "Credit Card"
                 self.paymentType = .cc
+                self.markDirty()
             }))
             actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
             self.present(actionSheet, animated: true, completion: nil)
@@ -439,29 +474,34 @@ class NewTransactionController: UITableViewController {
 }
 
 extension NewTransactionController: DateTimeCategoryDelegate, TransactionAmountDelegate, TransactionNotesDelegate, AttachmentCellDelegate {
-    
+
     func sendAttachments(_ images: [UIImage]?) {
         self.attachments = images
+        markDirty()
     }
-    
+
     // Date and time delegate
     func fetchDateTime(_ dateTime: Date) {
         self.dateTime = dateTime
+        markDirty()
     }
-    
+
     // Amount delegate
-    func transactionAmount(number: Double?) {
-        self.amountMoney = number
+    func transactionAmount(text: String?, money: Money?) {
+        self.amountMoney = money
+        markDirty()
     }
-    
+
     // Notes delegate
     func transactionNote(_ note: String?) {
         self.notes = note
+        markDirty()
     }
-    
+
     // Attachments cell delegate to import images
     func sendAttachments(_ images: [UIImage]) {
         self.attachments = images
+        markDirty()
     }
 }
 
@@ -469,5 +509,6 @@ extension NewTransactionController: SelectLocationDelegate {
     func locationSelected(_ location: MKMapItem) {
         self.manualLocationName = nil
         self.locationItem = location
+        markDirty()
     }
 }

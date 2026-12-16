@@ -116,6 +116,48 @@ class CoreDataHelper {
         return walletsArray.first { $0.objectID == objectID }
     }
 
+    /// Active wallets, deterministically sorted by most recently updated with a
+    /// creation-date/name fallback for legacy records.
+    var activeWallets: [Wallet] {
+        Self.sortedWallets(walletsArray.filter { $0.archivedAt == nil })
+    }
+
+    /// Archived wallets use the same deterministic ordering.
+    var archivedWallets: [Wallet] {
+        Self.sortedWallets(walletsArray.filter { $0.archivedAt != nil })
+    }
+
+    static func sortedWallets(_ wallets: [Wallet]) -> [Wallet] {
+        wallets.sorted { lhs, rhs in
+            let left = lhs.updatedAt ?? lhs.walletCreationDate ?? .distantPast
+            let right = rhs.updatedAt ?? rhs.walletCreationDate ?? .distantPast
+            if left != right { return left > right }
+            let leftName = lhs.walletName ?? ""
+            let rightName = rhs.walletName ?? ""
+            if leftName != rightName { return leftName < rightName }
+            return (lhs.id?.uuidString ?? "") < (rhs.id?.uuidString ?? "")
+        }
+    }
+
+    func walletSnapshot(_ wallet: Wallet) -> WalletSnapshot? {
+        try? ManagedMapper.walletSnapshot(for: wallet)
+    }
+
+    /// Archives or restores a wallet through the repository. Returns false and
+    /// leaves the record unchanged on failure.
+    @discardableResult
+    func setArchived(_ wallet: Wallet, archived: Bool) -> Bool {
+        guard let identity = ensureIdentity(for: wallet) else { return false }
+        do {
+            try repository.setArchived(id: identity, at: archived ? Date() : nil)
+            load()
+            return true
+        } catch {
+            AppLog.persistence.error("Wallet archive update failed: \(String(describing: error))")
+            return false
+        }
+    }
+
     // MARK: - UPDATE Methods for Wallet
     /// Updates wallet metadata (name and thumbnail) in one save, identified by
     /// persistent identity. Returns false and rolls back on save failure.
@@ -179,14 +221,36 @@ class CoreDataHelper {
     // MARK: - CREATE Methods for Transaction
     @discardableResult
     func createTransaction(_ wallet: Wallet, for type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, manualLocationName: String? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
+        guard let currency = ManagedMapper.currency(for: wallet) else { return false }
+        return createTransaction(
+            wallet,
+            for: type,
+            category: category,
+            date: transactionDate,
+            amount: Money.legacy(amount, currency: currency).money,
+            paymentMethod: method,
+            location: location,
+            manualLocationName: manualLocationName,
+            note: note,
+            attachments: attachments,
+            operationID: UUID()
+        )
+    }
+
+    /// Creates a transaction from an exact `Money` value (no Double arithmetic),
+    /// with a stable `operationID` for duplicate-submission protection.
+    @discardableResult
+    func createTransaction(_ wallet: Wallet, for type: TransactionType, category: String, date transactionDate: Date, amount: Money, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, manualLocationName: String? = nil, note: String? = nil, attachments: [UIImage]? = nil, operationID: UUID = UUID()) -> Bool {
         guard let walletID = ensureIdentity(for: wallet),
-              let currency = ManagedMapper.currency(for: wallet) else { return false }
+              let currency = ManagedMapper.currency(for: wallet),
+              amount.currency.code == currency.code else { return false }
 
         let kind: TransactionKind = type == .income ? .topUp : (method == .cc ? .cardExpense : .cashExpense)
         let draft = TransactionDraft(
+            operationID: operationID,
             walletID: walletID,
             kind: kind,
-            amount: Money.legacy(amount, currency: currency).money,
+            amount: amount,
             category: category,
             date: transactionDate,
             paymentMethod: PaymentMethod.forKind(kind),
@@ -212,21 +276,30 @@ class CoreDataHelper {
 
     // MARK: - READ Methods for Transaction
 
-    /// Day headers in ascending order; `nil` marks the trailing unknown-date
-    /// section for legacy rows. Never crashes on missing dates.
-    func getTransactionsHeader(for wallet: Wallet) -> [Date?] {
-        return transactionSections(for: wallet).map { $0.day }
+    /// Day headers in the requested order; `nil` marks the trailing
+    /// unknown-date section for legacy rows. Never crashes on missing dates.
+    func getTransactionsHeader(for wallet: Wallet, query: TransactionQuery = .all, sortOrder: TransactionSortOrder = .newestFirst) -> [Date?] {
+        return transactionSections(for: wallet, query: query, sortOrder: sortOrder).map { $0.day }
     }
 
-    func readAllTransactions(for wallet: Wallet) -> [[Transaction]] {
-        return transactionSections(for: wallet).map { $0.items }
+    func readAllTransactions(for wallet: Wallet, query: TransactionQuery = .all, sortOrder: TransactionSortOrder = .newestFirst) -> [[Transaction]] {
+        return transactionSections(for: wallet, query: query, sortOrder: sortOrder).map { $0.items }
     }
 
-    private func transactionSections(for wallet: Wallet) -> [(day: Date?, items: [Transaction])] {
+    private func transactionSections(for wallet: Wallet, query: TransactionQuery, sortOrder: TransactionSortOrder) -> [(day: Date?, items: [Transaction])] {
         let calendar = Calendar.current
+        let walletCurrency = ManagedMapper.currency(for: wallet)
         let walletTransactions = transactionsArray.filter { transaction in
             guard let parent = transaction.parentWallet else { return false }
             return parent.objectID == wallet.objectID
+        }
+
+        func matchesQuery(_ transaction: Transaction) -> Bool {
+            guard let currency = walletCurrency,
+                  let entry = ManagedMapper.ledgerEntry(from: transaction, walletCurrency: currency) else {
+                return false
+            }
+            return TransactionQueryMatcher.matches(entry: entry, query: query, calendar: calendar)
         }
 
         func stableOrder(_ lhs: Transaction, _ rhs: Transaction) -> Bool {
@@ -236,12 +309,16 @@ class CoreDataHelper {
             return (lhs.id?.uuidString ?? "") < (rhs.id?.uuidString ?? "")
         }
 
-        let dated = walletTransactions.filter { $0.transDateTime != nil }.sorted { lhs, rhs in
+        // Skip the per-row ledger mapping entirely when no query is active.
+        let matching = query.hasActiveFilters ? walletTransactions.filter(matchesQuery) : walletTransactions
+        let dated = matching.filter { $0.transDateTime != nil }.sorted { lhs, rhs in
             guard let leftDate = lhs.transDateTime, let rightDate = rhs.transDateTime else { return false }
-            if leftDate != rightDate { return leftDate < rightDate }
-            return !stableOrder(lhs, rhs)
+            if leftDate != rightDate {
+                return sortOrder == .newestFirst ? leftDate > rightDate : leftDate < rightDate
+            }
+            return stableOrder(lhs, rhs)
         }
-        let undated = walletTransactions.filter { $0.transDateTime == nil }.sorted(by: stableOrder)
+        let undated = matching.filter { $0.transDateTime == nil }.sorted(by: stableOrder)
 
         var sections: [(day: Date?, items: [Transaction])] = []
         var currentDay: Date?
@@ -272,18 +349,41 @@ class CoreDataHelper {
     // MARK: - UPDATE Methods for Transaction
     @discardableResult
     func updateTransaction(for transaction: Transaction, on wallet: Wallet, type: TransactionType, category: String, date transactionDate: Date, amount: Double, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, manualLocationName: String? = nil, note: String? = nil, attachments: [UIImage]? = nil) -> Bool {
+        guard let currency = ManagedMapper.currency(for: wallet) else { return false }
+        return updateTransaction(
+            for: transaction,
+            on: wallet,
+            type: type,
+            category: category,
+            date: transactionDate,
+            amount: Money.legacy(amount, currency: currency).money,
+            paymentMethod: method,
+            location: location,
+            manualLocationName: manualLocationName,
+            note: note,
+            attachments: attachments,
+            operationID: UUID()
+        )
+    }
+
+    /// Updates a transaction from an exact `Money` value with a stable
+    /// `operationID`.
+    @discardableResult
+    func updateTransaction(for transaction: Transaction, on wallet: Wallet, type: TransactionType, category: String, date transactionDate: Date, amount: Money, paymentMethod method: WalletStatusType, location: MKMapItem? = nil, manualLocationName: String? = nil, note: String? = nil, attachments: [UIImage]? = nil, operationID: UUID = UUID()) -> Bool {
         guard transaction.parentWallet == wallet else { return false }
         guard transaction.transCategory != Self.openingBalanceCategory else { return false }
-        guard amount > 0 else { return false }
+        guard !amount.isNegative, !amount.isZero else { return false }
         guard let transactionID = ensureIdentity(for: transaction),
               let walletID = wallet.id,
-              let currency = ManagedMapper.currency(for: wallet) else { return false }
+              let currency = ManagedMapper.currency(for: wallet),
+              amount.currency.code == currency.code else { return false }
 
         let kind: TransactionKind = type == .income ? .topUp : (method == .cc ? .cardExpense : .cashExpense)
         let draft = TransactionDraft(
+            operationID: operationID,
             walletID: walletID,
             kind: kind,
-            amount: Money.legacy(amount, currency: currency).money,
+            amount: amount,
             category: category,
             date: transactionDate,
             paymentMethod: PaymentMethod.forKind(kind),

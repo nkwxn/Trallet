@@ -7,6 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F90000000000000000000001 /* FloatingAddButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90000000000000000000011 /* FloatingAddButton.swift */; };
+		F80000000000000000000001 /* Phase2UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F80000000000000000000011 /* Phase2UITests.swift */; };
+		F70000000000000000000001 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000011 /* DesignSystemTests.swift */; };
+		F70000000000000000000002 /* TransactionQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000012 /* TransactionQueryTests.swift */; };
+		F70000000000000000000003 /* WalletLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000013 /* WalletLifecycleTests.swift */; };
+		F70000000000000000000004 /* TransactionEntryValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000014 /* TransactionEntryValidationTests.swift */; };
+		F60000000000000000000001 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000011 /* AppColors.swift */; };
+		F60000000000000000000002 /* AppDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000012 /* AppDesign.swift */; };
+		F60000000000000000000003 /* DesignComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000013 /* DesignComponents.swift */; };
+		F60000000000000000000004 /* AppMoneyAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000014 /* AppMoneyAdapter.swift */; };
+		F60000000000000000000005 /* TransactionQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000015 /* TransactionQuery.swift */; };
+		F60000000000000000000006 /* TransactionFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000016 /* TransactionFilterSheet.swift */; };
 		4F3F183430A1AAB900E2EE64 /* TabContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3F183330A1AAB900E2EE64 /* TabContainerView.swift */; };
 		A10000000000000000000041 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000031 /* TestSupport.swift */; };
 		A10000000000000000000042 /* CoreDataHelperTransactionUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */; };
@@ -96,6 +108,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F90000000000000000000011 /* FloatingAddButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAddButton.swift; sourceTree = "<group>"; };
+		F80000000000000000000011 /* Phase2UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase2UITests.swift; sourceTree = "<group>"; };
+		F70000000000000000000011 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemTests.swift; sourceTree = "<group>"; };
+		F70000000000000000000012 /* TransactionQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionQueryTests.swift; sourceTree = "<group>"; };
+		F70000000000000000000013 /* WalletLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletLifecycleTests.swift; sourceTree = "<group>"; };
+		F70000000000000000000014 /* TransactionEntryValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEntryValidationTests.swift; sourceTree = "<group>"; };
+		F60000000000000000000011 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		F60000000000000000000012 /* AppDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDesign.swift; sourceTree = "<group>"; };
+		F60000000000000000000013 /* DesignComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignComponents.swift; sourceTree = "<group>"; };
+		F60000000000000000000014 /* AppMoneyAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMoneyAdapter.swift; sourceTree = "<group>"; };
+		F60000000000000000000015 /* TransactionQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionQuery.swift; sourceTree = "<group>"; };
+		F60000000000000000000016 /* TransactionFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionFilterSheet.swift; sourceTree = "<group>"; };
 		4F3F183330A1AAB900E2EE64 /* TabContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabContainerView.swift; sourceTree = "<group>"; };
 		A10000000000000000000010 /* TralletTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TralletTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000031 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
@@ -202,6 +226,7 @@
 			children = (
 				4F3F183230A1AA9000E2EE64 /* Tab Container */,
 				F2000000000000000000002B /* Recovery */,
+				F60000000000000000000022 /* TransactionFilters */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -230,6 +255,10 @@
 				F10000000000000000000025 /* LedgerCalculatorTests.swift */,
 				F10000000000000000000026 /* ExchangeRateSnapshotTests.swift */,
 				F10000000000000000000027 /* TransactionGrouperTests.swift */,
+				F70000000000000000000011 /* DesignSystemTests.swift */,
+				F70000000000000000000012 /* TransactionQueryTests.swift */,
+				F70000000000000000000013 /* WalletLifecycleTests.swift */,
+				F70000000000000000000014 /* TransactionEntryValidationTests.swift */,
 			);
 			path = TralletTests;
 			sourceTree = "<group>";
@@ -239,6 +268,7 @@
 			children = (
 				A20000000000000000000031 /* TransactionEditUITests.swift */,
 				A40000000000000000000031 /* LegacyFlowUITests.swift */,
+				F80000000000000000000011 /* Phase2UITests.swift */,
 			);
 			path = TralletUITests;
 			sourceTree = "<group>";
@@ -274,6 +304,7 @@
 				D5B8E97C263A62F500BC192F /* Models */,
 				D5B8E978263A629800BC192F /* Views */,
 				D5B8E97A263A62E200BC192F /* Controllers */,
+				F60000000000000000000021 /* DesignSystem */,
 			);
 			path = Trallet;
 			sourceTree = "<group>";
@@ -410,6 +441,7 @@
 				F10000000000000000000020 /* TransactionKind.swift */,
 				F10000000000000000000021 /* ExchangeRateSnapshot.swift */,
 				F10000000000000000000022 /* WalletSnapshot.swift */,
+				F60000000000000000000015 /* TransactionQuery.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -466,6 +498,26 @@
 				F20000000000000000000023 /* StorageRecoveryView.swift */,
 			);
 			path = Recovery;
+			sourceTree = "<group>";
+		};
+		F60000000000000000000021 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				F60000000000000000000011 /* AppColors.swift */,
+				F60000000000000000000012 /* AppDesign.swift */,
+				F60000000000000000000013 /* DesignComponents.swift */,
+				F60000000000000000000014 /* AppMoneyAdapter.swift */,
+				F90000000000000000000011 /* FloatingAddButton.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		F60000000000000000000022 /* TransactionFilters */ = {
+			isa = PBXGroup;
+			children = (
+				F60000000000000000000016 /* TransactionFilterSheet.swift */,
+			);
+			path = TransactionFilters;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -632,6 +684,10 @@
 				F10000000000000000000007 /* LedgerCalculatorTests.swift in Sources */,
 				F10000000000000000000008 /* ExchangeRateSnapshotTests.swift in Sources */,
 				F10000000000000000000009 /* TransactionGrouperTests.swift in Sources */,
+				F70000000000000000000001 /* DesignSystemTests.swift in Sources */,
+				F70000000000000000000002 /* TransactionQueryTests.swift in Sources */,
+				F70000000000000000000003 /* WalletLifecycleTests.swift in Sources */,
+				F70000000000000000000004 /* TransactionEntryValidationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -640,6 +696,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A20000000000000000000041 /* TransactionEditUITests.swift in Sources */,
+				F80000000000000000000001 /* Phase2UITests.swift in Sources */,
 				A40000000000000000000041 /* LegacyFlowUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -694,7 +751,14 @@
 				F20000000000000000000005 /* StorageRecoveryView.swift in Sources */,
 				F40000000000000000000001 /* LedgerRepositories.swift in Sources */,
 				F40000000000000000000002 /* ManagedMapper.swift in Sources */,
-				F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */,
+				F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */,				F60000000000000000000001 /* AppColors.swift in Sources */,
+				F60000000000000000000002 /* AppDesign.swift in Sources */,
+				F60000000000000000000003 /* DesignComponents.swift in Sources */,
+				F60000000000000000000004 /* AppMoneyAdapter.swift in Sources */,
+				F90000000000000000000001 /* FloatingAddButton.swift in Sources */,
+				F60000000000000000000005 /* TransactionQuery.swift in Sources */,
+				F60000000000000000000006 /* TransactionFilterSheet.swift in Sources */,
+
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

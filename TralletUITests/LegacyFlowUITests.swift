@@ -46,7 +46,8 @@ final class LegacyFlowUITests: XCTestCase {
     }
 
     private func startTransaction() {
-        let addButton = app.navigationBars.buttons["AddTransactionButton"].firstMatch
+        // The Add Transaction control is a floating button, not a nav item.
+        let addButton = app.buttons["AddTransactionButton"].firstMatch
         XCTAssertTrue(addButton.waitForExistence(timeout: 5))
         addButton.tap()
         XCTAssertTrue(app.navigationBars["New Transaction"].waitForExistence(timeout: 5))
@@ -300,8 +301,14 @@ final class LegacyFlowUITests: XCTestCase {
         XCTAssertGreaterThan(rows.count, 0)
         let rowCountBefore = rows.count
 
-        // Open the first transaction, delete it through the confirmed action.
-        rows.element(boundBy: 0).tap()
+        // History is newest-first, so the protected opening balance sits at the
+        // top. Pick a deletable expense row explicitly.
+        let targetRow = app.tables["TransactionHistory"].cells
+            .matching(identifier: "TransactionRow")
+            .containing(.staticText, identifier: "Transport")
+            .firstMatch
+        XCTAssertTrue(targetRow.waitForExistence(timeout: 10))
+        targetRow.tap()
         XCTAssertTrue(app.navigationBars["View Transaction"].waitForExistence(timeout: 5))
 
         let deleteButton = app.toolbars.buttons["DeleteTransactionButton"].firstMatch

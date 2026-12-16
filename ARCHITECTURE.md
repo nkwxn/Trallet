@@ -231,3 +231,36 @@ This section records what the code now does. Earlier sections remain the target 
 ### 12.6 Verification status
 
 Automated: 128 tests (111 unit/integration + 17 UI) on iPhone 18 Pro (iOS 27.2) with Xcode 27.2; Debug and Release simulator builds succeed. Residual: three legacy transformable warnings (v1/v2) and v1's missing inverse, both documented; physical-device, VoiceOver/Dynamic Type and airplane-mode UI checks remain manual.
+
+## 13. Phase 2 implemented architecture (2026-12-14)
+
+### 13.1 Shared design system
+
+- `Trallet/DesignSystem/` is a presentation-support layer, not a new UI framework: `AppColors` (named assets + UIKit fallbacks), `AppDesign` (spacing/radius/typography tokens and Dynamic-Type font helpers), `DesignComponents` (SwiftUI MoneyLabel, WalletSummaryCard, TransactionRow, CategoryIcon, EmptyStateView, InlineErrorView, PrimaryActionButton) and `AppMoneyAdapter` (UIKit formatting). Domain/repository types remain the source of financial values; components format only.
+- Named colors resolve from `Assets.xcassets` in both SwiftUI and UIKit. The repaired `CardBackgroundColor` keeps its sRGB components and built-in alpha; callers do not re-apply opacity.
+
+### 13.2 Wallet lifecycle state
+
+- Active/archived state lives on `Wallet.archivedAt` and flows through `WalletRepositoryProtocol.setArchived`. `CoreDataHelper` exposes deterministic `activeWallets`/`archivedWallets` views (updated/created descending, name, UUID) and refreshes after mutation. `WalletDetailController` rebuilds its navigation items and title from state after archive/restore.
+- Archived read-only rules are enforced in `CoreDataLedgerRepository`: `createTransaction`, `updateTransaction`, `deleteTransaction`, `updateWallet` and `setBudget` throw `RepositoryError.archivedReadOnly`. Presentation disabling is secondary. Opening balance remains protected separately.
+
+### 13.3 Transaction query and search model
+
+- `TransactionQuery` is a pure value type (search text, kind set, category set, payment method set, optional start/end day). `TransactionQueryMatcher` performs trimmed, case/diacritic-insensitive partial matching on category/notes, OR semantics within each dimension, AND across dimensions, and calendar-day ranges (start inclusive, next-day exclusive) via `Calendar`, excluding undated legacy rows only when a date bound exists.
+- `TransactionRepositoryProtocol.transactions(forWallet:matching:)` applies the query at the repository boundary scoped by persistent wallet UUID. `CoreDataHelper` applies the same matcher to managed rows for the UIKit history, then groups newest-first with an `nil` "Unknown date" section. Query results never feed wallet summaries.
+
+### 13.4 UIKit/SwiftUI filter interoperability
+
+- The UIKit wallet detail screen owns navigation and applies filters. `TransactionFilterSheet` (SwiftUI) is presented through `UIHostingController`; it holds a local draft, exposes Reset/Apply/Cancel, and commits a `TransactionQuery` only on Apply. Cancelling leaves the previously applied query untouched.
+
+### 13.5a Floating Add Transaction control
+
+`FloatingAddButton` (DesignSystem) hosts a 56pt control on the navigation controller view (not the table view, whose scroll content swallows taps). It uses the native `UIGlassEffect` via `UIVisualEffectView` tinted with `AccentColor` on iOS 26+, and an `ActionFill` fill fallback on iOS 18–25. The old storyboard bar button was removed; `OpenNewTrasaction` is now a manual segue on `WalletDetailController`, triggered by the FAB via `performSegue`. The control is hidden for archived wallets.
+
+### 13.5 Transaction draft and save state
+
+- `NewTransactionController` (UIKit) keeps a draft (`type`, `category`, `dateTime`, `Money?` amount, payment method, notes, attachments, location). A single `draftOperationID` is reused for create/update attempts so repository duplicate protection is effective across repeated Save taps and retries. Money-based `CoreDataHelper` overloads avoid Double parsing; the legacy Double overload remains a compatibility bridge. `isSaving` blocks re-entry; failures preserve the draft and show a recoverable alert; modified drafts confirm before cancel.
+
+### 13.6 Verification status (Phase 2)
+
+Automated: 170 tests (146 unit/integration + 24 UI) on iPhone 18 Pro (iOS 27.2, UDID `55B0ACB5-7790-4CEC-B155-FF19D15E4B09`), 0 failures; Debug and Release simulator builds succeed; `Scripts/generate_app_icon.py --validate` OK. Manual/not-run items (rendered contrast, full VoiceOver/Dynamic Type traversal, physical device, airplane-mode UI) are recorded in `PHASE2_REPORT.md`.

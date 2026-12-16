@@ -82,7 +82,7 @@
                                             </subviews>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <constraints>
@@ -526,7 +526,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             </subviews>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <constraints>
@@ -608,11 +608,6 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                     </tableView>
                     <navigationItem key="navigationItem" title="My Wallet Name" largeTitleDisplayMode="never" id="1QL-5E-TQl">
                         <rightBarButtonItems>
-                            <barButtonItem title="Item" image="plus" catalog="system" id="gIy-DP-ubx">
-                                <connections>
-                                    <segue destination="iFj-1o-2TG" kind="presentation" identifier="OpenNewTrasaction" id="Fs9-2x-56j"/>
-                                </connections>
-                            </barButtonItem>
                             <barButtonItem image="pencil" catalog="system" id="hVL-Od-qzj">
                                 <connections>
                                     <segue destination="4TU-Ig-SsL" kind="presentation" identifier="updateWallet" id="hUd-KM-fdP"/>
@@ -621,6 +616,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                         </rightBarButtonItems>
                     </navigationItem>
                     <connections>
+                        <segue destination="iFj-1o-2TG" kind="presentation" identifier="OpenNewTrasaction" id="Fs9-2x-56j"/>
                         <segue destination="ZdK-fv-mX8" kind="presentation" identifier="viewTransactionDetail" id="ixS-rz-WsE"/>
                     </connections>
                 </tableViewController>
@@ -719,7 +715,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="61.333333333333343" y="41" width="308.66666666666663" height="34"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -769,7 +765,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="20" y="39.333333333333343" width="350" height="35.666666666666657"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -1000,7 +996,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="20" y="155" width="350" height="48"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <color key="tintColor" name="AccentColor"/>
@@ -1115,7 +1111,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="20" y="39.666666666666657" width="87" height="39.333333333333343"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <color key="tintColor" name="AccentColor"/>
@@ -1129,7 +1125,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="115" y="39.666666666666657" width="255" height="39.333333333333343"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <color key="tintColor" name="AccentColor"/>
@@ -1186,7 +1182,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="20" y="39.666666666666671" width="87" height="54.666666666666671"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <color key="tintColor" name="AccentColor"/>
@@ -1200,7 +1196,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="115" y="39.666666666666671" width="255" height="54.666666666666671"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <color key="tintColor" name="AccentColor"/>
@@ -1217,7 +1213,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="20" y="131" width="87" height="34"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <color key="tintColor" name="AccentColor"/>
@@ -1231,7 +1227,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="115" y="131" width="255" height="34"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <color key="tintColor" name="AccentColor"/>
@@ -1242,7 +1238,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="51.000000000000007" y="202" width="125.66666666666669" height="34"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -1252,7 +1248,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
                                             <rect key="frame" x="244.33333333333334" y="202" width="125.66666666666666" height="34"/>
                                             <color key="backgroundColor">
                                                 <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                                             </color>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -1791,7 +1787,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
         </namedColor>
         <namedColor>
             <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
             <color red="1" green="1" blue="1" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

@@ -6,48 +6,280 @@
 //
 
 import UIKit
+import SwiftUI
 
 class WalletDetailController: UITableViewController {
     var cdHelper: CoreDataHelper!
     var cdWallet: Wallet! {
         didSet {
-            // Get all of the data
-            self.navigationItem.title = cdWallet.walletName
+            if cdWallet.archivedAt != nil {
+                self.navigationItem.title = "\(cdWallet.walletName ?? "") (Archived)"
+            } else {
+                self.navigationItem.title = cdWallet.walletName
+            }
         }
     }
-    let nf = NumberFormatter()
-    
+
+    // Applied in-wallet query. Search text and filters combine here; wallet
+    // financial summaries are never derived from it.
+    private var activeQuery = TransactionQuery()
+
+    private let searchController = UISearchController(searchResultsController: nil)
+    private var editItem: UIBarButtonItem?
+    private var floatingAddButton: FloatingAddButton?
+    private var sortOrder: TransactionSortOrder = .newestFirst
+
+    private var isArchived: Bool { cdWallet.archivedAt != nil }
+    private var sections: [[Transaction]] { cdHelper.readAllTransactions(for: cdWallet, query: activeQuery, sortOrder: sortOrder) }
+    private var headers: [Date?] { cdHelper.getTransactionsHeader(for: cdWallet, query: activeQuery, sortOrder: sortOrder) }
+    private var showsEmptyResults: Bool { activeQuery.hasActiveFilters && sections.isEmpty }
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // Uncomment the following line to preserve selection between presentations
-        // self.clearsSelectionOnViewWillAppear = false
-        
-        // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-        // self.navigationItem.rightBarButtonItem = self.editButtonItem
-        nf.numberStyle = .decimal
-        nf.minimumFractionDigits = 2
-        nf.maximumFractionDigits = 2
-        
         tableView.accessibilityIdentifier = "TransactionHistory"
-        navigationItem.rightBarButtonItems?.first?.accessibilityIdentifier = "AddTransactionButton"
-        navigationItem.rightBarButtonItems?.last?.accessibilityIdentifier = "EditWalletButton"
-        
+        configureNavigationItems()
+        configureSearch()
+        configureFloatingAddButton()
         registerViewsToTableView()
     }
-    
+
     private func registerViewsToTableView() {
         tableView.register(UINib(nibName: "TransactionHistoryCell", bundle: nil), forCellReuseIdentifier: TransactionHistoryCell.ReuseID())
         tableView.register(UINib(nibName: "TransactionHistoryHeader", bundle: nil), forHeaderFooterViewReuseIdentifier: TransactionHistoryHeader.ReuseID())
         tableView.register(UINib(nibName: "TransactionFooter", bundle: nil), forHeaderFooterViewReuseIdentifier: TransactionHistoryFooter.ReuseID())
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "EmptyResultCell")
     }
-    
+
+    // MARK: - Navigation items
+
+    private func configureNavigationItems() {
+        let existing = navigationItem.rightBarButtonItems ?? []
+        editItem = existing.last
+        editItem?.accessibilityIdentifier = "EditWalletButton"
+        rebuildNavigationItems()
+    }
+
+    /// Floating Add Transaction control pinned to the bottom-trailing corner
+    /// above the safe area, replacing the navigation-bar plus button.
+    private func configureFloatingAddButton() {
+        let addButton = FloatingAddButton()
+        addButton.onTap = { [weak self] in
+            self?.performSegue(withIdentifier: "OpenNewTrasaction", sender: nil)
+        }
+        floatingAddButton = addButton
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        attachFloatingAddButton()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        floatingAddButton?.removeFromSuperview()
+    }
+
+    /// Hosts the floating control on the navigation controller's view so it
+    /// floats above the table content instead of inside the scroll view.
+    private func attachFloatingAddButton() {
+        guard let addButton = floatingAddButton,
+              let host = navigationController?.view ?? view else { return }
+        if addButton.superview !== host {
+            addButton.removeFromSuperview()
+            host.addSubview(addButton)
+            NSLayoutConstraint.activate([
+                addButton.trailingAnchor.constraint(
+                    equalTo: host.safeAreaLayoutGuide.trailingAnchor,
+                    constant: -FloatingAddButton.edgeInset
+                ),
+                addButton.bottomAnchor.constraint(
+                    equalTo: host.safeAreaLayoutGuide.bottomAnchor,
+                    constant: -FloatingAddButton.edgeInset
+                ),
+                addButton.widthAnchor.constraint(equalToConstant: FloatingAddButton.diameter),
+                addButton.heightAnchor.constraint(equalToConstant: FloatingAddButton.diameter)
+            ])
+        }
+        addButton.isHidden = isArchived
+        host.bringSubviewToFront(addButton)
+    }
+
+    private func rebuildNavigationItems() {
+        var items: [UIBarButtonItem] = []
+        if let editItem = editItem {
+            editItem.image = UIImage(systemName: "slider.horizontal.3")
+            editItem.title = "Edit"
+            editItem.isEnabled = !isArchived
+            items.append(editItem)
+        }
+
+        let archiveItem = UIBarButtonItem(
+            image: UIImage(systemName: isArchived ? "arrow.uturn.backward.circle" : "archivebox"),
+            style: .plain,
+            target: self,
+            action: #selector(toggleArchive)
+        )
+
+        archiveItem.accessibilityIdentifier = "WalletArchiveButton"
+        archiveItem.accessibilityLabel = isArchived ? "Restore wallet" : "Archive wallet"
+        items.append(archiveItem)
+
+        navigationItem.rightBarButtonItems = items
+        navigationItem.title = isArchived ? "\(cdWallet.walletName ?? "") (Archived)" : cdWallet.walletName ?? ""
+        floatingAddButton?.isHidden = isArchived
+        updateFilterBookmark()
+    }
+
+    /// The filter lives in the search bar's bookmark slot, directly beside the
+    /// search field, and reflects whether any non-search filter is active.
+    private func updateFilterBookmark() {
+        let imageName = activeQuery.hasActiveFilterDimensions
+            ? "line.3.horizontal.decrease.circle.fill"
+            : "line.3.horizontal.decrease.circle"
+        searchController.searchBar.setImage(UIImage(systemName: imageName), for: .bookmark, state: .normal)
+    }
+
+    // MARK: - Search
+
+    private func configureSearch() {
+        searchController.searchResultsUpdater = self
+        searchController.obscuresBackgroundDuringPresentation = false
+        searchController.searchBar.delegate = self
+        searchController.searchBar.placeholder = "Search category or notes"
+        searchController.searchBar.accessibilityIdentifier = "TransactionSearchField"
+        // Filter sits in the search bar's bookmark slot, directly next to the
+        // search field instead of in the navigation bar.
+        searchController.searchBar.showsBookmarkButton = true
+        searchController.searchBar.setImage(
+            UIImage(systemName: "line.3.horizontal.decrease.circle"),
+            for: .bookmark,
+            state: .normal
+        )
+        navigationItem.searchController = searchController
+        navigationItem.hidesSearchBarWhenScrolling = false
+        definesPresentationContext = true
+    }
+
+    func updateSearchResults(for searchController: UISearchController) {
+        let text = searchController.searchBar.text ?? ""
+        guard text != activeQuery.searchText else { return }
+        activeQuery.searchText = text
+        tableView.reloadData()
+    }
+
+    // MARK: - Filters
+
+    func searchBarBookmarkButtonClicked(_ searchBar: UISearchBar) {
+        presentFilters()
+    }
+
+    @objc private func presentFilters() {
+        guard let currency = cdWallet.walletBaseCurrency.flatMap(CurrencyMetadata.init) else { return }
+        let categories = Array(
+            Set(cdHelper.readAllTransactions(for: cdWallet, query: .all).flatMap { $0.compactMap { $0.transCategory } })
+        ).filter { !$0.isEmpty }.sorted()
+
+        var hosting: UIHostingController<TransactionFilterSheet>?
+        let sheet = TransactionFilterSheet(
+            currency: currency,
+            categories: categories,
+            initialQuery: activeQuery,
+            onApply: { [weak self] query in
+                self?.applyFilter(query)
+                hosting?.dismiss(animated: true)
+            },
+            onCancel: {
+                hosting?.dismiss(animated: true)
+            }
+        )
+        let controller = UIHostingController(rootView: sheet)
+        hosting = controller
+        present(controller, animated: true)
+    }
+
+    private func applyFilter(_ query: TransactionQuery) {
+        activeQuery = query
+        updateFilterBookmark()
+        tableView.reloadData()
+    }
+
+    // MARK: - Sort
+
+    private func makeSortMenu() -> UIMenu {
+        let newest = UIAction(
+            title: TransactionSortOrder.newestFirst.title,
+            state: sortOrder == .newestFirst ? .on : .off
+        ) { [weak self] _ in
+            self?.setSort(.newestFirst)
+        }
+        let oldest = UIAction(
+            title: TransactionSortOrder.oldestFirst.title,
+            state: sortOrder == .oldestFirst ? .on : .off
+        ) { [weak self] _ in
+            self?.setSort(.oldestFirst)
+        }
+        return UIMenu(title: "Sort Transactions", children: [newest, oldest])
+    }
+
+    private func setSort(_ order: TransactionSortOrder) {
+        guard order != sortOrder else { return }
+        sortOrder = order
+        tableView.reloadData()
+    }
+
+    /// Adds the sort menu button to the trailing edge of the "Transaction
+    /// History" title row, next to the title itself.
+    private func configureHistoryTitleCell(_ cell: UITableViewCell) {
+        let button: UIButton
+        if let existing = cell.accessoryView as? UIButton {
+            button = existing
+        } else {
+            button = UIButton(type: .system)
+            button.setImage(UIImage(systemName: "arrow.up.arrow.down"), for: .normal)
+            button.showsMenuAsPrimaryAction = true
+            button.accessibilityLabel = "Sort transactions"
+            button.accessibilityIdentifier = "SortTransactionsButton"
+            button.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
+            cell.accessoryView = button
+        }
+        button.menu = makeSortMenu()
+        cell.accessibilityIdentifier = "TransactionHistoryTitle"
+
+        // The prototype label uses a fixed frame; keep it clear of the
+        // trailing button so Dynamic Type and long text do not overlap.
+        if let label = cell.contentView.subviews.compactMap({ $0 as? UILabel }).first {
+            let baseWidth = tableView.bounds.width > 0 ? tableView.bounds.width : cell.contentView.bounds.width
+            let availableWidth = max(0, baseWidth - 20 - 56)
+            if availableWidth > 0 && label.frame.width != availableWidth {
+                label.frame.size.width = availableWidth
+            }
+        }
+    }
+
+    // MARK: - Wallet lifecycle
+
+    @objc private func toggleArchive() {
+        let archiving = !isArchived
+        guard cdHelper.setArchived(cdWallet, archived: archiving) else {
+            let alert = UIAlertController(
+                title: archiving ? "Unable to archive wallet" : "Unable to restore wallet",
+                message: "Nothing was changed. Please try again.",
+                preferredStyle: .alert
+            )
+            alert.addAction(UIAlertAction(title: "Okay", style: .default))
+            present(alert, animated: true)
+            return
+        }
+        reloadTable()
+        rebuildNavigationItems()
+    }
+
     // MARK: - Table view data source
     override func numberOfSections(in tableView: UITableView) -> Int {
-        // #warning Incomplete implementation, return the number of sections
-        return cdHelper.getTransactionsHeader(for: cdWallet).count + 1
+        if showsEmptyResults { return 2 }
+        return headers.count + 1
     }
-    
+
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         switch section {
         case 0:
@@ -57,11 +289,12 @@ class WalletDetailController: UITableViewController {
                 return 3
             }
         default:
-            // Jumlah cell tiap section dengan array of transactionhistory bds tanggal (sorting jan lupa)
-            return cdHelper.readAllTransactions(for: cdWallet)[section - 1].count
+            if showsEmptyResults { return 1 }
+            guard sections.indices.contains(section - 1) else { return 0 }
+            return sections[section - 1].count
         }
     }
-    
+
     func showWalletStatus(_ walletStat: WalletStatusType, data cdWallet: Wallet, forRow indexPath: IndexPath) -> WalletStatusCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "WalletStatusCell", for: indexPath) as! WalletStatusCell
         cell.nf = NumberFormatter()
@@ -69,7 +302,7 @@ class WalletDetailController: UITableViewController {
         cell.cdWallet = cdWallet
         return cell
     }
-    
+
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch indexPath.section {
         // First section which contains status
@@ -80,6 +313,7 @@ class WalletDetailController: UITableViewController {
                     return showWalletStatus(.cash, data: cdWallet, forRow: indexPath)
                 default:
                     let cell = tableView.dequeueReusableCell(withIdentifier: "TransactionHistoryTitleHeader", for: indexPath)
+                    configureHistoryTitleCell(cell)
                     return cell
                 }
             } else {
@@ -91,53 +325,61 @@ class WalletDetailController: UITableViewController {
                     return showWalletStatus(.cc, data: cdWallet, forRow: indexPath)
                 default:
                     let cell = tableView.dequeueReusableCell(withIdentifier: "TransactionHistoryTitleHeader", for: indexPath)
+                    configureHistoryTitleCell(cell)
                     return cell
                 }
             }
-            
+
         // The rest of other sections which consists of cell transaction history.
         default:
+            if showsEmptyResults {
+                let cell = tableView.dequeueReusableCell(withIdentifier: "EmptyResultCell", for: indexPath)
+                cell.textLabel?.text = "No transactions match your search"
+                cell.detailTextLabel?.text = nil
+                cell.accessibilityIdentifier = "NoTransactionResults"
+                return cell
+            }
             let cell = tableView.dequeueReusableCell(withIdentifier: TransactionHistoryCell.ReuseID()) as! TransactionHistoryCell
-            
+
             cell.selectionStyle = .default
-            
-            cell.cdTransaction = cdHelper.readAllTransactions(for: cdWallet)[indexPath.section - 1][indexPath.row]
+            cell.cdTransaction = sections[indexPath.section - 1][indexPath.row]
             cell.accessibilityIdentifier = "TransactionRow"
-            
+
             return cell
         }
     }
-    
+
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         switch indexPath.section {
         case 0:
             break
         default:
+            if showsEmptyResults { break }
             performSegue(withIdentifier: "viewTransactionDetail", sender: self)
         }
         self.tableView.deselectRow(at: indexPath, animated: true)
     }
-    
+
     // MARK: - TableView Section Header
     override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         switch section {
         case 0:
             return UIView(frame: CGRect(x: 0, y: 0, width: 150, height: CGFloat.leastNormalMagnitude))
         default:
+            if showsEmptyResults { return nil }
             // Return custom header based on the sorting
+            guard headers.indices.contains(section - 1) else { return nil }
             let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: TransactionHistoryHeader.ReuseID()) as! TransactionHistoryHeader
-            header.transactionDate = cdHelper.getTransactionsHeader(for: cdWallet)[section-1]
+            header.transactionDate = headers[section - 1]
             return header
-//            return nil
         }
     }
-    
+
     // MARK: - Swipe to Delete
     override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        guard indexPath.section > 0 else { return nil }
-        let sections = cdHelper.readAllTransactions(for: cdWallet)
-        guard indexPath.section - 1 < sections.count,
-              indexPath.row < sections[indexPath.section - 1].count else { return nil }
+        guard indexPath.section > 0, !isArchived, !showsEmptyResults else { return nil }
+        guard sections.indices.contains(indexPath.section - 1),
+              sections[indexPath.section - 1].indices.contains(indexPath.row) else { return nil }
         let transaction = sections[indexPath.section - 1][indexPath.row]
 
         // The protected opening balance entry is never deletable.
@@ -173,40 +415,39 @@ class WalletDetailController: UITableViewController {
         delete.accessibilityLabel = "Delete transaction"
         return UISwipeActionsConfiguration(actions: [delete])
     }
-    
+
     override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         switch section {
         case 0:
             return CGFloat.leastNonzeroMagnitude
         default:
-            return 50
+            return showsEmptyResults ? CGFloat.leastNonzeroMagnitude : 50
         }
     }
-    
+
     // MARK: - TableView Section Footer
     override func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         switch section {
         case 0:
             return UIView(frame: CGRect(x: 0, y: 0, width: 150, height: CGFloat.leastNormalMagnitude))
         default:
+            if showsEmptyResults { return nil }
             let footer = tableView.dequeueReusableHeaderFooterView(withIdentifier: TransactionHistoryFooter.ReuseID())
             return footer
-//            return nil
         }
     }
-    
+
     override func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
         switch section {
         case 0:
             return CGFloat.leastNonzeroMagnitude
         default:
-//            return CGFloat.leastNonzeroMagnitude
             return tableView.sectionFooterHeight
         }
     }
-    
+
     // MARK: - Navigation
-    
+
     // In a storyboard-based application, you will often want to do a little preparation before navigation
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         // Get the new view controller using segue.destination.
@@ -220,9 +461,11 @@ class WalletDetailController: UITableViewController {
         } else if segue.identifier == "viewTransactionDetail" {
             let navcon = segue.destination as! UINavigationController
             let transDetailView = navcon.viewControllers[0] as! TransactionDetailController
-            guard let rowSelected = tableView.indexPathForSelectedRow else { return }
+            guard let rowSelected = tableView.indexPathForSelectedRow,
+                  sections.indices.contains(rowSelected.section - 1),
+                  sections[rowSelected.section - 1].indices.contains(rowSelected.row) else { return }
             transDetailView.cdWallet = self.cdWallet
-            transDetailView.cdTransaction = cdHelper.readAllTransactions(for: cdWallet)[rowSelected.section - 1][rowSelected.row]
+            transDetailView.cdTransaction = sections[rowSelected.section - 1][rowSelected.row]
             transDetailView.coreDataHlp = self.cdHelper
             transDetailView.onTransactionUpdated = { [weak self] in
                 self?.reloadTable()
@@ -230,7 +473,7 @@ class WalletDetailController: UITableViewController {
         } else if segue.identifier == "updateWallet" {
             let navCon = segue.destination as! UINavigationController
             let newWallet = navCon.viewControllers[0] as! NewWalletController
-            
+
             // ini buat nge nil
             newWallet.walletCollections = nil
             newWallet.cdHelper = self.cdHelper
@@ -240,16 +483,18 @@ class WalletDetailController: UITableViewController {
             newWallet.prevDelegate = self
         }
     }
-    
 }
 
 extension WalletDetailController: PreviousPageDelegate {
     func reloadTable() {
-        self.tableView.reloadData()
-        
         // Re-resolve the wallet by persistent object identity (never by name or
         // array position) so an in-place metadata edit keeps the same record.
         let objectID = cdWallet.objectID
         cdWallet = cdHelper.getSpecificWallet(matching: objectID) ?? cdWallet
+        self.tableView.reloadData()
+        rebuildNavigationItems()
     }
 }
+
+extension WalletDetailController: UISearchResultsUpdating {}
+extension WalletDetailController: UISearchBarDelegate {}

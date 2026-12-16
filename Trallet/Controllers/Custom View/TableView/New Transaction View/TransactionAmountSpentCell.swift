@@ -11,52 +11,79 @@ class TransactionAmountSpentCell: UITableViewCell {
     @IBOutlet weak var lblTitle: UILabel!
     @IBOutlet weak var lblCurrency: UILabel!
     @IBOutlet weak var txtFieldAmount: UITextField!
-    
+
+    private var currency: CurrencyMetadata?
+
     var cdWallet: Wallet! {
         didSet {
+            currency = cdWallet.walletBaseCurrency.flatMap(CurrencyMetadata.init)
             lblCurrency.text = cdWallet.walletBaseCurrency ?? "---"
+            AppTypography.apply(lblCurrency, style: .subheadline, weight: .semibold)
         }
     }
-    
+
     var delegate: TransactionAmountDelegate?
-    
+
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
         txtFieldAmount.delegate = self
+        txtFieldAmount.keyboardType = .decimalPad
         txtFieldAmount.addTarget(self, action: #selector(TransactionAmountSpentCell.textFieldDidChange(_:)), for: .editingChanged)
+        lblTitle.text = "Amount"
+        AppTypography.apply(lblTitle, style: .body, weight: .semibold)
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
     }
-    
-    @objc func textFieldDidChange(_ textField: UITextField) {
-        guard var text = textField.text else { return }
-        if text.contains(",") {
-            text.removeLast()
-            textField.text = "\(text)."
+
+    /// Pre-fills the field from an exact amount using the current locale.
+    func prefill(_ money: Money?) {
+        guard let money = money else {
+            txtFieldAmount.text = nil
+            return
         }
-        delegate?.transactionAmount(number: Double(textField.text ?? ""))
+        let formatter = NumberFormatter()
+        formatter.locale = .current
+        formatter.numberStyle = .decimal
+        formatter.minimumFractionDigits = 0
+        formatter.maximumFractionDigits = Int(money.currency.scale)
+        txtFieldAmount.text = formatter.string(from: NSDecimalNumber(decimal: money.majorUnits))
+    }
+
+    @objc func textFieldDidChange(_ textField: UITextField) {
+        let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let currency = currency else {
+            delegate?.transactionAmount(text: text, money: nil)
+            return
+        }
+        guard let text = text, !text.isEmpty else {
+            textField.textColor = AppColors.primaryTextUIColor
+            delegate?.transactionAmount(text: nil, money: nil)
+            return
+        }
+        do {
+            let money = try Money.parse(text, currency: currency, locale: .current)
+            let isUsable = money.minorUnits > 0
+            textField.textColor = isUsable ? AppColors.primaryTextUIColor : AppColors.expenseTextUIColor
+            delegate?.transactionAmount(text: text, money: isUsable ? money : nil)
+        } catch {
+            textField.textColor = AppColors.expenseTextUIColor
+            delegate?.transactionAmount(text: text, money: nil)
+        }
     }
 }
 
 extension TransactionAmountSpentCell: UITextFieldDelegate {
-    // To change the comma into dot
-    /*
-    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-        guard let text = textField.text else { return true }
-        if string == "," {
-            textField.text = "\(text)."
-        }
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
         return true
     }
- */
 }
 
 // MARK: - Amount Spent Delegate
 protocol TransactionAmountDelegate {
-    func transactionAmount(number: Double?)
+    /// The raw text is retained for draft preservation; `money` is nil when the
+    /// input is invalid, non-positive or has excess fractional precision.
+    func transactionAmount(text: String?, money: Money?)
 }

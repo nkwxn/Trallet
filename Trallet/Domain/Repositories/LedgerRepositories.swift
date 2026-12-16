@@ -46,4 +46,6 @@ protocol TransactionRepositoryProtocol {
     func deleteTransaction(id: UUID, operationID: UUID) throws
     func transaction(id: UUID) throws -> TransactionSnapshot?
     func ledger(forWallet walletID: UUID) throws -> [LedgerEntry]
+    /// Wallet-scoped query; returns snapshots in history's stable order.
+    func transactions(forWallet walletID: UUID, matching query: TransactionQuery) throws -> [TransactionSnapshot]
 }

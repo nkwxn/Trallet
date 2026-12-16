@@ -117,6 +117,7 @@ final class CoreDataLedgerRepository: WalletRepositoryProtocol, TransactionRepos
 
     func updateWallet(id: UUID, metadata: WalletMetadataUpdate) throws {
         guard let wallet = try fetchWallet(id: id) else { throw RepositoryError.notFound }
+        guard wallet.archivedAt == nil else { throw RepositoryError.archivedReadOnly }
         let name = metadata.name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { throw RepositoryError.validation(.emptyName) }
 
@@ -147,6 +148,7 @@ final class CoreDataLedgerRepository: WalletRepositoryProtocol, TransactionRepos
 
     func setBudget(id: UUID, budget: Money?) throws {
         guard let wallet = try fetchWallet(id: id) else { throw RepositoryError.notFound }
+        guard wallet.archivedAt == nil else { throw RepositoryError.archivedReadOnly }
         if let budget = budget {
             guard let currency = ManagedMapper.currency(for: wallet), currency.code == budget.currency.code else {
                 throw RepositoryError.validation(.amountCurrencyMismatch)
@@ -272,6 +274,22 @@ final class CoreDataLedgerRepository: WalletRepositoryProtocol, TransactionRepos
     func ledger(forWallet walletID: UUID) throws -> [LedgerEntry] {
         guard let wallet = try fetchWallet(id: walletID) else { throw RepositoryError.notFound }
         return ManagedMapper.ledgerEntries(for: wallet)
+    }
+
+    func transactions(forWallet walletID: UUID, matching query: TransactionQuery) throws -> [TransactionSnapshot] {
+        guard let wallet = try fetchWallet(id: walletID) else { throw RepositoryError.notFound }
+        guard let currency = ManagedMapper.currency(for: wallet) else {
+            throw RepositoryError.validation(.unsupportedCurrency)
+        }
+        let calendar = Calendar.current
+        let transactions = wallet.transactions?.allObjects as? [Transaction] ?? []
+        return transactions.compactMap { transaction in
+            guard let entry = ManagedMapper.ledgerEntry(from: transaction, walletCurrency: currency),
+                  TransactionQueryMatcher.matches(entry: entry, query: query, calendar: calendar) else {
+                return nil
+            }
+            return try? ManagedMapper.transactionSnapshot(for: transaction, walletCurrency: currency)
+        }
     }
 
     // MARK: - Validation

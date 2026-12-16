@@ -31,13 +31,20 @@ final class TransactionEditUITests: XCTestCase {
     }
 
     private func openFirstTransaction() {
-        let row = app.tables["TransactionHistory"].cells["TransactionRow"].firstMatch
+        // History is newest-first; the protected opening balance is first, so
+        // open the seeded Food expense deliberately.
+        let row = app.tables["TransactionHistory"].cells
+            .matching(identifier: "TransactionRow")
+            .containing(.staticText, identifier: "Food")
+            .firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         row.tap()
     }
 
     private func openEditScreen() {
-        let editButton = app.navigationBars.buttons["Edit"]
+        // Scope to the transaction detail bar; the wallet detail's pencil keeps
+        // an "Edit" label in the hierarchy behind the modal.
+        let editButton = app.navigationBars["View Transaction"].buttons["Edit"]
         XCTAssertTrue(editButton.waitForExistence(timeout: 5))
         editButton.tap()
         XCTAssertTrue(app.navigationBars["Update Transaction"].buttons["SaveTransactionButton"].waitForExistence(timeout: 5))
@@ -82,6 +89,12 @@ final class TransactionEditUITests: XCTestCase {
 
         replaceAmount(with: "99")
         app.navigationBars["Update Transaction"].buttons["Cancel"].tap()
+
+        // A modified draft asks before discarding unsaved changes.
+        let discard = app.alerts.buttons["Discard"]
+        if discard.waitForExistence(timeout: 2) {
+            discard.tap()
+        }
 
         XCTAssertTrue(app.staticTexts["USD 25.00"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["USD 99.00"].exists)

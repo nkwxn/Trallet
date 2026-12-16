@@ -114,7 +114,7 @@ final class CoreDataHelperTransactionUpdateTests: XCTestCase {
         assertMoney(wallet.walletCashTotalExpense, 25)
     }
 
-    func testUpdatingCategoryDateAndNotesPersistAndRegroupHistory() {
+    func testUpdatingCategoryDateAndNotesPersistAndRegroupHistory() throws {
         let wallet = SyntheticData.wallet(helper: helper, openingCash: 500)
         let first = SyntheticData.transaction(helper: helper, wallet: wallet, date: SyntheticData.baseDate, amount: 25)
         let second = SyntheticData.transaction(helper: helper, wallet: wallet, date: SyntheticData.baseDate.addingTimeInterval(86_400), amount: 10)
@@ -134,8 +134,12 @@ final class CoreDataHelperTransactionUpdateTests: XCTestCase {
         XCTAssertEqual(second.transNotes, "Synthetic note")
         XCTAssertEqual(second.transDateTime, SyntheticData.baseDate)
         XCTAssertEqual(helper.getTransactionsHeader(for: wallet).count, 2)
-        XCTAssertEqual(helper.readAllTransactions(for: wallet)[0].count, 2)
-        XCTAssertTrue(helper.readAllTransactions(for: wallet)[0].contains(first))
+        let sections = helper.readAllTransactions(for: wallet)
+        let headers = helper.getTransactionsHeader(for: wallet)
+        let baseDay = Calendar.current.startOfDay(for: SyntheticData.baseDate)
+        let sectionIndex = try XCTUnwrap(headers.firstIndex(of: baseDay))
+        XCTAssertEqual(sections[sectionIndex].count, 2)
+        XCTAssertTrue(sections[sectionIndex].contains(first))
     }
 
     func testSavingUnchangedTransactionIsIdempotent() {

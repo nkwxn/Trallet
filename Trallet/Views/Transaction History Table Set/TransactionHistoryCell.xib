@@ -95,7 +95,7 @@
                         </subviews>
                         <color key="backgroundColor">
                             <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
                         </color>
                         <constraints>
@@ -174,7 +174,7 @@ Q2FyZEJhY2tncm91bmQQQ29sb3I
         </namedColor>
         <namedColor>
             <string key="name" base64-UTF8="YES">
-Q2FyZEJhY2tncm91bmQQQ29sb3I
+Q2FyZEJhY2tncm91bmRDb2xvcg
 </string>
             <color red="1" green="1" blue="1" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

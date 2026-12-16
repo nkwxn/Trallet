@@ -182,3 +182,46 @@ Launch experience is two coordinated layers (T2.6). It stays static: no spinners
 ### Future maintenance
 
 Keep the three filenames and the single-size schema; keep the sequence "edit master → regenerate → validate → build → check Home Screen appearances on a device". Appearance changes must be verified with the system's Home Screen customization controls (Default, Dark, Clear, Tinted), not by toggling the app's own UI theme.
+
+## 10. Phase 2 implemented design system (2026-12-14)
+
+This section records what the source actually implements. Sections 1–8 remain the target contract; where they differ, the implementation notes here are the current truth.
+
+### Color assets
+
+- The malformed card asset is now `CardBackgroundColor.colorset` (was `CardBackground<U+0010>Color`). Its light variant is `#FFFFFF` at 50% alpha and dark is `#5D5D5D` at 25% alpha, both sRGB. It already carries alpha; never apply a second opacity.
+- Added adaptive semantic colorsets: `PrimaryText` (#222822/#F4F5EF), `SecondaryText` (#535B51/#B9C1B6), `BorderSubtle` (#C9CABE/#454E47), `ActionFill` (#A9472A/#DD8B60), `OnActionFill` (#FFFFFF/#1E2521), `SuccessText` (#216644/#83D5A5), `ExpenseText` (#A13A2C/#FFAA98), `WarningText` (#80500F/#F0C47D). Brand `AccentColor` and `BackgroundColor` are unchanged.
+- `AppColors` is the single accessor: SwiftUI `Color` constants and UIKit `UIColor` properties with semantic fallbacks (no force unwrap). Prominent buttons use `ActionFill` + `OnActionFill`, not white-on-accent by assumption.
+
+### Tokens and typography
+
+- `AppSpacing` (4/8/12/16/24/32/40; page inset 16, card padding 16, related row 8, section gap 24), `AppRadius` (input 12, card 16), `AppMetrics.minimumTouchTarget` 44.
+- `AppTypography` exposes SwiftUI semantic fonts (large title, money/amount with `monospacedDigit`, title3, body, subheadline, footnote, caption) and UIKit helpers built on `preferredFont`/`UIFontMetrics`. `adjustsFontForContentSizeCategory` is enabled on adapted labels. Monospaced digits are used for amounts only, not the whole app.
+
+### Shared components
+
+`MoneyLabel`, `WalletSummaryCard`, `TransactionRow`, `CategoryIcon`, `EmptyStateView`, `InlineErrorView`, and `PrimaryActionButton` live in `Trallet/DesignSystem/DesignComponents.swift`. They format authoritative `Money`/snapshots and never calculate money. UIKit uses `AppMoneyAdapter` for the same locale-aware formatting and accessibility strings. Existing UIKit cells are adapted incrementally rather than replaced.
+
+### Wallet lifecycle presentation
+
+- Wallets list: a native Active/Archived segmented control above the table; default Active. Swipe actions expose Archive/Restore next to Delete; the list switches to the destination tab after the move. Archived rows show the name with an "(Archived)" suffix and a muted name color. Ordering is deterministic: updated/created timestamp descending, then name, then UUID.
+- Wallet detail: Archive/Restore toolbar action; archived wallets show an "(Archived)" title, disable Add/Edit, and hide swipe-to-delete. Archived mutations are rejected by the repository, not only by disabled controls.
+- Deletion is destructive and confirmed with explicit cascade wording; archive is presented as the reversible alternative, and the confirmation resolves wallets by persistent identity.
+
+### Transaction history, search and filters
+
+- History is newest-first per calendar day, with stable tie-breakers (updatedAt, createdAt, UUID). Legacy rows without a date appear in a trailing "Unknown date" section; with an active date bound they are excluded.
+- In-wallet `UISearchController` searches category/custom category and notes, trimmed, case/diacritic-insensitive, partial. Clearing restores the applied filters. The filter control is the search bar bookmark button beside the field; a Sort menu (newest first default, oldest first) sits next to the "Transaction History" title. The sheet uses the brand `BackgroundColor` page surface with `CardBackgroundColor` rows and `ActionFill` tint instead of system grouped colors.
+- The filter sheet is SwiftUI presented from the UIKit navigation owner via `UIHostingController`. It offers type (expenses/top-ups/opening balance), category, payment method (cash/card; cash includes funding) and inclusive calendar-day date range. It edits a local draft; Reset keeps the search text, Apply commits, Cancel preserves the previous query. Empty results show an explicit no-matches row.
+- `TransactionQuery`/`TransactionQueryMatcher` keep search/filter logic out of both UI frameworks and use Calendar day boundaries. The authoritative wallet summary is never recomputed from filtered rows.
+
+### Transaction entry
+
+- Add Transaction is a floating 56pt bottom-trailing button (`FloatingAddButton`), not a navigation item. iOS 26+ uses native `UIVisualEffectView` + `UIGlassEffect` tinted with the brand accent with an `OnActionFill` glyph; iOS 18–25 falls back to the accessible `ActionFill` fill. It is hidden for archived wallets.
+- Amount input uses a decimal keypad and `Money.parse` at the wallet currency scale; excessive precision and invalid values are shown inline instead of rounded. The legacy form remains UIKit.
+- Top-ups are cash funding; card is hidden/cleared. Changing type resets incompatible values. Save uses a stable per-draft operation ID so repeated taps and retries do not duplicate. A modified draft asks before discarding on cancel. Failures keep the draft and committed data and show a retryable message.
+
+### Accessibility and appearance findings
+
+- Implemented: Dynamic Type–scaling fonts, 44pt target for primary actions, VoiceOver labels distinguishing funding/expense/archived state, and semantic colors for light/dark. `DesignSystemTests` verifies token resolution and formatting.
+- Not verified this session in a rendered accessibility pass: increased-contrast appearance, full VoiceOver traversal, compact-width/iPad/landscape screenshots, and measured contrast ratios. These remain manual checks (see `PHASE2_REPORT.md`).
