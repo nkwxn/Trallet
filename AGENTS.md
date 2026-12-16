@@ -67,3 +67,5 @@ Use an isolated in-memory store for fast unit tests and temporary SQLite stores 
 Do not commit, push, merge, publish, change remote branches or modify existing user changes without permission. Never force-push or run destructive Git commands to clean a working tree. Prefer a dedicated task branch and narrowly scoped commits when authorized.
 
 A task is done when its acceptance criteria hold, the app builds, relevant automated tests pass, relevant UX is checked, no unapproved dependency or schema change occurs, and TASKS/MEMORY reflect the evidence. A documentation-only task does not require an app build; report it as not run. Unverified or blocked implementation tasks remain unchecked. Production release requires the release gates in PHASES and PRD.
+
+Once you require to write a report, please refer to a folder named "Reports/" where all reports from previous phases are saved.

@@ -25,3 +25,5 @@
 Update `TASKS.md` for verified completion only. Update `MEMORY.md` even if the session stopped before a task was complete. Record the branch, task ID, changed paths, decisions, tests actually run, outstanding risks, and a concrete resume step. Keep memory concise. Never store secrets or personal financial data. Do not rely solely on Claude's local auto-memory for repository continuity.
 
 Do not duplicate the AGENTS rules in this file. Update AGENTS when shared behavior changes; update this file only for Claude-specific workflow.
+
+Once you require to write a report, please refer to a folder named "Reports/" where all reports from previous phases are saved.
