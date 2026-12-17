@@ -264,3 +264,50 @@ Automated: 128 tests (111 unit/integration + 17 UI) on iPhone 18 Pro (iOS 27.2) 
 ### 13.6 Verification status (Phase 2)
 
 Automated: 170 tests (146 unit/integration + 24 UI) on iPhone 18 Pro (iOS 27.2, UDID `55B0ACB5-7790-4CEC-B155-FF19D15E4B09`), 0 failures; Debug and Release simulator builds succeed; `Scripts/generate_app_icon.py --validate` OK. Manual/not-run items (rendered contrast, full VoiceOver/Dynamic Type traversal, physical device, airplane-mode UI) are recorded in `PHASE2_REPORT.md`.
+
+## 14. Phase 3 implemented architecture (2026-12-16)
+
+This section records what Phase 3 actually implements. Sections 2–5 remain the target/contract; where they differ, this section and the source are authoritative.
+
+### 14.1 Settings model and service
+
+- `Domain/Models/ProfileSettings.swift`: Foundation-only `ProfileSettings` (trimmed optional `displayName`, validated `CurrencyMetadata?` `homeCurrency`, `AppearancePreference` `system`/`light`/`dark`) with centralized `Keys`: `profile.displayName`, `profile.appearance`, and the unchanged legacy key `homeCurrency`.
+- `Services/Settings/SettingsService.swift`: `@MainActor` concrete service owning all reads and writes in an injected `UserDefaults` (`.standard` in the app, isolated suites in tests). Decoding is defensive: malformed appearance → `.system`, empty/unsupported currency → `nil`, blank name → `nil`; a valid legacy `homeCurrency` value is reused in place with no migration or reset. `restoreDefaults()` removes only the three Trallet keys (never `removePersistentDomain`). `observe(owner:handler:)` registers weak-owner observers pruned on publish/deallocation.
+- Legacy compatibility: `AmountMoneyCell` and `MoneyConversionCell` no longer touch `UserDefaults`; `NewWalletController` injects the service and prefills the default currency (trip currency field and FX origin field) via `prefillDefaultCurrency(_:)`. The legacy direct writes (trip currency → `homeCurrency`, FX origin → `homeCurrency`) were removed so Profile is the single owner; per-wallet `homeCurrencyCode`/rate snapshots remain stored on the wallet and opening entry.
+- Changing the default currency only changes the prefill of future wallet forms. No existing wallet, rate snapshot, transaction, budget or summary is read or rewritten.
+
+### 14.2 Composition and injection
+
+- `App/AppEnvironment.swift` is the explicit composition root owned by `AppDelegate` (`environment`): it exposes `settings` and `dataReset` and builds a `CoreDataLedgerRepository` on the current `PersistentStoreController`'s view context only when storage is ready (`state.isReady`).
+- `SceneDelegate` injects the environment into `TabContainerView(environment:)`; `TabContainerView` passes `settings` to `TripWalletsSwiftUIWrapper` and the environment to the Profile tab; `TripWallets`/`WalletDetailController` forward `settings` along segues (`NewWalletController`, update-wallet flow). `CoreDataHelper.ledgerRepository` exposes the repository to the SwiftUI budget view model. No new global singleton was added; the existing `UIApplication.shared.delegate` composition-root lookup is retained.
+- DEBUG-only test seam: `-uitest-defaults-suite <name>` selects an isolated `UserDefaults` suite for settings and the reset journal; it is cleared at launch unless `-uitest-keep-defaults` is present (used by relaunch-persistence journeys). Release builds compile the hook out.
+
+### 14.3 Appearance coordination (one mechanism)
+
+- `AppearancePreference.uiUserInterfaceStyle` maps System/Light/Dark to `.unspecified`/`.light`/`.dark` (`Services/Settings/AppearancePreference+UIKit.swift`).
+- `SceneDelegate` applies `window.overrideUserInterfaceStyle` at connect (before the root is shown) and re-applies it through `SettingsService.observe`. Because the whole app — UIKit screens, the `UIHostingController` tab shell, hosted SwiftUI views, navigation/tab bars, alerts, sheets and the in-app splash — lives in that window, all of them inherit the trait. No `preferredColorScheme` modifier or per-controller override exists.
+- Changes apply in place without recreating controllers/SwiftUI state. System mode leaves the window `.unspecified`, so iOS appearance changes are followed automatically. The system launch screen and Home Screen icon are OS-controlled and untouched.
+
+### 14.4 Reset coordination
+
+- `LedgerStoreResetting` (`Domain/Repositories/LedgerRepositories.swift`) with `LedgerResetError.storage` (rolled back, nothing committed) and `.incomplete` (saved but rows remain). `CoreDataLedgerRepository.deleteAllLedgerData()` fetches and deletes **all** `Wallet`, `Transaction` and `Attachment` objects in one context and one `save()` (single SQLite transaction), rolls back on failure, clears the operation registry and verifies all three entity counts are zero after saving. The model additionally requires `parentWallet`/`transaction` relationships, so validated saves cannot commit orphan rows; explicit per-entity deletion keeps the operation robust regardless.
+- `Services/DataManagement/DataResetService.swift` orchestrates the non-atomic cross-store sequence: (1) `deleteAllLedgerData()`; (2) journal `reset.cleanupPending = true` (in the injected defaults); (3) `settings.restoreDefaults()`; (4) `fileCleanup()` removing `PersistentStoreController.backupDirectory(forStoreAt:)` (`TralletBackup`) via `AppOwnedFileCleanup`. Outcomes: `.completed` (journal cleared) or `.completedWithWarnings(pendingCleanupCount:)` (journal kept, retry finishes cleanup). Errors: `.alreadyInProgress` (single-flight guard), `.storageUnavailable` (storage not ready), `.ledgerDeletionFailed` (nothing deleted, preferences untouched, no journal), `.verificationFailed` (save committed, retry safe). The ledger deletion is never retried automatically at launch; `resumePendingCleanupIfNeeded()` runs after bootstrap only when the journal is set and only cleans files/preferences.
+- Ownership: wallets, transactions, budgets, attachments (rows and external binary files removed by Core Data at save), saved locations and the pre-migration backup directory are app-owned and deleted; the store file and backfill markers are kept; exports/shared copies and OS backups are untouched and disclosed in the privacy screen and confirmation alert.
+- Post-reset state: `ProfileViewModel` calls `onResetCompleted` only on `.completed`; `TabContainerView` selects Wallets and increments `resetGeneration`, which recreates `TripWalletsSwiftUIWrapper` (`TripWallets` with a fresh `CoreDataHelper` and empty caches), restoring the empty Wallets state with normal tab navigation and immediate wallet creation. Preferences reset returns appearance to System through the same observer.
+- Concurrency: all repository mutations and reset run synchronously on the main thread against the single view context, so they cannot interleave; the service's `isResetting` guard plus `DataResetError.alreadyInProgress` rejects re-entry. Mutations addressed to deleted records fail with `.notFound` because resolution is by persistent UUID.
+
+### 14.5 Budget presentation architecture
+
+- `Domain/Models/BudgetProgress.swift` derives presentation values from `Money` + `WalletFinancialSummary`: `percentUsed = spend/budget*100` rounded once to two decimals with banker's rounding; `visualProgress = min(1, max(0, Double(percentUsed)/100))` clamps the bar only; `budgetRemaining`/`overBudgetAmount` stay exact; localized percent text keeps up to two decimals, spoken text uses whole percent (half-up). It returns `nil` for non-positive or mismatched budgets.
+- `DesignSystem/BudgetProgressCard.swift`: read-only `BudgetProgressCard` (budget, spent, progress bar tinted by semantic color, explicit status text, combined VoiceOver label, optional archived "Read-only" text; animation skipped under Reduce Motion) and `SetBudgetCard` (prompt for no budget; archived variant not interactive). No persistence or ledger access.
+- `WalletDetailController` adds a `BudgetSummaryRow` cell (`UITableViewCell` + `UIHostingConfiguration`, registered in code, no storyboard change) between the status card(s) and the transaction history title. Its content is rebuilt from `cdHelper.walletSnapshot(cdWallet)` on every `reloadData`, so the existing T1.5b/archive/editor-dismissal reload paths keep the summary synchronized and independent of search/filter queries. Tapping the row presents the editor for active wallets only.
+- Wallet list cards were intentionally left unchanged (fixed 116 pt legacy prototype, static caption); rationale in DESIGN §11.
+
+### 14.6 SwiftUI budget editor interoperability
+
+- `WalletDetailController.presentBudgetEditor()` builds a `BudgetViewModel` with the wallet snapshot, `cdHelper.ledgerRepository` and a ledger provider for that wallet, then presents `UIHostingController(rootView: BudgetView(model:onDismiss:))` as a sheet. The sheet owns its `NavigationStack` (Cancel toolbar item; Save as `PrimaryActionButton` in the form), matching the existing filter-sheet and modal edit-form pattern. `presentationControllerDidDismiss` and the `onDismiss` completion both call `reloadTable()`.
+- `BudgetViewModel` (`@MainActor @Observable`, locale injectable) parses drafts with `Money.parse(..., allowsNegative: false)` at the wallet currency's scale, previews through `LedgerCalculator.summary(entries:configuration:)` with the draft budget in `WalletConfiguration`, and persists through `setBudget(id:budget:)`. Validation messages map `MoneyError`; repository errors map to recoverable copy; failed saves keep the committed budget and draft with Save re-enabled; removal is confirmed and keeps transactions; archived wallets are read-only while the repository still rejects mutations.
+
+### 14.7 Verification status (Phase 3)
+
+See `Reports/PHASE3_REPORT.md` and TASKS.md T3.1–T3.4. Summary: 206 unit/integration tests + 32 UI tests pass on iPhone 18 Pro simulator (iOS 27.2); Debug and Release simulator builds succeed; no Core Data model change or new model version; light/dark and AX XXXL checks captured for the new screens; physical-device, VoiceOver traversal, increased-contrast and iPad checks were not run.

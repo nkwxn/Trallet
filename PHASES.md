@@ -1,6 +1,6 @@
 # Trallet | Execution Roadmap
 
-Status: proposed plan, 2026-12-06. TASKS.md is the canonical completion tracker. Phase numbers are sequencing, not calendar estimates. Start with Phase 0. Do not begin feature work before the relevant foundation gate is satisfied.
+Status: proposed plan, 2026-12-06; Phase 0 complete (2026-12-06), Phase 1 complete (2026-12-12), Phase 2 complete (2026-12-16), Phase 3 complete (2026-12-16; see `Reports/PHASE3_REPORT.md`). TASKS.md is the canonical completion tracker. Phase numbers are sequencing, not calendar estimates. Start with Phase 0. Do not begin feature work before the relevant foundation gate is satisfied.
 
 ## Phase 0 | Establish baseline
 
@@ -14,17 +14,17 @@ Goal: make wallet transactions reliable before introducing new spending insights
 
 Deliverables: Money value type, pure ledger, tested versioned migration, shared repository, atomic UIKit CRUD, stable IDs, save failure/recovery, legacy media preservation and optional network decoupling. Exit: all critical domain/repository/migration tests pass; legacy records survive upgrade; edit/delete/relaunch totals reconcile; duplicate wallet names and retries do not cross-contaminate or duplicate entries. Existing UIKit flows remain usable.
 
-## Phase 2 | Design foundation and wallet usability
+## Phase 2 | Design foundation and wallet usability — COMPLETE (2026-12-16; manual accessibility/appearance pass outstanding)
 
 Goal: make the current experience coherent and accessible without rewriting it. Tasks T2.1–T2.5.
 
 Deliverables: verified named color tokens, malformed asset repair, dynamic typography and reusable components, wallet metadata/archive, searchable transaction history and better entry states. Exit: both appearance modes and large text render correctly, filters preserve wallet isolation, archive/delete guards hold, regression checks pass.
 
-## Phase 3 | Profile and budget (SwiftUI)
+## Phase 3 | Profile and budget (SwiftUI) — COMPLETE (2026-12-16)
 
-Goal: ship useful new destinations and preserve hybrid navigation. Tasks T3.1–T3.4.
+Goal: ship useful new destinations and preserve hybrid navigation. Tasks T3.1–T3.4 (all complete; see TASKS.md evidence and `Reports/PHASE3_REPORT.md`).
 
-Deliverables: Profile settings with home currency and theme, About/privacy/reset, per-wallet budget editor and progress card. Exit: settings survive relaunch, legacy currency preference is preserved, theme applies across frameworks, budgets reconcile after edits/deletes, reset flow is confirmed and tested using isolated data. No account or backend.
+Deliverables: Profile settings with home currency and theme, About/privacy/reset, per-wallet budget editor and progress card. Exit: settings survive relaunch, legacy currency preference is preserved, theme applies across frameworks, budgets reconcile after edits/deletes, reset flow is confirmed and tested using isolated data. No account or backend. Verified exit evidence: 206 unit/integration + 32 UI tests pass, Debug and Release simulator builds succeed, light/dark and AX XXXL checks captured for the new screens; outstanding manual items (physical device, VoiceOver traversal, increased contrast, iPad/landscape) are listed in the report.
 
 ## Phase 4 | Insights and export
 

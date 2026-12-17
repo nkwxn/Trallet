@@ -8,8 +8,7 @@
 import UIKit
 
 class MoneyConversionCell: UITableViewCell {
-    // TODO: Input Core Data Stack and Load User Default on first field
-    var defaults = UserDefaults.standard
+    private var didPrefillDefaultCurrency = false
     var conversionDelegate: MoneyConversionDelegate?
     
     @IBOutlet weak var originCurencyTF: OrangeBorderTextField!
@@ -41,10 +40,6 @@ class MoneyConversionCell: UITableViewCell {
 //        targetCurrencyTF.delegate = self
         targetAmountTF.delegate = self
         
-        originCurencyTF.text = defaults.string(forKey: "homeCurrency")
-        
-        originCurrencyLabel.text = defaults.string(forKey: "homeCurrency")
-        
         originRateTF.orangeBorder()
         originAmountTF.orangeBorder()
         targetRateTF.orangeBorder()
@@ -58,6 +53,16 @@ class MoneyConversionCell: UITableViewCell {
         targetRateTF.addTarget(self, action: #selector(textChanged(_:)), for: .editingChanged)
     }
     
+    /// Applies the Profile default home currency once per cell instance. The
+    /// preference itself is owned by SettingsService; this only prefills the form.
+    func prefillDefaultCurrency(_ code: String?) {
+        guard !didPrefillDefaultCurrency else { return }
+        didPrefillDefaultCurrency = true
+        guard let code = code else { return }
+        originCurencyTF.text = code
+        originCurrencyLabel.text = code
+    }
+
     @objc func textChanged(_ textField: UITextField) {
         if var text = textField.text, text.contains(",") {
             text.removeLast()
@@ -139,7 +144,6 @@ extension MoneyConversionCell: CurrencyPickerDelegate, UITextFieldDelegate {
         if self.originCurencyTF.isEditing {
             originCurencyTF.text = currencyCode
             originCurrencyLabel.text = currencyCode.count == 0 ? "---" : currencyCode
-            defaults.set(currencyCode, forKey: "homeCurrency")
         } else if self.targetCurrencyTF.isEditing {
             targetCurrencyTF.text = currencyCode
             targetCurrencyLabel.text = currencyCode.count == 0 ? "---" : currencyCode

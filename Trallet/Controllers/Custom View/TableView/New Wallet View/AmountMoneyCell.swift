@@ -8,7 +8,7 @@
 import UIKit
 
 class AmountMoneyCell: UITableViewCell {
-    let defaults = UserDefaults.standard
+    private var didPrefillDefaultCurrency = false
     
     var enumWallet: WalletStatusType! {
         didSet {
@@ -42,12 +42,20 @@ class AmountMoneyCell: UITableViewCell {
         tfCurrency.delegate = self
         tfAmount.delegate = self
         
-        tfCurrency.text = defaults.string(forKey: "homeCurrency")
         
         tfCurrency.orangeBorder()
         tfAmount.orangeBorder()
         
         tfAmount.addTarget(self, action: #selector(AmountMoneyCell.textChanged(_:)), for: .editingChanged)
+    }
+
+    /// Applies the Profile default home currency once per cell instance. The
+    /// preference itself is owned by SettingsService; this only prefills the form.
+    func prefillDefaultCurrency(_ code: String?) {
+        guard !didPrefillDefaultCurrency else { return }
+        didPrefillDefaultCurrency = true
+        guard let code = code else { return }
+        tfCurrency.text = code
     }
 
     @objc func textChanged(_ textField: UITextField) {
@@ -68,7 +76,6 @@ protocol AmountMoneyDelegate {
 extension AmountMoneyCell: CurrencyPickerDelegate, UITextFieldDelegate {
     func pickerDidSelectRow(selected currencyCode: String) {
         tfCurrency.text = currencyCode
-        defaults.set(currencyCode, forKey: "homeCurrency")
     }
     
     func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason) {

@@ -20,17 +20,39 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         window.backgroundColor = backgroundColor
         self.window = window
+        applyAppearancePreference(to: window)
+        observeAppearancePreference()
         window.makeKeyAndVisible()
 
         showRoot(in: window)
     }
 
+    private var appDelegate: AppDelegate? {
+        UIApplication.shared.delegate as? AppDelegate
+    }
+
+    /// The window is the one authoritative appearance owner: every UIKit screen,
+    /// hosted SwiftUI view, navigation bar, tab bar, alert, sheet and the
+    /// in-app splash inherits its trait collection.
+    private func applyAppearancePreference(to window: UIWindow) {
+        guard let settings = appDelegate?.environment.settings else { return }
+        window.overrideUserInterfaceStyle = settings.profile.appearance.uiUserInterfaceStyle
+    }
+
+    private func observeAppearancePreference() {
+        guard let settings = appDelegate?.environment.settings else { return }
+        settings.observe(owner: self) { [weak self] profile in
+            self?.window?.overrideUserInterfaceStyle = profile.appearance.uiUserInterfaceStyle
+        }
+    }
+
     private func showRoot(in window: UIWindow) {
-        let state = (UIApplication.shared.delegate as? AppDelegate)?.storageState ?? .unavailable(.unknown)
+        let delegate = appDelegate
+        let state = delegate?.storageState ?? .unavailable(.unknown)
 
         let content: UIViewController
-        if state.isReady {
-            let hostingController = UIHostingController(rootView: TabContainerView())
+        if state.isReady, let environment = delegate?.environment {
+            let hostingController = UIHostingController(rootView: TabContainerView(environment: environment))
             hostingController.view.backgroundColor = UIColor(named: "BackgroundColor")
             content = hostingController
         } else {

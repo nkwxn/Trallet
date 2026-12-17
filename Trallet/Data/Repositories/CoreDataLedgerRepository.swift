@@ -10,7 +10,7 @@
 import CoreData
 import UIKit
 
-final class CoreDataLedgerRepository: WalletRepositoryProtocol, TransactionRepositoryProtocol {
+final class CoreDataLedgerRepository: WalletRepositoryProtocol, TransactionRepositoryProtocol, LedgerStoreResetting {
     static let maximumAttachmentsPerTransaction = 5
     static let maximumAttachmentBytes = 5 * 1024 * 1024
 
@@ -150,6 +150,9 @@ final class CoreDataLedgerRepository: WalletRepositoryProtocol, TransactionRepos
         guard let wallet = try fetchWallet(id: id) else { throw RepositoryError.notFound }
         guard wallet.archivedAt == nil else { throw RepositoryError.archivedReadOnly }
         if let budget = budget {
+            guard budget.minorUnits > 0 else {
+                throw RepositoryError.validation(.nonPositiveAmount)
+            }
             guard let currency = ManagedMapper.currency(for: wallet), currency.code == budget.currency.code else {
                 throw RepositoryError.validation(.amountCurrencyMismatch)
             }
@@ -172,6 +175,59 @@ final class CoreDataLedgerRepository: WalletRepositoryProtocol, TransactionRepos
             wallet.updatedAt = Date()
             try save()
         }
+    }
+
+    // MARK: - Ledger reset
+
+    /// Deletes every wallet, transaction and attachment in a single save.
+    /// Every entity is deleted explicitly so orphan rows left by older deletes
+    /// cannot survive. On save failure the context is rolled back and nothing
+    /// is committed. Transactional integrity comes from the single save.
+    func deleteAllLedgerData() throws {
+        assert(Thread.isMainThread, "Repository mutations must run on the main thread")
+        do {
+            try withRollback {
+                for wallet in try context.fetch(NSFetchRequest<Wallet>(entityName: "Wallet")) {
+                    context.delete(wallet)
+                }
+                for transaction in try context.fetch(NSFetchRequest<Transaction>(entityName: "Transaction")) where !transaction.isDeleted {
+                    context.delete(transaction)
+                }
+                for attachment in try context.fetch(NSFetchRequest<Attachment>(entityName: "Attachment")) where !attachment.isDeleted {
+                    context.delete(attachment)
+                }
+                try save()
+            }
+        } catch {
+            throw LedgerResetError.storage
+        }
+
+        clearOperationRegistry()
+
+        do {
+            guard try countEntity(named: "Wallet") == 0,
+                  try countEntity(named: "Transaction") == 0,
+                  try countEntity(named: "Attachment") == 0 else {
+                throw LedgerResetError.incomplete
+            }
+        } catch is LedgerResetError {
+            throw LedgerResetError.incomplete
+        } catch {
+            throw LedgerResetError.incomplete
+        }
+    }
+
+    private func countEntity(named entityName: String) throws -> Int {
+        let request = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
+        return try context.count(for: request)
+    }
+
+    private func clearOperationRegistry() {
+        inFlight.removeAll()
+        createdWallets.removeAll()
+        createdTransactions.removeAll()
+        completedDeletions.removeAll()
+        registryOrder.removeAll()
     }
 
     // MARK: - Transaction operations

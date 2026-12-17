@@ -109,7 +109,8 @@ final class LegacyFlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Feature under development"].firstMatch.waitForExistence(timeout: 5))
 
         app.buttons["Profile"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Feature under development"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Profile"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["ProfileResetAllDataRow"].waitForExistence(timeout: 5))
 
         app.buttons["Wallets"].firstMatch.tap()
         XCTAssertTrue(emptyTitle.waitForExistence(timeout: 5))

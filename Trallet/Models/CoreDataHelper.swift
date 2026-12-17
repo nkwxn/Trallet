@@ -23,6 +23,9 @@ class CoreDataHelper {
     let context: NSManagedObjectContext
     private let repository: CoreDataLedgerRepository
 
+    /// Shared validated persistence path for SwiftUI features (budget editor).
+    var ledgerRepository: CoreDataLedgerRepository { repository }
+
     // Array of Wallets and Transactions
     var walletsArray = [Wallet]()
     var transactionsArray = [Transaction]()

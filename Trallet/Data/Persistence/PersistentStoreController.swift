@@ -161,11 +161,17 @@ final class PersistentStoreController {
 
     private static func backupDirectory(for storeURL: URL, override: URL?) -> URL {
         if override != nil {
-            return storeURL.deletingLastPathComponent().appendingPathComponent("TralletBackup", isDirectory: true)
+            return backupDirectory(forStoreAt: storeURL)
         }
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? storeURL.deletingLastPathComponent()
         return base.appendingPathComponent("TralletBackup", isDirectory: true)
+    }
+
+    /// Location of the pre-migration backup for a store. Used by store loading
+    /// and by the reset cleanup contract.
+    static func backupDirectory(forStoreAt storeURL: URL) -> URL {
+        storeURL.deletingLastPathComponent().appendingPathComponent("TralletBackup", isDirectory: true)
     }
 
     private static func map(_ error: Error) -> StorageIssue {

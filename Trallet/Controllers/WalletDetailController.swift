@@ -10,6 +10,9 @@ import SwiftUI
 
 class WalletDetailController: UITableViewController {
     var cdHelper: CoreDataHelper!
+    var settings: SettingsService?
+
+    private static let budgetCellIdentifier = "BudgetSummaryRow"
     var cdWallet: Wallet! {
         didSet {
             if cdWallet.archivedAt != nil {
@@ -48,6 +51,7 @@ class WalletDetailController: UITableViewController {
         tableView.register(UINib(nibName: "TransactionHistoryHeader", bundle: nil), forHeaderFooterViewReuseIdentifier: TransactionHistoryHeader.ReuseID())
         tableView.register(UINib(nibName: "TransactionFooter", bundle: nil), forHeaderFooterViewReuseIdentifier: TransactionHistoryFooter.ReuseID())
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "EmptyResultCell")
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: Self.budgetCellIdentifier)
     }
 
     // MARK: - Navigation items
@@ -256,6 +260,59 @@ class WalletDetailController: UITableViewController {
         }
     }
 
+    // MARK: - Budget summary and editor
+
+    /// Read-only budget summary hosted from the authoritative wallet snapshot.
+    /// Rebuilt on every table reload, so transaction, archive and editor
+    /// changes are reflected without a separate cache.
+    private func budgetSummaryCell(for indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: Self.budgetCellIdentifier, for: indexPath)
+        cell.backgroundColor = .clear
+        cell.selectionStyle = isArchived ? .none : .default
+        cell.accessibilityIdentifier = Self.budgetCellIdentifier
+
+        let snapshot = cdHelper.walletSnapshot(cdWallet)
+        let archived = isArchived
+        if let snapshot = snapshot,
+           let budget = snapshot.budget,
+           let progress = BudgetProgress(budget: budget, summary: snapshot.summary) {
+            cell.contentConfiguration = UIHostingConfiguration {
+                BudgetProgressCard(progress: progress, isArchived: archived)
+            }
+            .margins(.horizontal, AppSpacing.pageInset)
+            .margins(.vertical, AppSpacing.small)
+        } else {
+            cell.contentConfiguration = UIHostingConfiguration {
+                SetBudgetCard(isArchived: archived)
+            }
+            .margins(.horizontal, AppSpacing.pageInset)
+            .margins(.vertical, AppSpacing.small)
+        }
+        return cell
+    }
+
+    private func presentBudgetEditor() {
+        guard let snapshot = cdHelper.walletSnapshot(cdWallet), !snapshot.isArchived else { return }
+        let repository = cdHelper.ledgerRepository
+        let walletID = snapshot.id
+        let model = BudgetViewModel(
+            wallet: snapshot,
+            walletRepository: repository,
+            ledgerProvider: { try repository.ledger(forWallet: walletID) }
+        )
+        var hosting: UIHostingController<BudgetView>?
+        let view = BudgetView(model: model) { [weak self] in
+            hosting?.dismiss(animated: true) {
+                self?.reloadTable()
+            }
+        }
+        let controller = UIHostingController(rootView: view)
+        hosting = controller
+        present(controller, animated: true) { [weak self, weak controller] in
+            controller?.presentationController?.delegate = self
+        }
+    }
+
     // MARK: - Wallet lifecycle
 
     @objc private func toggleArchive() {
@@ -280,14 +337,20 @@ class WalletDetailController: UITableViewController {
         return headers.count + 1
     }
 
+    /// Rows in section 0 that show wallet status: cash always, card when present.
+    private var statusRowCount: Int {
+        (cdWallet.walletCreditCardCurrency == nil && cdWallet.walletCreditCardExpense == 0) ? 1 : 2
+    }
+
+    private var budgetRowIndex: Int { statusRowCount }
+
+    private var historyTitleRowIndex: Int { statusRowCount + 1 }
+
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         switch section {
         case 0:
-            if cdWallet.walletCreditCardCurrency == nil && cdWallet.walletCreditCardExpense == 0 {
-                return 2
-            } else {
-                return 3
-            }
+            // Status row(s) + budget summary row + transaction history title.
+            return statusRowCount + 2
         default:
             if showsEmptyResults { return 1 }
             guard sections.indices.contains(section - 1) else { return 0 }
@@ -305,30 +368,17 @@ class WalletDetailController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch indexPath.section {
-        // First section which contains status
+        // First section which contains status, budget summary and history title
         case 0:
-            if cdWallet.walletCreditCardCurrency == nil && cdWallet.walletCreditCardExpense == 0 {
-                switch indexPath.row {
-                case 0:
-                    return showWalletStatus(.cash, data: cdWallet, forRow: indexPath)
-                default:
-                    let cell = tableView.dequeueReusableCell(withIdentifier: "TransactionHistoryTitleHeader", for: indexPath)
-                    configureHistoryTitleCell(cell)
-                    return cell
-                }
-            } else {
-                // Show both but depends
-                switch indexPath.row {
-                case 0:
-                    return showWalletStatus(.cash, data: cdWallet, forRow: indexPath)
-                case 1:
-                    return showWalletStatus(.cc, data: cdWallet, forRow: indexPath)
-                default:
-                    let cell = tableView.dequeueReusableCell(withIdentifier: "TransactionHistoryTitleHeader", for: indexPath)
-                    configureHistoryTitleCell(cell)
-                    return cell
-                }
+            if indexPath.row < statusRowCount {
+                return showWalletStatus(indexPath.row == 0 ? .cash : .cc, data: cdWallet, forRow: indexPath)
             }
+            if indexPath.row == budgetRowIndex {
+                return budgetSummaryCell(for: indexPath)
+            }
+            let cell = tableView.dequeueReusableCell(withIdentifier: "TransactionHistoryTitleHeader", for: indexPath)
+            configureHistoryTitleCell(cell)
+            return cell
 
         // The rest of other sections which consists of cell transaction history.
         default:
@@ -352,7 +402,9 @@ class WalletDetailController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         switch indexPath.section {
         case 0:
-            break
+            if indexPath.row == budgetRowIndex && !isArchived {
+                presentBudgetEditor()
+            }
         default:
             if showsEmptyResults { break }
             performSegue(withIdentifier: "viewTransactionDetail", sender: self)
@@ -481,6 +533,7 @@ class WalletDetailController: UITableViewController {
             // name/thumbnail, and a delegate to refresh this screen on save.
             newWallet.editWallet = self.cdWallet
             newWallet.prevDelegate = self
+            newWallet.settings = self.settings
         }
     }
 }
@@ -498,3 +551,9 @@ extension WalletDetailController: PreviousPageDelegate {
 
 extension WalletDetailController: UISearchResultsUpdating {}
 extension WalletDetailController: UISearchBarDelegate {}
+extension WalletDetailController: UIAdaptivePresentationControllerDelegate {
+    /// Interactive dismissal of the budget sheet still refreshes the summary.
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        reloadTable()
+    }
+}

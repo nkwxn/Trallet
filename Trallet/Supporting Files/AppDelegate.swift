@@ -15,6 +15,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         storeURLOverride: AppDelegate.debugStoreURLOverride()
     )
 
+    /// Explicit composition root for Phase 3 services. Settings are read before
+    /// the first scene connects so appearance is applied from launch.
+    private(set) lazy var environment = AppEnvironment(
+        storeControllerProvider: { [weak self] in self?.storeController },
+        settingsDefaults: AppDelegate.settingsDefaults()
+    )
+
     private lazy var bootstrapOnce: Void = {
         let state = storeController.bootstrap()
         #if DEBUG
@@ -22,6 +29,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             seedUITestData(in: storeController.container)
         }
         #endif
+        if state.isReady {
+            environment.dataReset.resumePendingCleanupIfNeeded()
+        }
         AppLog.persistence.info("Storage state: \(String(describing: state), privacy: .public)")
     }()
 
@@ -76,6 +86,26 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         #endif
         return nil
+    }
+
+    /// UserDefaults domain for preferences. UI tests pass an isolated suite so
+    /// the simulator's real preferences are never touched. The suite starts
+    /// empty unless `-uitest-keep-defaults` asks to keep persisted values.
+    static func settingsDefaults() -> UserDefaults {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if let suiteIndex = arguments.firstIndex(of: "-uitest-defaults-suite"),
+           suiteIndex + 1 < arguments.count {
+            let suiteName = arguments[suiteIndex + 1]
+            if let defaults = UserDefaults(suiteName: suiteName) {
+                if !arguments.contains("-uitest-keep-defaults") {
+                    defaults.removePersistentDomain(forName: suiteName)
+                }
+                return defaults
+            }
+        }
+        #endif
+        return .standard
     }
 
     #if DEBUG

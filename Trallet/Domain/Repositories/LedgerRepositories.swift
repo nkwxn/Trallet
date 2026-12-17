@@ -40,6 +40,19 @@ protocol WalletRepositoryProtocol {
     func setArchived(id: UUID, at date: Date?) throws
 }
 
+enum LedgerResetError: Error, Equatable {
+    /// Nothing was committed; the context was rolled back.
+    case storage
+    /// The deletion was saved but records remain. Retrying is safe.
+    case incomplete
+}
+
+/// Deletes every wallet, transaction and attachment in one persistent-store
+/// operation. Implementations must roll back on failure.
+protocol LedgerStoreResetting: AnyObject {
+    func deleteAllLedgerData() throws
+}
+
 protocol TransactionRepositoryProtocol {
     func createTransaction(_ draft: TransactionDraft) throws -> TransactionSnapshot
     func updateTransaction(id: UUID, draft: TransactionDraft) throws -> TransactionSnapshot

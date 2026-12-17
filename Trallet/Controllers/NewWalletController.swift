@@ -10,6 +10,14 @@ import UIKit
 class NewWalletController: UITableViewController {
     var walletCollections: TripWallets!
     var cdHelper: CoreDataHelper!
+    var settings: SettingsService?
+
+    /// Settings are injected along the navigation chain; the app environment is
+    /// used only when this screen is built outside that chain.
+    private var resolvedSettings: SettingsService? {
+        if let settings = settings { return settings }
+        return (UIApplication.shared.delegate as? AppDelegate)?.environment.settings
+    }
     
     // Edit mode: when set, this screen updates the existing wallet's name and
     // thumbnail instead of creating a new wallet.
@@ -169,6 +177,7 @@ class NewWalletController: UITableViewController {
             cell.accessibilityIdentifier = "WalletCashSection"
             cell.tfAmount.accessibilityIdentifier = "WalletCashAmountField"
             cell.tfCurrency.accessibilityIdentifier = "WalletCashCurrencyField"
+            cell.prefillDefaultCurrency(resolvedSettings?.profile.homeCurrency?.code)
 
             return cell
         case 3:
@@ -186,6 +195,7 @@ class NewWalletController: UITableViewController {
             cell.targetCurrencyTF.accessibilityIdentifier = "WalletTargetCurrencyField"
             cell.originAmountTF.accessibilityIdentifier = "WalletOriginAmountField"
             cell.targetAmountTF.accessibilityIdentifier = "WalletTargetAmountField"
+            cell.prefillDefaultCurrency(resolvedSettings?.profile.homeCurrency?.code)
 
             return cell
         case 5:
@@ -205,6 +215,7 @@ class NewWalletController: UITableViewController {
             cell.accessibilityIdentifier = "WalletCCSection"
             cell.tfAmount.accessibilityIdentifier = "WalletCCLimitField"
             cell.tfCurrency.accessibilityIdentifier = "WalletCCCurrencyField"
+            cell.prefillDefaultCurrency(resolvedSettings?.profile.homeCurrency?.code)
 
             return cell
         default:

@@ -29,6 +29,12 @@ struct MoneyFormatter {
         return "\(money.currency.code) \(amount)"
     }
 
+    /// Editable amount text at the currency's scale without the currency code,
+    /// e.g. `1,234.56`. Round-trips through `Money.parse` in the same locale.
+    func editableString(from money: Money) -> String {
+        string(from: money, includesCurrencyCode: false)
+    }
+
     /// VoiceOver-friendly spoken form that keeps the currency code explicit.
     func accessibilityString(from money: Money) -> String {
         let formatter = NumberFormatter()

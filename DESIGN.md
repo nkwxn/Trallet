@@ -225,3 +225,51 @@ This section records what the source actually implements. Sections 1–8 remain 
 
 - Implemented: Dynamic Type–scaling fonts, 44pt target for primary actions, VoiceOver labels distinguishing funding/expense/archived state, and semantic colors for light/dark. `DesignSystemTests` verifies token resolution and formatting.
 - Not verified this session in a rendered accessibility pass: increased-contrast appearance, full VoiceOver traversal, compact-width/iPad/landscape screenshots, and measured contrast ratios. These remain manual checks (see `PHASE2_REPORT.md`).
+
+## 11. Phase 3 implemented design (2026-12-16)
+
+Describes what is implemented in the app. Brand colors, tokens, typography and the app icon sections above are unchanged.
+
+### Profile (SwiftUI, Profile tab)
+
+- Inset-grouped `Form` on the brand `BackgroundColor`, `CardBackgroundColor` rows, `ActionFill` tint, large navigation title "Profile" on the native navigation bar (Liquid Glass on iOS 26+; the brand color comes from the content surface, matching the UIKit screens). The tab owns one `NavigationStack`.
+- Sections: **Profile** (avatar circle: initials from up to two words of the display name, or `person.fill`; greeting "Welcome back, {name}" / "Welcome to Trallet"; "Your profile stays on this device."; inline Display Name text field that commits trimmed values as typed, empty clears), **Preferences** ("Default Home Currency" → currency selection; "Appearance" → appearance selection), **Data and Privacy** ("How Your Data Is Stored" → privacy; destructive "Reset All Data" with a progress row while running and a confirmation alert), **About** ("About Trallet" with the bundle version).
+- Long names, Unicode and Dynamic Type reflow within the form; touch rows are at least 44 pt.
+
+### Currency selection
+
+- Searchable inset-grouped list over `CurrencyCatalog.supportedCodes` with a "Not set" row; each row shows the ISO code (semibold) above the currency name and a checkmark for the selection. Search matches code and name (case/diacritic-insensitive). Selecting commits immediately and returns; footer explains the default applies to new wallets/currency forms only.
+
+### Appearance selection
+
+- Checkmark list of System / Light / Dark with a one-line description per option and a footer noting the Home Screen icon and system launch screen follow the device. Selecting commits immediately; the whole app updates in place and the selection persists.
+
+### About and privacy
+
+- About: `SplashScreenIcon` artwork, "Trallet", description, "Version {CFBundleShortVersionString} ({CFBundleVersion})" plus explicit Version/Build rows; all values read from the bundle.
+- Privacy: six read-only cards (stored on device, no account, optional permissions, works offline with Apple Maps for place search, exports/sharing copies, device backups) written from the actual implementation; no encryption or never-networked claims.
+
+### Reset confirmation and outcome alerts
+
+- Destructive confirmation alert: title "Reset all Trallet data?", message "This permanently removes your wallets, transactions, budgets, receipts, saved locations, and local preferences from Trallet. Files previously exported or stored in device backups are unaffected.", actions Cancel and destructive Reset All Data. Tapping the settings row never resets.
+- Outcome alerts: failure ("Couldn't reset Trallet data" with the specific reason, data preserved) and partial cleanup ("Data removed, cleanup unfinished" with the leftover count and instruction to run Reset All Data again). On success the app returns to the empty Wallets screen with default preferences.
+
+### Budget editor (SwiftUI sheet)
+
+- Presented from the wallet detail as a sheet with its own navigation stack: wallet name/currency/total trip spending/current budget summary, "Budget Amount" field with the currency code beside a decimal-pad input, inline validation text, live preview card (same `BudgetProgressCard` as the wallet detail), primary "Save Budget"/"Save Changes" action (disabled while saving or unchanged), and destructive "Remove Budget" (alert-confirmed) when a budget exists.
+- Archived wallets show the read-only summary and an "archived" explanatory row instead of the editor; Cancel (toolbar) confirms discarding unsaved edits; interactive dismissal is disabled while edits are unsaved or a save is running; save failures keep the draft and show an inline error with Save available again.
+
+### Budget progress card
+
+- Read-only card: title "Trip Budget" (plus "Read-only" when archived), Budget and Spent rows formatted as `CODE amount`, a linear bar driven by the clamped visual fraction, and a text status line — "8.75% used · USD 365.00 left", "Budget reached · 100% used", "175% used · USD 15.00 over budget" — with `ActionFill` / `WarningText` / `ExpenseText` semantics and explicit wording so color is never the only signal. Bar animation is skipped with Reduce Motion. The card is one VoiceOver element: "Trip budget, 400.00 USD. Spent 35.00 USD. 9% used. 365.00 USD remaining." (over budget: "… 15.00 USD over budget."; archived appends "Read-only.").
+- `SetBudgetCard` is the compact no-budget prompt ("Set a trip budget" with chevron; archived: "No trip budget / Restore this wallet to set a budget.").
+
+### Wallet detail and wallet list integration
+
+- Wallet detail hierarchy: wallet status card(s) (cash, optional card) → **Trip Budget row** (hosted via `UIHostingConfiguration`, brand-card inset aligned with the status card) → Transaction History title/sort → history. The floating Add Transaction button, search, filter, sort, swipe actions and existing identifiers are unchanged.
+- Wallet list cards are unchanged: the legacy `WalletCell` prototype is a fixed 116 pt layout with a static "Current Balance:" caption and no accessible spare room; adding budget text there would hurt readability at accessibility sizes. Budget status lives on the wallet detail screen, one tap away; the decision is recorded in PHASE3_REPORT as a maintainer-overridable choice.
+
+### Accessibility and appearance behavior (Phase 3 screens)
+
+- Verified on simulator: Light system appearance and Dark forced/system, standard text and accessibility-extra-extra-extra-large (form cards wrap text, budget rows wrap amounts, scrolling reaches every control). Screenshots in `Reports/screenshots/phase3/`.
+- Not run: VoiceOver device traversal, increased-contrast rendering, iPad/landscape layouts, physical device.
