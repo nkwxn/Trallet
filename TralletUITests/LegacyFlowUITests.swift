@@ -103,11 +103,6 @@ final class LegacyFlowUITests: XCTestCase {
         let emptyTitle = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Traveling really soon")).firstMatch
         XCTAssertTrue(emptyTitle.waitForExistence(timeout: 10))
 
-        let analysisTab = app.buttons["Analysis"].firstMatch
-        XCTAssertTrue(analysisTab.waitForExistence(timeout: 5))
-        analysisTab.tap()
-        XCTAssertTrue(app.staticTexts["Feature under development"].firstMatch.waitForExistence(timeout: 5))
-
         app.buttons["Profile"].firstMatch.tap()
         XCTAssertTrue(app.navigationBars["Profile"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["ProfileResetAllDataRow"].waitForExistence(timeout: 5))

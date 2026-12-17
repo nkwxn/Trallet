@@ -349,3 +349,28 @@ This section records the implemented reporting and export layers. Sections 2–5
 ### 15.5 Verification status (Phase 4)
 
 See `Reports/PHASE4_REPORT.md` and TASKS.md T4.1–T4.3. Summary: 263 unit/integration + 38 UI tests pass at standard light (301 total, 0 failures), Debug and Release simulator builds succeed, Phase 4 journeys pass in dark appearance, and a focused AX XXXL Insights test passes; no Core Data model change. Typical UIKit-created expenses do not currently carry per-expense rate snapshots (only opening balances receive the wallet default snapshot), so home coverage and CSV rate/home columns are blank/unavailable unless snapshots exist; no rate-entry UI was added in Phase 4.
+
+
+## 16. Phase 5 quality-hardening infrastructure (2026-12-17)
+
+No Core Data model/version, bundle identifier, deployment target, signing or framework dependency changes were made.
+
+### 16.1 CI and reproducible commands
+
+- `.github/workflows/ci.yml` uses GitHub-hosted `macos-26`, pull-request triggers on `main`, read-only permissions, concurrency cancellation and a bounded timeout. It runs Debug build, unit/integration tests and a documented UI smoke subset via `Scripts/ci.sh`.
+- `Scripts/ci.sh` deterministically selects the highest installed Xcode >= 18 (or `DEVELOPER_DIR`), records the Xcode version, discovers an available iPhone simulator with iOS 18+ through `xcrun simctl`, records device/UDID/runtime, and writes `.xcresult` bundles plus sanitized logs to `build/ci-results/` without signing credentials. Failures propagate as non-zero exits. Full UI regression is available locally as `Scripts/ci.sh ui-full`.
+
+### 16.2 Performance harness
+
+- `TralletTests/PerformanceTests.swift` builds isolated in-memory synthetic wallets with 0, 100 and 1,000 transactions (mixed cash/card kinds, realistic categories/notes/dates and synthetic receipt attachments every 25 rows) and measures save, filtered history, ledger/report aggregation and CSV export with XCTAssert clock/memory metrics. `TralletUITests/PerformanceUITests.swift` measures launch. Benchmarks use the same repository/calculator/exporter paths as production; no caching or asynchronous shortcuts were added because simulator measurements are well below PRD targets (~2 ms save, ~7 ms history/filter, ~4 ms report, ~12 ms CSV; launch metric ~0.9–1.0 s).
+
+### 16.3 Privacy, localization and accessibility contracts
+
+- `Trallet/Supporting Files/PrivacyInfo.xcprivacy` declares only actual required-reason APIs: `NSPrivacyAccessedAPICategoryUserDefaults` `CA92.1` (app-owned profile defaults via `SettingsService`) and `NSPrivacyAccessedAPICategoryFileTimestamp` `C617.1` (`ExportFileStore` reading export staging file modification dates for stale cleanup). Tracking/collected data remain empty; no ATS exceptions/network paths exist.
+- `Localizable.xcstrings` is the English baseline String Catalog resource. SwiftUI feature strings resolve through it; key legacy UIKit alert strings are included as baseline entries. Persistent enum/Core Data/CSV identifiers and numeric formats remain unlocalized; UIKit/Storyboard/XIB `NSLocalizedString` extraction is a known Phase 5 remainder for Indonesian localization.
+- Accessibility: the search-bar filter is a 44×44 pt custom hit target overlaid on the native bookmark icon, with the system control hidden from accessibility; `performAccessibilityAudit` (`.hitRegion`, `.sufficientElementDescription`) covers Profile and wallet detail. Footer contract: earlier transaction groups 18 pt, final visible group `FloatingAddButton.diameter` (56 pt), archived/empty results hide and collapse footers. Filter date-range Apply persists displayed default bounds when the pickers were untouched.
+- `PrivacyAndOfflineTests` validates manifest declarations, permission strings, no ATS exceptions, local-only manual FX/entry/budget/report/CSV flow, and owned preference keys. `LocalizationTests` validates the bundled catalog and money/parse formatting for en_US, en_SG, id_ID, ja_JP and KWD.
+
+### 16.4 Verification status (Phase 5)
+
+See `Reports/PHASE5_REPORT.md`. Local Debug/Release simulator builds succeed; 279 unit/integration tests pass; full UI suite result is recorded in the report. Pending: remote CI trigger, physical-device PRD performance gate, manual device accessibility/offline checks, participant usability study and UIKit localization extraction.

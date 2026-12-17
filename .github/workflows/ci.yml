@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build and test (iOS Simulator)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode and discover simulator
+        run: |
+          # Scripts/ci.sh selects and logs the highest installed Xcode with
+          # major >= 18 and an available iOS 18+ iPhone simulator. Override
+          # with DEVELOPER_DIR or SIMULATOR_NAME in repository settings.
+          echo "Runner macOS: $(sw_vers -productVersion)"
+          echo "Installed Xcode applications:"
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          Scripts/ci.sh build
+
+      - name: Unit and integration tests
+        run: Scripts/ci.sh unit
+
+      - name: UI smoke tests
+        run: Scripts/ci.sh ui-smoke
+
+      - name: Summarize destination and Xcode
+        if: always()
+        run: |
+          {
+            echo "Xcode: $(xcodebuild -version | tr '\n' ' ')"
+            echo "Runner macOS: $(sw_vers -productVersion)"
+            cat build/ci-results/destination.txt 2>/dev/null || echo "Destination unavailable"
+          } | tee build/ci-results/environment.txt
+
+      - name: Upload XCTest result bundles and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcresults-${{ github.run_attempt }}
+          path: |
+            build/ci-results/*.xcresult
+            build/ci-results/*.log
+            build/ci-results/destination.txt
+            build/ci-results/environment.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail on test or build failure
+        if: failure()
+        run: |
+          echo "CI failed. Inspect the uploaded xcresult bundles and logs."
+          exit 1

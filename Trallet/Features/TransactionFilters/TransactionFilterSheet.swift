@@ -115,9 +115,17 @@ struct TransactionFilterSheet: View {
                     Button("Apply") {
                         var applied = draft
                         if usesDateRange {
-                            if let start = applied.startDate, let end = applied.endDate, end < start {
+                            // The pickers display today until edited, so apply
+                            // that bound instead of leaving the range empty.
+                            let today = Calendar.current.startOfDay(for: Date())
+                            let start = applied.startDate ?? today
+                            let end = applied.endDate ?? today
+                            if end < start {
                                 applied.startDate = end
                                 applied.endDate = start
+                            } else {
+                                applied.startDate = start
+                                applied.endDate = end
                             }
                         } else {
                             applied.startDate = nil

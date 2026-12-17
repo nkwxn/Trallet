@@ -114,8 +114,8 @@ final class Phase2UITests: XCTestCase {
 
         XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 10))
 
-        // The filter lives in the search bar's bookmark slot (labelled
-        // "filter" by the system from the bookmark image).
+        // The filter sits beside the search field as a 44-point trailing
+        // button with accessibility identifier "filter".
         let bookmark = app.buttons["filter"].firstMatch
         XCTAssertTrue(bookmark.waitForExistence(timeout: 5))
         bookmark.tap()

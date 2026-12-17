@@ -64,16 +64,21 @@ final class DesignSystemTests: XCTestCase {
         controller.cdWallet = wallet
         controller.loadViewIfNeeded()
         let table = try XCTUnwrap(controller.tableView)
-        table.sectionFooterHeight = 18
         let lastSection = table.numberOfSections - 1
         XCTAssertGreaterThan(lastSection, 1)
 
+        // Earlier date groups use the compact footer; only the final group
+        // reserves space for the floating Add Transaction button.
         XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 0), .leastNonzeroMagnitude)
-        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), table.sectionFooterHeight)
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), 18)
         XCTAssertNotNil(controller.tableView(table, viewForFooterInSection: 1))
-        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: lastSection), FloatingAddButton.diameter)
+        XCTAssertEqual(
+            controller.tableView(table, heightForFooterInSection: lastSection),
+            FloatingAddButton.diameter
+        )
         XCTAssertNotNil(controller.tableView(table, viewForFooterInSection: lastSection))
 
+        // Archived wallets are read-only and hide transaction footers entirely.
         XCTAssertTrue(helper.setArchived(wallet, archived: true))
         controller.reloadTable()
         XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), .leastNonzeroMagnitude)
@@ -83,7 +88,10 @@ final class DesignSystemTests: XCTestCase {
 
         XCTAssertTrue(helper.setArchived(wallet, archived: false))
         controller.reloadTable()
-        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), table.sectionFooterHeight)
-        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: lastSection), FloatingAddButton.diameter)
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), 18)
+        XCTAssertEqual(
+            controller.tableView(table, heightForFooterInSection: lastSection),
+            FloatingAddButton.diameter
+        )
     }
 }

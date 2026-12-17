@@ -225,7 +225,9 @@ This section records what the source actually implements. Sections 1–8 remain 
 ### Accessibility and appearance findings
 
 - Implemented: Dynamic Type–scaling fonts, 44pt target for primary actions, VoiceOver labels distinguishing funding/expense/archived state, and semantic colors for light/dark. `DesignSystemTests` verifies token resolution and formatting.
-- Not verified this session in a rendered accessibility pass: increased-contrast appearance, full VoiceOver traversal, compact-width/iPad/landscape screenshots, and measured contrast ratios. These remain manual checks (see `PHASE2_REPORT.md`).
+- Phase 5 hardening: the transaction filter is a 44×44 pt accessible control (native search-field bookmark icon retained visually; overlay exposes identifier `filter` and label "Filter transactions", system control hidden from accessibility). Automated `performAccessibilityAudit` hit-region/description checks pass on Profile and wallet detail. Filter sheet Apply persists displayed date-range defaults when untouched. Footer contract is 18 pt for earlier transaction groups, `FloatingAddButton.diameter` (56 pt) for the final visible group, and hidden for archived wallets and empty search results.
+- Localization/accessibility strings: SwiftUI feature strings are in the bundled English `Localizable.xcstrings` baseline; UIKit/Storyboard/XIB extraction remains pending for Indonesian localization.
+- Not verified this session in a rendered accessibility pass: increased-contrast appearance, full VoiceOver traversal, compact-width/iPad/landscape screenshots, and measured contrast ratios. These remain manual checks (see `PHASE2_REPORT.md` and `Reports/PHASE5_REPORT.md`).
 
 ## 11. Phase 3 implemented design (2026-12-16)
 

@@ -27,6 +27,8 @@ class WalletDetailController: UITableViewController {
     // Applied in-wallet query. Search text and filters combine here; wallet
     // financial summaries are never derived from it.
     private var activeQuery = TransactionQuery()
+    private weak var filterButton: UIButton?
+    private weak var systemFilterButton: UIButton?
 
     private let searchController = UISearchController(searchResultsController: nil)
     private var editItem: UIBarButtonItem?
@@ -39,6 +41,69 @@ class WalletDetailController: UITableViewController {
     private var sections: [[Transaction]] { cdHelper.readAllTransactions(for: cdWallet, query: activeQuery, sortOrder: sortOrder) }
     private var headers: [Date?] { cdHelper.getTransactionsHeader(for: cdWallet, query: activeQuery, sortOrder: sortOrder) }
     private var showsEmptyResults: Bool { activeQuery.hasActiveFilters && sections.isEmpty }
+
+    // MARK: - Filter hit target
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard view.window != nil else { return }
+        let searchBar = searchController.searchBar
+        guard let systemButton = findSystemFilterButton(in: searchBar) else { return }
+        systemFilterButton = systemButton
+
+        let hitButton: UIButton
+        if let existing = filterButton {
+            hitButton = existing
+        } else {
+            let button = UIButton(type: .custom)
+            button.backgroundColor = .clear
+            button.accessibilityIdentifier = "filter"
+            button.accessibilityLabel = NSLocalizedString(
+                "Filter transactions",
+                comment: "Open transaction filters"
+            )
+            button.addTarget(self, action: #selector(presentFilters), for: .touchUpInside)
+            searchBar.addSubview(button)
+            filterButton = button
+            hitButton = button
+        }
+        if hitButton.superview !== searchBar {
+            searchBar.addSubview(hitButton)
+        }
+        searchBar.bringSubviewToFront(hitButton)
+
+        let iconRect = systemButton.convert(systemButton.bounds, to: searchBar)
+        var hitFrame = CGRect(
+            x: iconRect.midX - 22,
+            y: iconRect.midY - 22,
+            width: 44,
+            height: 44
+        )
+        hitFrame.origin.x = min(max(0, hitFrame.origin.x), max(0, searchBar.bounds.width - 44))
+        hitFrame.origin.y = min(max(0, hitFrame.origin.y), max(0, searchBar.bounds.height - 44))
+        if hitButton.frame != hitFrame {
+            hitButton.frame = hitFrame
+        }
+        // The native bookmark control is only 19×22 pt; expose the 44 pt
+        // overlay as the accessible button and hide the system control from
+        // assistive technologies so VoiceOver and audit see one target.
+        systemButton.accessibilityElementsHidden = true
+        systemButton.isAccessibilityElement = false
+    }
+
+    private func findSystemFilterButton(in view: UIView) -> UIButton? {
+        if let button = view as? UIButton,
+           button !== filterButton,
+           button.accessibilityLabel?.lowercased() == "filter" {
+            return button
+        }
+        for subview in view.subviews {
+            if let found = findSystemFilterButton(in: subview) {
+                return found
+            }
+        }
+        return nil
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -160,8 +225,8 @@ class WalletDetailController: UITableViewController {
         updateFilterBookmark()
     }
 
-    /// The filter lives in the search bar's bookmark slot, directly beside the
-    /// search field, and reflects whether any non-search filter is active.
+    /// The filter sits in the search field's trailing slot and reflects
+    /// whether any non-search filter is active.
     private func updateFilterBookmark() {
         let imageName = activeQuery.hasActiveFilterDimensions
             ? "line.3.horizontal.decrease.circle.fill"
@@ -177,14 +242,16 @@ class WalletDetailController: UITableViewController {
         searchController.searchBar.delegate = self
         searchController.searchBar.placeholder = "Search category or notes"
         searchController.searchBar.accessibilityIdentifier = "TransactionSearchField"
-        // Filter sits in the search bar's bookmark slot, directly next to the
-        // search field instead of in the navigation bar.
+
+        // The filter lives in the search bar's bookmark slot, directly beside
+        // the search field instead of in the navigation bar.
         searchController.searchBar.showsBookmarkButton = true
         searchController.searchBar.setImage(
             UIImage(systemName: "line.3.horizontal.decrease.circle"),
             for: .bookmark,
             state: .normal
         )
+
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         definesPresentationContext = true
@@ -579,12 +646,16 @@ class WalletDetailController: UITableViewController {
     }
 
     // MARK: - TableView Section Footer
+
+    private static let standardFooterHeight: CGFloat = 18
+    private static let lastSectionFooterHeight: CGFloat = FloatingAddButton.diameter
+
     override func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         switch section {
         case 0:
             return UIView(frame: CGRect(x: 0, y: 0, width: 150, height: CGFloat.leastNormalMagnitude))
         default:
-            if showsEmptyResults { return nil }
+            guard !isArchived, !showsEmptyResults else { return nil }
             let footer = tableView.dequeueReusableHeaderFooterView(withIdentifier: TransactionHistoryFooter.ReuseID())
             return footer
         }
@@ -595,15 +666,12 @@ class WalletDetailController: UITableViewController {
         case 0:
             return CGFloat.leastNonzeroMagnitude
         default:
+            guard !isArchived, !showsEmptyResults else { return CGFloat.leastNonzeroMagnitude }
             if section == tableView.numberOfSections - 1 {
-                return validateTransactionHistoryFooterLastSectionHeight(in: section) ? (FloatingAddButton.diameter + 24) : 20
+                return Self.lastSectionFooterHeight
             }
-            return 20
+            return Self.standardFooterHeight
         }
-    }
-
-    private func validateTransactionHistoryFooterLastSectionHeight(in section: Int) -> Bool {
-        section > 0 && !isArchived && !showsEmptyResults
     }
 
     // MARK: - Navigation

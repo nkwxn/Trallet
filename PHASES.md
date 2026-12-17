@@ -37,6 +37,7 @@ Deliverables: per-wallet SwiftUI spending analysis, accessible Swift Charts, saf
 Goal: validate full journeys across conditions and devices. Tasks T5.1–T5.5.
 
 Deliverables: CI, end-to-end tests, performance measurements, permission/security review, localization and accessibility pass, formative usability test. Exit: CI and regression suite green, performance targets measured, usability issues triaged and release-blocking issues fixed; no unresolved critical/high-severity defects. If a target is missed, fix or record owner-approved scope/target revision with evidence.
+Implementation status (2026-12-17): local CI workflow/script, full regression suite additions, simulator benchmarks, accessibility fixes/audit, English String Catalog, privacy manifest update, offline tests and usability materials are implemented; see `Reports/PHASE5_REPORT.md`, `Reports/PHASE5_DEFECT_LOG.md` and `Reports/usability/`. Phase 5 is **not complete**: remote GitHub Actions execution, physical-device performance/accessibility/airplane-mode checks, UIKit localization extraction, credential rotation and participant usability sessions remain pending maintainer/human involvement.
 
 ## Phase 6 | Release candidate and portfolio
 
