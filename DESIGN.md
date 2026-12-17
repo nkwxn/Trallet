@@ -218,6 +218,7 @@ This section records what the source actually implements. Sections 1–8 remain 
 ### Transaction entry
 
 - Add Transaction is a floating 56pt bottom-trailing button (`FloatingAddButton`), not a navigation item. iOS 26+ uses native `UIVisualEffectView` + `UIGlassEffect` tinted with the brand accent with an `OnActionFill` glyph; iOS 18–25 falls back to the accessible `ActionFill` fill. It is hidden for archived wallets.
+- The final transaction date group has a footer that matches the floating Add Transaction button’s 56-point height. Earlier groups use their standard 18-point footer. Archived wallets and empty search results hide the footers.
 - Amount input uses a decimal keypad and `Money.parse` at the wallet currency scale; excessive precision and invalid values are shown inline instead of rounded. The legacy form remains UIKit.
 - Top-ups are cash funding; card is hidden/cleared. Changing type resets incompatible values. Save uses a stable per-draft operation ID so repeated taps and retries do not duplicate. A modified draft asks before discarding on cancel. Failures keep the draft and committed data and show a retryable message.
 
@@ -273,3 +274,40 @@ Describes what is implemented in the app. Brand colors, tokens, typography and t
 
 - Verified on simulator: Light system appearance and Dark forced/system, standard text and accessibility-extra-extra-extra-large (form cards wrap text, budget rows wrap amounts, scrolling reaches every control). Screenshots in `Reports/screenshots/phase3/`.
 - Not run: VoiceOver device traversal, increased-contrast rendering, iPad/landscape layouts, physical device.
+
+## 12. Phase 4 implemented design (2026-12-17)
+
+Describes the Insights and CSV export experience actually implemented. Existing brand colors, tokens, typography, app icon and Phase 1–3 surfaces are unchanged; the Analysis tab remains untouched.
+
+### Entry point and navigation
+
+- Wallet detail trailing actions remain Edit and Archive/Restore, with one additional `ellipsis.circle` **Wallet options** button between them. Its menu is labeled “Wallet options” and contains **Insights** (`chart.bar`) and **Export CSV** (`square.and.arrow.up`). Both are available for active and archived wallets; Export is disabled only while an export or share is in progress.
+- Insights pushes a hosted SwiftUI `InsightsView` onto the existing wallet `UINavigationController` (no nested navigation stack). The UIKit back button returns to the same wallet detail. The screen uses the native navigation bar with a large “Insights” title at standard sizes and no custom navigation-bar background; at accessibility text sizes UIKit collapses the title to inline. The hosting wrapper restores the wallet flow’s previous large-title preference on pop.
+
+### Insights layout
+
+- Page: `AppColors.background`, 16 pt horizontal inset, 24 pt section gap, vertical ScrollView. Each section is a `AppColors.cardBackground` card with 16 pt padding and 16 pt corner radius. All copy uses `AppTypography`; amounts use `MoneyLabel`/`AppTypography.amount` with monospaced digits; minimum touch target remains 44 pt. No gradients, decorative motion or chart-only information.
+- **Overview:** wallet name (wraps), optional Archive capsule, “Accounting currency: CODE”, label “Total trip expenses”, primary exact `MoneyLabel`, expense count (“1 expense”/“N expenses”), and footnote “Excludes opening balances and top-ups.”
+- **Spending by category:** section heading; rows sorted by descending amount then label. Each row has `CategoryIcon`, exact stored category (wraps, empty displays “Uncategorized”), percentage, exact amount and an 8 pt brand-accent share bar. At accessibility sizes the name and amount stack vertically so amounts do not truncate. The row is one VoiceOver element, e.g. “Food, 75.00 USD, 60%”.
+- **Spending over time:** heading, textual summary of dated expenses and date range, then native Swift Charts daily bars (`BarMark`, brand accent, 220 pt plot). Dates are chronological; explicit date-axis marks show the first/last spending days and limit multi-day trips to roughly five localized `MMM d` labels. The y-axis labels include the currency code and use the currency’s scale (e.g. “USD 75”, “JPY 1,000”, “KWD 1.250”). Each bar exposes its localized date and exact `Money` accessibility value; the chart has a text summary so the financial information is available without interpreting graphics. Undated expenses render a separate disclosure tile: exact amount and count with “Included in total expenses, but not shown in the chart.” If all expenses are undated, the disclosure appears without an empty chart.
+- **Payment methods:** Cash and Card rows with icon, label, exact amount, percentage and share bar. Cash uses `AppColors.accent`; Card uses `AppColors.primaryText`; explicit text labels and percentages prevent color-only meaning.
+- **Home currency equivalent:** financial values appear only when supported by stored per-expense rate snapshots. Complete coverage shows “Home currency equivalent”, home currency code, exact converted total, and “N of N expenses converted using stored exchange rates.” Partial coverage is titled **“Converted subtotal”** and says “X of Y expenses converted using stored exchange rates. This is not the full trip total.” Mixed home currencies, invalid stored rates, or overflow show a non-numeric unavailable note and never a combined number. With no stored expense rates, the section is omitted unless the wallet has home-currency metadata, in which case a non-numeric note explains why it is unavailable. The complete/partial card is combined for VoiceOver.
+
+### Insights states and feedback
+
+- Loading state uses a small centered ProgressView with “Loading insights…”. The synchronous repository read normally transitions directly to content.
+- Zero expenses or a funding-only wallet shows the overview with a `USD 0.00` total and an `EmptyStateView` (“No expenses yet”); the funding-only message explicitly notes that funding is recorded but there are no expenses yet. Category, chart, payment and home cards are omitted.
+- Repository/missing-wallet failures show a heading and `InlineErrorView` with Retry; previous loaded data is discarded so stale financial values cannot remain visible.
+- Insights reloads from committed repository data on appearance and when the app becomes active. Reopening after a create/edit/delete shows current data without a manual refresh.
+
+### CSV export interaction
+
+- Wallet options → **Export CSV** opens a native alert titled “Export CSV?” explaining that every transaction in the selected wallet is included (opening balance and top-ups included; dates, types, categories, payment methods, amounts, notes and stored rate details) and that receipt images, locations, coordinates and other wallets are excluded. Actions are Cancel and Export CSV.
+- On confirmation, duplicate requests are blocked and a non-dismissable sheet shows a native progress indicator with “Preparing CSV…”, the wallet name and a local-only reassurance. When ready, the progress sheet dismisses and the native iOS share sheet (`UIActivityViewController`) presents the CSV file; iPad anchors the popover to the options button. The sheet uses the filename `Trallet-<wallet-name>-<timestamp>-<suffix>.csv`.
+- Cancelling or completing sharing removes the app’s staged temp file and re-enables Export; the shared copy at the chosen destination is untouched. Generation failures dismiss progress and show a recoverable alert; wallet data is never changed.
+- Archived wallets can export. Export works offline. The privacy screen copy now explains the CSV contents/exclusions and that exported/shared copies survive Reset All Data; reset clears only Trallet’s internal export staging.
+
+### Accessibility and appearance checks (Phase 4 screens)
+
+- Simulated light and dark appearances render the card hierarchy, chart, category/payment bars and share/progress sheets with sufficient token contrast and explicit labels. Screenshots: `Reports/screenshots/phase4/` (overview, chart/payment methods, funding-only, archived/long category, unknown dates, partial home coverage, dark overview/chart, AX XXXL, export confirmation/share sheet).
+- Dynamic Type: category rows stack at accessibility sizes; headings and amounts wrap without truncation. A focused Insights journey was verified at accessibility-extra-extra-extra-large; the full multi-wallet UI suite was not run at that size. VoiceOver labels are implemented and checked via accessibility element labels in UI tests, not a device voice pass. Increased contrast, iPad/landscape and physical-device checks remain Phase 5/manual.

@@ -143,6 +143,34 @@ final class DataResetTests: XCTestCase {
         XCTAssertEqual(try repository.wallets().map(\.id), [newWallet.id])
     }
 
+    func testConfirmedResetCleansExportStagingButPreservesSharedCopies() throws {
+        try seedSyntheticData()
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("trallet-reset-exports-\(UUID().uuidString)", isDirectory: true)
+        let staging = root.appendingPathComponent("TralletExports", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let sharedCopy = root.appendingPathComponent("previously-shared-export.csv")
+        try Data("shared copy".utf8).write(to: sharedCopy)
+        let unrelated = root.appendingPathComponent("unrelated.txt")
+        try Data("unrelated".utf8).write(to: unrelated)
+
+        let exportStore = ExportFileStore(directoryURL: staging)
+        let staged = try exportStore.writeCSV(data: Data("staged".utf8), walletName: "Reset Trip")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: staged.path))
+
+        let service = makeService(cleanup: { exportStore.cleanupAllAndCountLeftovers() })
+        let outcome = try service.resetAllData()
+
+        XCTAssertEqual(outcome, .completed)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: staged.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: sharedCopy.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: unrelated.path))
+        XCTAssertFalse(journal.hasPendingCleanup)
+        XCTAssertEqual(exportStore.cleanupAllAndCountLeftovers(), 0)
+    }
+
     func testExternalAttachmentBlobIsRemovedOnReset() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("trallet-reset-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

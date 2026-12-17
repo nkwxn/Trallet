@@ -111,7 +111,7 @@ struct PrimaryActionButtonStyle: ButtonStyle {
 }
 
 struct PrimaryActionButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var isSaving: Bool = false
     var isEnabled: Bool = true
     let action: () -> Void
@@ -120,14 +120,21 @@ struct PrimaryActionButton: View {
         Button(action: action) {
             HStack(spacing: AppSpacing.small) {
                 if isSaving {
-                    ProgressView().controlSize(.small)
+                    ProgressView()
+                        .controlSize(.small)
+                        .tint(AppColors.onActionFill)
+                        .accessibilityHidden(true)
                 }
                 Text(isSaving ? "Saving…" : title)
             }
+            .font(AppTypography.rowButton)
+            .foregroundStyle(AppColors.onActionFill)
+            .frame(maxWidth: .infinity, minHeight: AppMetrics.minimumTouchTarget)
         }
-        .buttonStyle(PrimaryActionButtonStyle(isEnabled: isEnabled && !isSaving))
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.roundedRectangle(radius: AppRadius.input))
+        .tint(AppColors.actionFill)
         .disabled(!isEnabled || isSaving)
-        .accessibilityLabel(Text(title))
     }
 }
 

@@ -11,6 +11,7 @@ import SwiftUI
 class WalletDetailController: UITableViewController {
     var cdHelper: CoreDataHelper!
     var settings: SettingsService?
+    var exportService: ExportService?
 
     private static let budgetCellIdentifier = "BudgetSummaryRow"
     var cdWallet: Wallet! {
@@ -29,6 +30,8 @@ class WalletDetailController: UITableViewController {
 
     private let searchController = UISearchController(searchResultsController: nil)
     private var editItem: UIBarButtonItem?
+    private var optionsItem: UIBarButtonItem?
+    private var exportCoordinator: ExportCoordinator?
     private var floatingAddButton: FloatingAddButton?
     private var sortOrder: TransactionSortOrder = .newestFirst
 
@@ -57,6 +60,13 @@ class WalletDetailController: UITableViewController {
     // MARK: - Navigation items
 
     private func configureNavigationItems() {
+        if let exportService = exportService {
+            let coordinator = ExportCoordinator(exporter: exportService)
+            coordinator.onExportStateChanged = { [weak self] in
+                self?.updateWalletOptionsMenu()
+            }
+            exportCoordinator = coordinator
+        }
         let existing = navigationItem.rightBarButtonItems ?? []
         editItem = existing.last
         editItem?.accessibilityIdentifier = "EditWalletButton"
@@ -126,6 +136,22 @@ class WalletDetailController: UITableViewController {
 
         archiveItem.accessibilityIdentifier = "WalletArchiveButton"
         archiveItem.accessibilityLabel = isArchived ? "Restore wallet" : "Archive wallet"
+
+        let options: UIBarButtonItem
+        if let existingOptions = optionsItem {
+            existingOptions.menu = makeWalletOptionsMenu()
+            options = existingOptions
+        } else {
+            let item = UIBarButtonItem(
+                image: UIImage(systemName: "ellipsis.circle"),
+                menu: makeWalletOptionsMenu()
+            )
+            item.accessibilityIdentifier = "WalletOptionsButton"
+            item.accessibilityLabel = "Wallet options"
+            optionsItem = item
+            options = item
+        }
+        items.append(options)
         items.append(archiveItem)
 
         navigationItem.rightBarButtonItems = items
@@ -313,6 +339,81 @@ class WalletDetailController: UITableViewController {
         }
     }
 
+    // MARK: - Insights and export
+
+    private func makeWalletOptionsMenu() -> UIMenu {
+        let insights = UIAction(
+            title: "Insights",
+            image: UIImage(systemName: "chart.bar")
+        ) { [weak self] _ in
+            self?.presentInsights()
+        }
+        let exportDisabled = exportCoordinator == nil || exportCoordinator?.isExporting == true
+        let exportAttributes: UIMenuElement.Attributes = exportDisabled ? [.disabled] : []
+        let export = UIAction(
+            title: "Export CSV",
+            image: UIImage(systemName: "square.and.arrow.up"),
+            attributes: exportAttributes
+        ) { [weak self] _ in
+            self?.requestExport()
+        }
+        return UIMenu(title: "Wallet options", children: [insights, export])
+    }
+
+    private func updateWalletOptionsMenu() {
+        optionsItem?.menu = makeWalletOptionsMenu()
+    }
+
+    private func presentInsights() {
+        guard let snapshot = cdHelper.walletSnapshot(cdWallet) else {
+            presentFeatureFailure(
+                title: "Unable to open insights",
+                message: "The wallet's financial data couldn't be read. Nothing was changed."
+            )
+            return
+        }
+        guard let navigationController = navigationController else { return }
+        let repository = cdHelper.ledgerRepository
+        let walletID = snapshot.id
+        let model = InsightsViewModel(
+            walletID: walletID,
+            walletProvider: { try repository.wallet(id: walletID) },
+            ledgerProvider: { try repository.ledger(forWallet: walletID) }
+        )
+        let controller = InsightsHostingController(rootView: InsightsView(model: model))
+        controller.navigationItem.title = "Insights"
+        controller.navigationItem.largeTitleDisplayMode = .always
+        navigationController.pushViewController(controller, animated: true)
+    }
+
+    private func requestExport() {
+        guard let coordinator = exportCoordinator else {
+            presentFeatureFailure(
+                title: "Unable to export wallet",
+                message: "Export is unavailable right now. Nothing was changed."
+            )
+            return
+        }
+        guard let snapshot = cdHelper.walletSnapshot(cdWallet) else {
+            presentFeatureFailure(
+                title: "Unable to export wallet",
+                message: "The wallet's financial data couldn't be read. Nothing was exported."
+            )
+            return
+        }
+        coordinator.requestExport(
+            from: self,
+            wallet: snapshot,
+            sourceItem: optionsItem
+        )
+    }
+
+    private func presentFeatureFailure(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+
     // MARK: - Wallet lifecycle
 
     @objc private func toggleArchive() {
@@ -494,8 +595,15 @@ class WalletDetailController: UITableViewController {
         case 0:
             return CGFloat.leastNonzeroMagnitude
         default:
-            return tableView.sectionFooterHeight
+            if section == tableView.numberOfSections - 1 {
+                return validateTransactionHistoryFooterLastSectionHeight(in: section) ? (FloatingAddButton.diameter + 24) : 20
+            }
+            return 20
         }
+    }
+
+    private func validateTransactionHistoryFooterLastSectionHeight(in section: Int) -> Bool {
+        section > 0 && !isArchived && !showsEmptyResults
     }
 
     // MARK: - Navigation
@@ -555,5 +663,27 @@ extension WalletDetailController: UIAdaptivePresentationControllerDelegate {
     /// Interactive dismissal of the budget sheet still refreshes the summary.
     func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
         reloadTable()
+    }
+}
+
+/// Keeps the Insights large title working in the wallet navigation stack while
+/// restoring the preceding navigation bar preference when Insights is popped.
+private final class InsightsHostingController: UIHostingController<InsightsView> {
+    private var previousPrefersLargeTitles: Bool?
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        guard let navigationController = navigationController else { return }
+        if previousPrefersLargeTitles == nil {
+            previousPrefersLargeTitles = navigationController.navigationBar.prefersLargeTitles
+        }
+        navigationController.navigationBar.prefersLargeTitles = true
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        guard let previous = previousPrefersLargeTitles else { return }
+        navigationController?.navigationBar.prefersLargeTitles = previous
+        previousPrefersLargeTitles = nil
     }
 }

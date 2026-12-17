@@ -31,17 +31,20 @@ struct TabContainerView: View {
 
             TabView(selection: $selectedTab) {
                 Tab("Wallets", systemImage: "creditcard.fill", value: TabID.wallets) {
-                    TripWalletsSwiftUIWrapper(settings: environment.settings)
+                    TripWalletsSwiftUIWrapper(
+                        settings: environment.settings,
+                        exportService: environment.export
+                    )
                         .id(resetGeneration)
                         .ignoresSafeArea(edges: [.top, .bottom])
                         .toolbarBackground(backgroundColor, for: .tabBar)
                         .toolbarBackground(.visible, for: .tabBar)
                 }
-                Tab("Analysis", systemImage: "chart.line.uptrend.xyaxis", value: TabID.analysis) {
-                    Text("Feature under development")
-                        .toolbarBackground(backgroundColor, for: .tabBar)
-                        .toolbarBackground(.visible, for: .tabBar)
-                }
+//                Tab("Analysis", systemImage: "chart.line.uptrend.xyaxis", value: TabID.analysis) {
+//                    Text("Feature under development")
+//                        .toolbarBackground(backgroundColor, for: .tabBar)
+//                        .toolbarBackground(.visible, for: .tabBar)
+//                }
                 Tab("Profile", systemImage: "person.fill", value: TabID.profile) {
                     ProfileTab(environment: environment) {
                         resetGeneration += 1

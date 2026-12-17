@@ -1,6 +1,6 @@
 # Trallet | Execution Roadmap
 
-Status: proposed plan, 2026-12-06; Phase 0 complete (2026-12-06), Phase 1 complete (2026-12-12), Phase 2 complete (2026-12-16), Phase 3 complete (2026-12-16; see `Reports/PHASE3_REPORT.md`). TASKS.md is the canonical completion tracker. Phase numbers are sequencing, not calendar estimates. Start with Phase 0. Do not begin feature work before the relevant foundation gate is satisfied.
+Status: proposed plan, 2026-12-06; Phase 0 complete (2026-12-06), Phase 1 complete (2026-12-12), Phase 2 complete (2026-12-16), Phase 3 complete (2026-12-16; see `Reports/PHASE3_REPORT.md`), Phase 4 complete (2026-12-17; see `Reports/PHASE4_REPORT.md`). TASKS.md is the canonical completion tracker. Phase numbers are sequencing, not calendar estimates. Start with Phase 0. Do not begin feature work before the relevant foundation gate is satisfied.
 
 ## Phase 0 | Establish baseline
 
@@ -26,11 +26,11 @@ Goal: ship useful new destinations and preserve hybrid navigation. Tasks T3.1–
 
 Deliverables: Profile settings with home currency and theme, About/privacy/reset, per-wallet budget editor and progress card. Exit: settings survive relaunch, legacy currency preference is preserved, theme applies across frameworks, budgets reconcile after edits/deletes, reset flow is confirmed and tested using isolated data. No account or backend. Verified exit evidence: 206 unit/integration + 32 UI tests pass, Debug and Release simulator builds succeed, light/dark and AX XXXL checks captured for the new screens; outstanding manual items (physical device, VoiceOver traversal, increased contrast, iPad/landscape) are listed in the report.
 
-## Phase 4 | Insights and export
+## Phase 4 | Insights and export — COMPLETE (2026-12-17)
 
-Goal: turn the ledger into a useful post-trip report. Tasks T4.1–T4.3.
+Goal: turn the ledger into a useful post-trip report. Tasks T4.1–T4.3 (all complete; see TASKS.md evidence and `Reports/PHASE4_REPORT.md`).
 
-Deliverables: per-wallet SwiftUI spending analysis, accessible Swift Charts, safe CSV generation and native sharing. Exit: insights and export reconcile with exact ledger values, missing currency/date metadata is disclosed, funding excluded from spend, CSV handles special characters and malicious formulas, offline use works. No global mixed-currency aggregation.
+Deliverables: per-wallet SwiftUI spending analysis, accessible Swift Charts, safe CSV generation and native sharing. Exit: insights and export reconcile with exact ledger values, missing currency/date metadata is disclosed, funding excluded from spend, CSV handles special characters and malicious formulas, offline use works. No global mixed-currency aggregation. Verified exit evidence: 263 unit/integration + 38 UI tests pass at default light (301 total, 0 failures); Debug and Release simulator builds succeed; Phase 4 journeys pass in dark appearance and a focused AX XXXL Insights journey passes at the largest text size; light/dark/AX screenshots are in `Reports/screenshots/phase4/`. Physical-device, VoiceOver traversal, increased-contrast, iPad/landscape and a full multi-wallet AX XXXL run remain manual/Phase 5 verification.
 
 ## Phase 5 | Quality hardening
 

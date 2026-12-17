@@ -40,7 +40,7 @@ struct PrivacyView: View {
         Item(
             symbol: "square.and.arrow.up",
             title: "Exports and sharing",
-            detail: "Anything you export or share is a copy outside Trallet. Resetting Trallet does not delete those copies."
+            detail: "A CSV export includes the selected wallet's full transaction history, amounts, categories, payment methods, notes, and any stored exchange-rate details. Receipt images, locations, and coordinates are not included. Anything you export or share is a copy outside Trallet; resetting Trallet does not delete those copies."
         ),
         Item(
             symbol: "externaldrive.badge.timemachine",

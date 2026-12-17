@@ -7,39 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		E30000000000000000002101 /* ProfileSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001101 /* ProfileSettingsTests.swift */; };
-		E30000000000000000002102 /* AppearancePreferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001102 /* AppearancePreferenceTests.swift */; };
-		E30000000000000000002103 /* DataResetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001103 /* DataResetTests.swift */; };
-		E30000000000000000002104 /* BudgetEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001104 /* BudgetEditorTests.swift */; };
-		E30000000000000000002105 /* BudgetProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001105 /* BudgetProgressTests.swift */; };
-		E30000000000000000002121 /* Phase3UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001121 /* Phase3UITests.swift */; };
-		E30000000000000000002001 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001001 /* AppEnvironment.swift */; };
-		E30000000000000000002002 /* ProfileSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001002 /* ProfileSettings.swift */; };
-		E30000000000000000002003 /* BudgetProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001003 /* BudgetProgress.swift */; };
-		E30000000000000000002004 /* SettingsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001004 /* SettingsService.swift */; };
-		E30000000000000000002005 /* AppearancePreference+UIKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001005 /* AppearancePreference+UIKit.swift */; };
-		E30000000000000000002006 /* DataResetService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001006 /* DataResetService.swift */; };
-		E30000000000000000002007 /* BudgetProgressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001007 /* BudgetProgressCard.swift */; };
-		E30000000000000000002008 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001008 /* ProfileView.swift */; };
-		E30000000000000000002009 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001009 /* ProfileViewModel.swift */; };
-		E3000000000000000000200A /* CurrencySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100A /* CurrencySelectionView.swift */; };
-		E3000000000000000000200B /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100B /* AppearanceSettingsView.swift */; };
-		E3000000000000000000200C /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100C /* AboutView.swift */; };
-		E3000000000000000000200D /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100D /* PrivacyView.swift */; };
-		E3000000000000000000200E /* BudgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100E /* BudgetView.swift */; };
-		E3000000000000000000200F /* BudgetViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100F /* BudgetViewModel.swift */; };
-		F90000000000000000000001 /* FloatingAddButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90000000000000000000011 /* FloatingAddButton.swift */; };
-		F80000000000000000000001 /* Phase2UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F80000000000000000000011 /* Phase2UITests.swift */; };
-		F70000000000000000000001 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000011 /* DesignSystemTests.swift */; };
-		F70000000000000000000002 /* TransactionQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000012 /* TransactionQueryTests.swift */; };
-		F70000000000000000000003 /* WalletLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000013 /* WalletLifecycleTests.swift */; };
-		F70000000000000000000004 /* TransactionEntryValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000014 /* TransactionEntryValidationTests.swift */; };
-		F60000000000000000000001 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000011 /* AppColors.swift */; };
-		F60000000000000000000002 /* AppDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000012 /* AppDesign.swift */; };
-		F60000000000000000000003 /* DesignComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000013 /* DesignComponents.swift */; };
-		F60000000000000000000004 /* AppMoneyAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000014 /* AppMoneyAdapter.swift */; };
-		F60000000000000000000005 /* TransactionQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000015 /* TransactionQuery.swift */; };
-		F60000000000000000000006 /* TransactionFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000016 /* TransactionFilterSheet.swift */; };
 		4F3F183430A1AAB900E2EE64 /* TabContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3F183330A1AAB900E2EE64 /* TabContainerView.swift */; };
 		A10000000000000000000041 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000031 /* TestSupport.swift */; };
 		A10000000000000000000042 /* CoreDataHelperTransactionUpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000032 /* CoreDataHelperTransactionUpdateTests.swift */; };
@@ -49,6 +16,21 @@
 		A30000000000000000000042 /* WalletIconInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000032 /* WalletIconInputTests.swift */; };
 		A40000000000000000000041 /* LegacyFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000031 /* LegacyFlowUITests.swift */; };
 		A50000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A50000000000000000000010 /* PrivacyInfo.xcprivacy */; };
+		A60000000000000000000002 /* SpendingReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000001 /* SpendingReport.swift */; };
+		A60000000000000000000004 /* SpendingReportCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000003 /* SpendingReportCalculator.swift */; };
+		A60000000000000000000006 /* InsightsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000005 /* InsightsViewModel.swift */; };
+		A60000000000000000000008 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000007 /* InsightsView.swift */; };
+		A6000000000000000000000A /* WalletCSVExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000009 /* WalletCSVExporter.swift */; };
+		A6000000000000000000000C /* ExportFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6000000000000000000000B /* ExportFileStore.swift */; };
+		A6000000000000000000000E /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6000000000000000000000D /* ExportService.swift */; };
+		A60000000000000000000010 /* ExportProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6000000000000000000000F /* ExportProgressView.swift */; };
+		A60000000000000000000012 /* ExportCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000000000000000000011 /* ExportCoordinator.swift */; };
+		A61000000000000000000002 /* SpendingReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61000000000000000000001 /* SpendingReportTests.swift */; };
+		A61000000000000000000004 /* InsightsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61000000000000000000003 /* InsightsViewModelTests.swift */; };
+		A61000000000000000000006 /* CSVExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61000000000000000000005 /* CSVExporterTests.swift */; };
+		A61000000000000000000008 /* ExportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61000000000000000000007 /* ExportServiceTests.swift */; };
+		A6100000000000000000000A /* Phase4IntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61000000000000000000009 /* Phase4IntegrationTests.swift */; };
+		A62000000000000000000002 /* Phase4UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62000000000000000000001 /* Phase4UITests.swift */; };
 		AB12CD34EF56000000000001 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB12CD34EF56000000000002 /* SplashViewController.swift */; };
 		D51B2ED6263C19B2004D5413 /* CurrencyPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51B2ED5263C19B2004D5413 /* CurrencyPicker.swift */; };
 		D51B2ED8263C4522004D5413 /* MoneyConversionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51B2ED7263C4522004D5413 /* MoneyConversionCell.swift */; };
@@ -85,6 +67,27 @@
 		D5B8E9A8263ABC2500BC192F /* CircularButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E9A7263ABC2500BC192F /* CircularButton.swift */; };
 		D5CCAF61264E6DF100002F9D /* AnnotationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = D5CCAF60264E6DF100002F9D /* AnnotationView.xib */; };
 		D5DC6B7F2642305300414B30 /* OrangeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5DC6B7E2642305300414B30 /* OrangeTextField.swift */; };
+		E30000000000000000002001 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001001 /* AppEnvironment.swift */; };
+		E30000000000000000002002 /* ProfileSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001002 /* ProfileSettings.swift */; };
+		E30000000000000000002003 /* BudgetProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001003 /* BudgetProgress.swift */; };
+		E30000000000000000002004 /* SettingsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001004 /* SettingsService.swift */; };
+		E30000000000000000002005 /* AppearancePreference+UIKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001005 /* AppearancePreference+UIKit.swift */; };
+		E30000000000000000002006 /* DataResetService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001006 /* DataResetService.swift */; };
+		E30000000000000000002007 /* BudgetProgressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001007 /* BudgetProgressCard.swift */; };
+		E30000000000000000002008 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001008 /* ProfileView.swift */; };
+		E30000000000000000002009 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001009 /* ProfileViewModel.swift */; };
+		E3000000000000000000200A /* CurrencySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100A /* CurrencySelectionView.swift */; };
+		E3000000000000000000200B /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100B /* AppearanceSettingsView.swift */; };
+		E3000000000000000000200C /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100C /* AboutView.swift */; };
+		E3000000000000000000200D /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100D /* PrivacyView.swift */; };
+		E3000000000000000000200E /* BudgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100E /* BudgetView.swift */; };
+		E3000000000000000000200F /* BudgetViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000100F /* BudgetViewModel.swift */; };
+		E30000000000000000002101 /* ProfileSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001101 /* ProfileSettingsTests.swift */; };
+		E30000000000000000002102 /* AppearancePreferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001102 /* AppearancePreferenceTests.swift */; };
+		E30000000000000000002103 /* DataResetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001103 /* DataResetTests.swift */; };
+		E30000000000000000002104 /* BudgetEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001104 /* BudgetEditorTests.swift */; };
+		E30000000000000000002105 /* BudgetProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001105 /* BudgetProgressTests.swift */; };
+		E30000000000000000002121 /* Phase3UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001121 /* Phase3UITests.swift */; };
 		F10000000000000000000002 /* TransactionKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* TransactionKind.swift */; };
 		F10000000000000000000003 /* ExchangeRateSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000021 /* ExchangeRateSnapshot.swift */; };
 		F10000000000000000000004 /* WalletSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000022 /* WalletSnapshot.swift */; };
@@ -109,6 +112,18 @@
 		F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000021 /* CoreDataLedgerRepository.swift */; };
 		F40000000000000000000101 /* RepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40000000000000000000131 /* RepositoryTests.swift */; };
 		F50000000000000000000002 /* AttachmentLocationMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000032 /* AttachmentLocationMigrationTests.swift */; };
+		F60000000000000000000001 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000011 /* AppColors.swift */; };
+		F60000000000000000000002 /* AppDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000012 /* AppDesign.swift */; };
+		F60000000000000000000003 /* DesignComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000013 /* DesignComponents.swift */; };
+		F60000000000000000000004 /* AppMoneyAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000014 /* AppMoneyAdapter.swift */; };
+		F60000000000000000000005 /* TransactionQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000015 /* TransactionQuery.swift */; };
+		F60000000000000000000006 /* TransactionFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60000000000000000000016 /* TransactionFilterSheet.swift */; };
+		F70000000000000000000001 /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000011 /* DesignSystemTests.swift */; };
+		F70000000000000000000002 /* TransactionQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000012 /* TransactionQueryTests.swift */; };
+		F70000000000000000000003 /* WalletLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000013 /* WalletLifecycleTests.swift */; };
+		F70000000000000000000004 /* TransactionEntryValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000014 /* TransactionEntryValidationTests.swift */; };
+		F80000000000000000000001 /* Phase2UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F80000000000000000000011 /* Phase2UITests.swift */; };
+		F90000000000000000000001 /* FloatingAddButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90000000000000000000011 /* FloatingAddButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -129,39 +144,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		E30000000000000000001101 /* ProfileSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileSettingsTests.swift"; sourceTree = "<group>"; };
-		E30000000000000000001102 /* AppearancePreferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppearancePreferenceTests.swift"; sourceTree = "<group>"; };
-		E30000000000000000001103 /* DataResetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DataResetTests.swift"; sourceTree = "<group>"; };
-		E30000000000000000001104 /* BudgetEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BudgetEditorTests.swift"; sourceTree = "<group>"; };
-		E30000000000000000001105 /* BudgetProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BudgetProgressTests.swift"; sourceTree = "<group>"; };
-		E30000000000000000001121 /* Phase3UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Phase3UITests.swift"; sourceTree = "<group>"; };
-		E30000000000000000001001 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppEnvironment.swift"; sourceTree = "<group>"; };
-		E30000000000000000001002 /* ProfileSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileSettings.swift"; sourceTree = "<group>"; };
-		E30000000000000000001003 /* BudgetProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BudgetProgress.swift"; sourceTree = "<group>"; };
-		E30000000000000000001004 /* SettingsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsService.swift"; sourceTree = "<group>"; };
-		E30000000000000000001005 /* AppearancePreference+UIKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppearancePreference+UIKit.swift"; sourceTree = "<group>"; };
-		E30000000000000000001006 /* DataResetService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DataResetService.swift"; sourceTree = "<group>"; };
-		E30000000000000000001007 /* BudgetProgressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BudgetProgressCard.swift"; sourceTree = "<group>"; };
-		E30000000000000000001008 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileView.swift"; sourceTree = "<group>"; };
-		E30000000000000000001009 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileViewModel.swift"; sourceTree = "<group>"; };
-		E3000000000000000000100A /* CurrencySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CurrencySelectionView.swift"; sourceTree = "<group>"; };
-		E3000000000000000000100B /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppearanceSettingsView.swift"; sourceTree = "<group>"; };
-		E3000000000000000000100C /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutView.swift"; sourceTree = "<group>"; };
-		E3000000000000000000100D /* PrivacyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PrivacyView.swift"; sourceTree = "<group>"; };
-		E3000000000000000000100E /* BudgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BudgetView.swift"; sourceTree = "<group>"; };
-		E3000000000000000000100F /* BudgetViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BudgetViewModel.swift"; sourceTree = "<group>"; };
-		F90000000000000000000011 /* FloatingAddButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAddButton.swift; sourceTree = "<group>"; };
-		F80000000000000000000011 /* Phase2UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase2UITests.swift; sourceTree = "<group>"; };
-		F70000000000000000000011 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemTests.swift; sourceTree = "<group>"; };
-		F70000000000000000000012 /* TransactionQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionQueryTests.swift; sourceTree = "<group>"; };
-		F70000000000000000000013 /* WalletLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletLifecycleTests.swift; sourceTree = "<group>"; };
-		F70000000000000000000014 /* TransactionEntryValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEntryValidationTests.swift; sourceTree = "<group>"; };
-		F60000000000000000000011 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
-		F60000000000000000000012 /* AppDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDesign.swift; sourceTree = "<group>"; };
-		F60000000000000000000013 /* DesignComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignComponents.swift; sourceTree = "<group>"; };
-		F60000000000000000000014 /* AppMoneyAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMoneyAdapter.swift; sourceTree = "<group>"; };
-		F60000000000000000000015 /* TransactionQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionQuery.swift; sourceTree = "<group>"; };
-		F60000000000000000000016 /* TransactionFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionFilterSheet.swift; sourceTree = "<group>"; };
 		4F3F183330A1AAB900E2EE64 /* TabContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabContainerView.swift; sourceTree = "<group>"; };
 		A10000000000000000000010 /* TralletTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TralletTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000031 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
@@ -173,6 +155,21 @@
 		A30000000000000000000032 /* WalletIconInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletIconInputTests.swift; sourceTree = "<group>"; };
 		A40000000000000000000031 /* LegacyFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFlowUITests.swift; sourceTree = "<group>"; };
 		A50000000000000000000010 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A60000000000000000000001 /* SpendingReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendingReport.swift; sourceTree = "<group>"; };
+		A60000000000000000000003 /* SpendingReportCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendingReportCalculator.swift; sourceTree = "<group>"; };
+		A60000000000000000000005 /* InsightsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsViewModel.swift; sourceTree = "<group>"; };
+		A60000000000000000000007 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		A60000000000000000000009 /* WalletCSVExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCSVExporter.swift; sourceTree = "<group>"; };
+		A6000000000000000000000B /* ExportFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportFileStore.swift; sourceTree = "<group>"; };
+		A6000000000000000000000D /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
+		A6000000000000000000000F /* ExportProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportProgressView.swift; sourceTree = "<group>"; };
+		A60000000000000000000011 /* ExportCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportCoordinator.swift; sourceTree = "<group>"; };
+		A61000000000000000000001 /* SpendingReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendingReportTests.swift; sourceTree = "<group>"; };
+		A61000000000000000000003 /* InsightsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsViewModelTests.swift; sourceTree = "<group>"; };
+		A61000000000000000000005 /* CSVExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporterTests.swift; sourceTree = "<group>"; };
+		A61000000000000000000007 /* ExportServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportServiceTests.swift; sourceTree = "<group>"; };
+		A61000000000000000000009 /* Phase4IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase4IntegrationTests.swift; sourceTree = "<group>"; };
+		A62000000000000000000001 /* Phase4UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase4UITests.swift; sourceTree = "<group>"; };
 		AB12CD34EF56000000000002 /* SplashViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewController.swift; sourceTree = "<group>"; };
 		D51B2ED5263C19B2004D5413 /* CurrencyPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyPicker.swift; sourceTree = "<group>"; };
 		D51B2ED7263C4522004D5413 /* MoneyConversionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneyConversionCell.swift; sourceTree = "<group>"; };
@@ -211,6 +208,27 @@
 		D5B8E9A7263ABC2500BC192F /* CircularButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularButton.swift; sourceTree = "<group>"; };
 		D5CCAF60264E6DF100002F9D /* AnnotationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AnnotationView.xib; sourceTree = "<group>"; };
 		D5DC6B7E2642305300414B30 /* OrangeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrangeTextField.swift; sourceTree = "<group>"; };
+		E30000000000000000001001 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		E30000000000000000001002 /* ProfileSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSettings.swift; sourceTree = "<group>"; };
+		E30000000000000000001003 /* BudgetProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetProgress.swift; sourceTree = "<group>"; };
+		E30000000000000000001004 /* SettingsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsService.swift; sourceTree = "<group>"; };
+		E30000000000000000001005 /* AppearancePreference+UIKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppearancePreference+UIKit.swift"; sourceTree = "<group>"; };
+		E30000000000000000001006 /* DataResetService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataResetService.swift; sourceTree = "<group>"; };
+		E30000000000000000001007 /* BudgetProgressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetProgressCard.swift; sourceTree = "<group>"; };
+		E30000000000000000001008 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		E30000000000000000001009 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		E3000000000000000000100A /* CurrencySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencySelectionView.swift; sourceTree = "<group>"; };
+		E3000000000000000000100B /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsView.swift; sourceTree = "<group>"; };
+		E3000000000000000000100C /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		E3000000000000000000100D /* PrivacyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyView.swift; sourceTree = "<group>"; };
+		E3000000000000000000100E /* BudgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetView.swift; sourceTree = "<group>"; };
+		E3000000000000000000100F /* BudgetViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetViewModel.swift; sourceTree = "<group>"; };
+		E30000000000000000001101 /* ProfileSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSettingsTests.swift; sourceTree = "<group>"; };
+		E30000000000000000001102 /* AppearancePreferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearancePreferenceTests.swift; sourceTree = "<group>"; };
+		E30000000000000000001103 /* DataResetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataResetTests.swift; sourceTree = "<group>"; };
+		E30000000000000000001104 /* BudgetEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetEditorTests.swift; sourceTree = "<group>"; };
+		E30000000000000000001105 /* BudgetProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetProgressTests.swift; sourceTree = "<group>"; };
+		E30000000000000000001121 /* Phase3UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase3UITests.swift; sourceTree = "<group>"; };
 		F10000000000000000000020 /* TransactionKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionKind.swift; sourceTree = "<group>"; };
 		F10000000000000000000021 /* ExchangeRateSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeRateSnapshot.swift; sourceTree = "<group>"; };
 		F10000000000000000000022 /* WalletSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletSnapshot.swift; sourceTree = "<group>"; };
@@ -236,6 +254,18 @@
 		F40000000000000000000021 /* CoreDataLedgerRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataLedgerRepository.swift; sourceTree = "<group>"; };
 		F40000000000000000000131 /* RepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepositoryTests.swift; sourceTree = "<group>"; };
 		F50000000000000000000032 /* AttachmentLocationMigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentLocationMigrationTests.swift; sourceTree = "<group>"; };
+		F60000000000000000000011 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		F60000000000000000000012 /* AppDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDesign.swift; sourceTree = "<group>"; };
+		F60000000000000000000013 /* DesignComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignComponents.swift; sourceTree = "<group>"; };
+		F60000000000000000000014 /* AppMoneyAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMoneyAdapter.swift; sourceTree = "<group>"; };
+		F60000000000000000000015 /* TransactionQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionQuery.swift; sourceTree = "<group>"; };
+		F60000000000000000000016 /* TransactionFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionFilterSheet.swift; sourceTree = "<group>"; };
+		F70000000000000000000011 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemTests.swift; sourceTree = "<group>"; };
+		F70000000000000000000012 /* TransactionQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionQueryTests.swift; sourceTree = "<group>"; };
+		F70000000000000000000013 /* WalletLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletLifecycleTests.swift; sourceTree = "<group>"; };
+		F70000000000000000000014 /* TransactionEntryValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEntryValidationTests.swift; sourceTree = "<group>"; };
+		F80000000000000000000011 /* Phase2UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase2UITests.swift; sourceTree = "<group>"; };
+		F90000000000000000000011 /* FloatingAddButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAddButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -263,53 +293,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		E30000000000000000003001 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				E30000000000000000001001 /* AppEnvironment.swift */,
-			);
-			path = App;
-			sourceTree = "<group>";
-		};
-		E30000000000000000003002 /* Settings */ = {
-			isa = PBXGroup;
-			children = (
-				E30000000000000000001004 /* SettingsService.swift */,
-				E30000000000000000001005 /* AppearancePreference+UIKit.swift */,
-			);
-			path = Settings;
-			sourceTree = "<group>";
-		};
-		E30000000000000000003003 /* DataManagement */ = {
-			isa = PBXGroup;
-			children = (
-				E30000000000000000001006 /* DataResetService.swift */,
-			);
-			path = DataManagement;
-			sourceTree = "<group>";
-		};
-		E30000000000000000003004 /* Profile */ = {
-			isa = PBXGroup;
-			children = (
-				E30000000000000000001008 /* ProfileView.swift */,
-				E30000000000000000001009 /* ProfileViewModel.swift */,
-				E3000000000000000000100A /* CurrencySelectionView.swift */,
-				E3000000000000000000100B /* AppearanceSettingsView.swift */,
-				E3000000000000000000100C /* AboutView.swift */,
-				E3000000000000000000100D /* PrivacyView.swift */,
-			);
-			path = Profile;
-			sourceTree = "<group>";
-		};
-		E30000000000000000003005 /* Budget */ = {
-			isa = PBXGroup;
-			children = (
-				E3000000000000000000100E /* BudgetView.swift */,
-				E3000000000000000000100F /* BudgetViewModel.swift */,
-			);
-			path = Budget;
-			sourceTree = "<group>";
-		};
 		4F3F183130A1AA8600E2EE64 /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -318,6 +301,8 @@
 				F60000000000000000000022 /* TransactionFilters */,
 				E30000000000000000003004 /* Profile */,
 				E30000000000000000003005 /* Budget */,
+				A60000000000000000000021 /* Insights */,
+				A60000000000000000000022 /* Export */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -355,6 +340,11 @@
 				E30000000000000000001103 /* DataResetTests.swift */,
 				E30000000000000000001104 /* BudgetEditorTests.swift */,
 				E30000000000000000001105 /* BudgetProgressTests.swift */,
+				A61000000000000000000001 /* SpendingReportTests.swift */,
+				A61000000000000000000003 /* InsightsViewModelTests.swift */,
+				A61000000000000000000005 /* CSVExporterTests.swift */,
+				A61000000000000000000007 /* ExportServiceTests.swift */,
+				A61000000000000000000009 /* Phase4IntegrationTests.swift */,
 			);
 			path = TralletTests;
 			sourceTree = "<group>";
@@ -366,8 +356,46 @@
 				A40000000000000000000031 /* LegacyFlowUITests.swift */,
 				F80000000000000000000011 /* Phase2UITests.swift */,
 				E30000000000000000001121 /* Phase3UITests.swift */,
+				A62000000000000000000001 /* Phase4UITests.swift */,
 			);
 			path = TralletUITests;
+			sourceTree = "<group>";
+		};
+		A60000000000000000000020 /* Reporting */ = {
+			isa = PBXGroup;
+			children = (
+				A60000000000000000000001 /* SpendingReport.swift */,
+				A60000000000000000000003 /* SpendingReportCalculator.swift */,
+			);
+			path = Reporting;
+			sourceTree = "<group>";
+		};
+		A60000000000000000000021 /* Insights */ = {
+			isa = PBXGroup;
+			children = (
+				A60000000000000000000005 /* InsightsViewModel.swift */,
+				A60000000000000000000007 /* InsightsView.swift */,
+			);
+			path = Insights;
+			sourceTree = "<group>";
+		};
+		A60000000000000000000022 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				A6000000000000000000000F /* ExportProgressView.swift */,
+				A60000000000000000000011 /* ExportCoordinator.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		A60000000000000000000023 /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				A60000000000000000000009 /* WalletCSVExporter.swift */,
+				A6000000000000000000000B /* ExportFileStore.swift */,
+				A6000000000000000000000D /* ExportService.swift */,
+			);
+			path = Export;
 			sourceTree = "<group>";
 		};
 		D529A75026391F93009D118A = {
@@ -521,12 +549,60 @@
 			path = TableView;
 			sourceTree = "<group>";
 		};
+		E30000000000000000003001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E30000000000000000001001 /* AppEnvironment.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E30000000000000000003002 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				E30000000000000000001004 /* SettingsService.swift */,
+				E30000000000000000001005 /* AppearancePreference+UIKit.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E30000000000000000003003 /* DataManagement */ = {
+			isa = PBXGroup;
+			children = (
+				E30000000000000000001006 /* DataResetService.swift */,
+			);
+			path = DataManagement;
+			sourceTree = "<group>";
+		};
+		E30000000000000000003004 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				E30000000000000000001008 /* ProfileView.swift */,
+				E30000000000000000001009 /* ProfileViewModel.swift */,
+				E3000000000000000000100A /* CurrencySelectionView.swift */,
+				E3000000000000000000100B /* AppearanceSettingsView.swift */,
+				E3000000000000000000100C /* AboutView.swift */,
+				E3000000000000000000100D /* PrivacyView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		E30000000000000000003005 /* Budget */ = {
+			isa = PBXGroup;
+			children = (
+				E3000000000000000000100E /* BudgetView.swift */,
+				E3000000000000000000100F /* BudgetViewModel.swift */,
+			);
+			path = Budget;
+			sourceTree = "<group>";
+		};
 		F1A000000000000000000041 /* Domain */ = {
 			isa = PBXGroup;
 			children = (
 				F1A000000000000000000042 /* Models */,
 				F1A000000000000000000043 /* Ledger */,
 				F4C000000000000000000001 /* Repositories */,
+				A60000000000000000000020 /* Reporting */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -555,14 +631,6 @@
 			path = Ledger;
 			sourceTree = "<group>";
 		};
-		F4C000000000000000000001 /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-				F4000000000000000000001F /* LedgerRepositories.swift */,
-			);
-			path = Repositories;
-			sourceTree = "<group>";
-		};
 		F1A000000000000000000045 /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -570,6 +638,7 @@
 				F2000000000000000000001F /* AppLog.swift */,
 				E30000000000000000003002 /* Settings */,
 				E30000000000000000003003 /* DataManagement */,
+				A60000000000000000000023 /* Export */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -602,6 +671,30 @@
 			path = Recovery;
 			sourceTree = "<group>";
 		};
+		F40000000000000000000029 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				F40000000000000000000020 /* ManagedMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		F4000000000000000000002A /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				F40000000000000000000021 /* CoreDataLedgerRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		F4C000000000000000000001 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				F4000000000000000000001F /* LedgerRepositories.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
 		F60000000000000000000021 /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
@@ -624,23 +717,6 @@
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
-
-		F40000000000000000000029 /* Mappers */ = {
-			isa = PBXGroup;
-			children = (
-				F40000000000000000000020 /* ManagedMapper.swift */,
-			);
-			path = Mappers;
-			sourceTree = "<group>";
-		};
-		F4000000000000000000002A /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-				F40000000000000000000021 /* CoreDataLedgerRepository.swift */,
-			);
-			path = Repositories;
-			sourceTree = "<group>";
-		};
 
 /* Begin PBXNativeTarget section */
 		A10000000000000000000050 /* TralletTests */ = {
@@ -796,6 +872,11 @@
 				E30000000000000000002103 /* DataResetTests.swift in Sources */,
 				E30000000000000000002104 /* BudgetEditorTests.swift in Sources */,
 				E30000000000000000002105 /* BudgetProgressTests.swift in Sources */,
+				A61000000000000000000002 /* SpendingReportTests.swift in Sources */,
+				A61000000000000000000004 /* InsightsViewModelTests.swift in Sources */,
+				A61000000000000000000006 /* CSVExporterTests.swift in Sources */,
+				A61000000000000000000008 /* ExportServiceTests.swift in Sources */,
+				A6100000000000000000000A /* Phase4IntegrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -807,6 +888,7 @@
 				F80000000000000000000001 /* Phase2UITests.swift in Sources */,
 				A40000000000000000000041 /* LegacyFlowUITests.swift in Sources */,
 				E30000000000000000002121 /* Phase3UITests.swift in Sources */,
+				A62000000000000000000002 /* Phase4UITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -860,7 +942,8 @@
 				F20000000000000000000005 /* StorageRecoveryView.swift in Sources */,
 				F40000000000000000000001 /* LedgerRepositories.swift in Sources */,
 				F40000000000000000000002 /* ManagedMapper.swift in Sources */,
-				F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */,				F60000000000000000000001 /* AppColors.swift in Sources */,
+				F40000000000000000000003 /* CoreDataLedgerRepository.swift in Sources */,
+				F60000000000000000000001 /* AppColors.swift in Sources */,
 				F60000000000000000000002 /* AppDesign.swift in Sources */,
 				F60000000000000000000003 /* DesignComponents.swift in Sources */,
 				F60000000000000000000004 /* AppMoneyAdapter.swift in Sources */,
@@ -882,7 +965,15 @@
 				E3000000000000000000200D /* PrivacyView.swift in Sources */,
 				E3000000000000000000200E /* BudgetView.swift in Sources */,
 				E3000000000000000000200F /* BudgetViewModel.swift in Sources */,
-
+				A60000000000000000000002 /* SpendingReport.swift in Sources */,
+				A60000000000000000000004 /* SpendingReportCalculator.swift in Sources */,
+				A60000000000000000000006 /* InsightsViewModel.swift in Sources */,
+				A60000000000000000000008 /* InsightsView.swift in Sources */,
+				A6000000000000000000000A /* WalletCSVExporter.swift in Sources */,
+				A6000000000000000000000C /* ExportFileStore.swift in Sources */,
+				A6000000000000000000000E /* ExportService.swift in Sources */,
+				A60000000000000000000010 /* ExportProgressView.swift in Sources */,
+				A60000000000000000000012 /* ExportCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1101,7 +1192,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = SCZQ3M4JVY;
 				INFOPLIST_FILE = "Trallet/Supporting Files/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -1123,7 +1214,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = SCZQ3M4JVY;
 				INFOPLIST_FILE = "Trallet/Supporting Files/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;

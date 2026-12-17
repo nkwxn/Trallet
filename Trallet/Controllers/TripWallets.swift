@@ -10,6 +10,7 @@ import SwiftUI
 
 struct TripWalletsSwiftUIWrapper: UIViewControllerRepresentable {
     let settings: SettingsService
+    let exportService: ExportService?
 
     func updateUIViewController(_ uiViewController: UINavigationController, context: Context) {
 
@@ -19,6 +20,7 @@ struct TripWalletsSwiftUIWrapper: UIViewControllerRepresentable {
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         let wallets = storyboard.instantiateViewController(withIdentifier: "TripWallets") as! TripWallets
         wallets.settings = settings
+        wallets.exportService = exportService
         return UINavigationController(rootViewController: wallets)
     }
 }
@@ -26,6 +28,7 @@ struct TripWalletsSwiftUIWrapper: UIViewControllerRepresentable {
 class TripWallets: UITableViewController {
     var cdHelper = CoreDataHelper()
     var settings: SettingsService?
+    var exportService: ExportService?
 
     private enum WalletFilter: Int {
         case active = 0
@@ -217,6 +220,7 @@ class TripWallets: UITableViewController {
             let dest = segue.destination as! WalletDetailController
             dest.cdHelper = self.cdHelper
             dest.settings = self.settings
+            dest.exportService = self.exportService
             guard let indexPath = self.tableView.indexPathForSelectedRow,
                   currentWallets.indices.contains(indexPath.row) else { return }
             // Resolve by stable object identity from the visible list, never by

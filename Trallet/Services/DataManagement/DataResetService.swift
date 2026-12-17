@@ -75,7 +75,8 @@ final class DataResetService {
     }
 
     /// Performs the user-confirmed reset. Safe to call again after partial,
-    /// failed or interrupted runs. Never touches exports or OS backups.
+    /// failed or interrupted runs. Never touches previously shared exports or
+    /// OS backups.
     func resetAllData() throws -> DataResetOutcome {
         guard !isResetting else { throw DataResetError.alreadyInProgress }
         guard let store = ledgerStoreProvider() else { throw DataResetError.storageUnavailable }

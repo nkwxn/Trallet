@@ -24,6 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     private lazy var bootstrapOnce: Void = {
         let state = storeController.bootstrap()
+        _ = environment.export.cleanupAllExports()
         #if DEBUG
         if state.isReady {
             seedUITestData(in: storeController.container)
@@ -113,10 +114,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let arguments = ProcessInfo.processInfo.arguments
         let seedBasic = arguments.contains("-uitest-seed")
         let seedAudit = arguments.contains("-uitest-seed-audit")
-        guard seedBasic || seedAudit else { return }
+        let seedPhase4Focused = arguments.contains("-uitest-seed-phase4-focused")
+        let seedPhase4 = arguments.contains("-uitest-seed-phase4") || seedPhase4Focused
+        guard seedBasic || seedAudit || seedPhase4 else { return }
         let context = container.viewContext
         let walletRequest = NSFetchRequest<Wallet>(entityName: "Wallet")
         guard let walletCount = try? context.count(for: walletRequest), walletCount == 0 else { return }
+
+        if seedPhase4 {
+            seedPhase4Data(in: context, focusedOnly: seedPhase4Focused)
+            return
+        }
 
         let helper = CoreDataHelper(context: context)
         if seedBasic {
@@ -130,6 +138,119 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             helper.createTransaction(wallet, for: .expense, category: "Food", date: Date(timeIntervalSince1970: 1_700_000_000), amount: 25, paymentMethod: .cash)
             helper.createTransaction(wallet, for: .expense, category: "Transport", date: Date(timeIntervalSince1970: 1_700_086_400), amount: 10, paymentMethod: .cash)
             helper.createTransaction(wallet, for: .income, category: "Top up", date: Date(timeIntervalSince1970: 1_700_086_400), amount: 100, paymentMethod: .cash)
+        }
+    }
+
+    private func seedPhase4Data(in context: NSManagedObjectContext, focusedOnly: Bool) {
+        guard let usd = CurrencyMetadata(code: "USD"),
+              let eur = CurrencyMetadata(code: "EUR") else { return }
+        let day1 = Date(timeIntervalSince1970: 1_700_000_000)
+        let day2 = day1.addingTimeInterval(86_400)
+        let repository = CoreDataLedgerRepository(context: context)
+
+        func money(_ minorUnits: Int64) -> Money {
+            Money(minorUnits: minorUnits, currency: usd)
+        }
+
+        func addTransaction(
+            walletID: UUID,
+            kind: TransactionKind,
+            minorUnits: Int64,
+            category: String,
+            date: Date?,
+            notes: String? = nil,
+            rateSnapshot: ExchangeRateSnapshot? = nil
+        ) {
+            _ = try? repository.createTransaction(TransactionDraft(
+                walletID: walletID,
+                kind: kind,
+                amount: money(minorUnits),
+                category: category,
+                date: date,
+                paymentMethod: PaymentMethod.forKind(kind),
+                notes: notes,
+                rateSnapshot: rateSnapshot
+            ))
+        }
+
+        do {
+            let insights = try repository.createWallet(WalletDraft(
+                name: "Insights Trip",
+                currency: usd,
+                openingBalance: money(50_000),
+                thumbText: "IN",
+                createdAt: day1
+            ))
+            addTransaction(walletID: insights.id, kind: .topUp, minorUnits: 10_000, category: "Top up", date: day1)
+            addTransaction(walletID: insights.id, kind: .cashExpense, minorUnits: 7_500, category: "Food", date: day1)
+            addTransaction(walletID: insights.id, kind: .cardExpense, minorUnits: 5_000, category: "Transport", date: day2)
+            if focusedOnly { return }
+
+            let funding = try repository.createWallet(WalletDraft(
+                name: "Funding Only",
+                currency: usd,
+                openingBalance: money(25_000),
+                thumbText: "FU",
+                createdAt: day1.addingTimeInterval(1)
+            ))
+            addTransaction(walletID: funding.id, kind: .topUp, minorUnits: 5_000, category: "Top up", date: day1)
+
+            let archived = try repository.createWallet(WalletDraft(
+                name: "Archived Insights",
+                currency: usd,
+                openingBalance: money(30_000),
+                thumbText: "AR",
+                createdAt: day1.addingTimeInterval(2)
+            ))
+            addTransaction(
+                walletID: archived.id,
+                kind: .cashExpense,
+                minorUnits: 4_200,
+                category: "Custom Category With A Very Long Name For Wrapping",
+                date: day1
+            )
+            try repository.setArchived(id: archived.id, at: day2)
+
+            let unknown = try repository.createWallet(WalletDraft(
+                name: "Unknown Dates",
+                currency: usd,
+                openingBalance: money(10_000),
+                thumbText: "UN",
+                createdAt: day1.addingTimeInterval(3)
+            ))
+            addTransaction(walletID: unknown.id, kind: .cashExpense, minorUnits: 1_000, category: "Food", date: day1)
+            addTransaction(walletID: unknown.id, kind: .cashExpense, minorUnits: 700, category: "Legacy", date: nil)
+
+            let partialRate = try ExchangeRateSnapshot(
+                homeCurrency: eur,
+                rate: Decimal(string: "0.9", locale: Locale(identifier: "en_US_POSIX"))!,
+                source: .manual,
+                capturedAt: day1
+            )
+            let partial = try repository.createWallet(WalletDraft(
+                name: "Partial Home",
+                currency: usd,
+                openingBalance: money(50_000),
+                homeCurrency: eur,
+                defaultRate: partialRate,
+                thumbText: "PA",
+                createdAt: day1.addingTimeInterval(4)
+            ))
+            addTransaction(walletID: partial.id, kind: .cashExpense, minorUnits: 2_500, category: "Food", date: day1, rateSnapshot: partialRate)
+            addTransaction(walletID: partial.id, kind: .cardExpense, minorUnits: 1_500, category: "Transport", date: day2)
+
+            let missingRates = try repository.createWallet(WalletDraft(
+                name: "Missing Rates",
+                currency: usd,
+                openingBalance: money(10_000),
+                homeCurrency: eur,
+                defaultRate: partialRate,
+                thumbText: "MI",
+                createdAt: day1.addingTimeInterval(5)
+            ))
+            addTransaction(walletID: missingRates.id, kind: .cashExpense, minorUnits: 1_200, category: "Food", date: day1)
+        } catch {
+            AppLog.persistence.error("Phase 4 UI test seed failed: \(String(describing: type(of: error)))")
         }
     }
     #endif

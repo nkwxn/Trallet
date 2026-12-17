@@ -51,4 +51,39 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(AppRadius.card, 16)
         XCTAssertEqual(AppMetrics.minimumTouchTarget, 44)
     }
+
+    @MainActor
+    func testOnlyLastTransactionHistoryFooterMatchesAddButtonAndFootersCollapseWhenArchived() throws {
+        let container = TestStoreFactory.inMemoryContainer()
+        let helper = CoreDataHelper(context: container.viewContext)
+        let wallet = SyntheticData.wallet(helper: helper)
+        SyntheticData.transaction(helper: helper, wallet: wallet, date: SyntheticData.baseDate)
+        SyntheticData.transaction(helper: helper, wallet: wallet, date: SyntheticData.baseDate.addingTimeInterval(86_400))
+        let controller = WalletDetailController(style: .grouped)
+        controller.cdHelper = helper
+        controller.cdWallet = wallet
+        controller.loadViewIfNeeded()
+        let table = try XCTUnwrap(controller.tableView)
+        table.sectionFooterHeight = 18
+        let lastSection = table.numberOfSections - 1
+        XCTAssertGreaterThan(lastSection, 1)
+
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 0), .leastNonzeroMagnitude)
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), table.sectionFooterHeight)
+        XCTAssertNotNil(controller.tableView(table, viewForFooterInSection: 1))
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: lastSection), FloatingAddButton.diameter)
+        XCTAssertNotNil(controller.tableView(table, viewForFooterInSection: lastSection))
+
+        XCTAssertTrue(helper.setArchived(wallet, archived: true))
+        controller.reloadTable()
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), .leastNonzeroMagnitude)
+        XCTAssertNil(controller.tableView(table, viewForFooterInSection: 1))
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: lastSection), .leastNonzeroMagnitude)
+        XCTAssertNil(controller.tableView(table, viewForFooterInSection: lastSection))
+
+        XCTAssertTrue(helper.setArchived(wallet, archived: false))
+        controller.reloadTable()
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: 1), table.sectionFooterHeight)
+        XCTAssertEqual(controller.tableView(table, heightForFooterInSection: lastSection), FloatingAddButton.diameter)
+    }
 }

@@ -291,6 +291,7 @@ final class Phase3UITests: XCTestCase {
         XCTAssertTrue(preview.label.contains("365.00 USD remaining"), preview.label)
 
         let save = app.buttons["BudgetSaveButton"]
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Save Budget")).count, 1)
         tapWhenHittable(save)
         waitForDisappearance(app.navigationBars["Trip Budget"])
 
@@ -322,7 +323,11 @@ final class Phase3UITests: XCTestCase {
         waitForElementAfterScrolling(editPreview)
         XCTAssertTrue(editPreview.label.contains("175% used"), editPreview.label)
         XCTAssertTrue(editPreview.label.contains("15.00 USD over budget"), editPreview.label)
-        tapWhenHittable(app.buttons["BudgetSaveButton"])
+        let saveChanges = app.buttons["BudgetSaveButton"]
+        scrollToHittable(saveChanges)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Save Changes")).count, 1)
+        addScreenshot("BudgetSaveChanges")
+        tapWhenHittable(saveChanges)
         waitForDisappearance(app.navigationBars["Trip Budget"])
 
         card = element("BudgetProgressCard")

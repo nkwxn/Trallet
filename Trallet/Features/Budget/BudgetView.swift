@@ -106,7 +106,11 @@ struct BudgetView: View {
 
     private var amountSection: some View {
         Section {
-            HStack(alignment: .firstTextBaseline, spacing: AppSpacing.small) {
+            HStack(alignment: .center, spacing: AppSpacing.small) {
+                Text(model.wallet.currency.code)
+                    .font(AppTypography.rowButton)
+                    .foregroundStyle(AppColors.secondaryText)
+                    .accessibilityHidden(true)
                 TextField("0", text: $model.draftText)
                     .keyboardType(.decimalPad)
                     .font(AppTypography.money)
@@ -114,10 +118,6 @@ struct BudgetView: View {
                     .foregroundStyle(AppColors.primaryText)
                     .accessibilityLabel(Text("Budget amount in \(model.wallet.currency.code)"))
                     .accessibilityIdentifier("BudgetAmountField")
-                Text(model.wallet.currency.code)
-                    .font(AppTypography.rowButton)
-                    .foregroundStyle(AppColors.secondaryText)
-                    .accessibilityHidden(true)
             }
             .frame(minHeight: AppMetrics.minimumTouchTarget)
             .listRowBackground(AppColors.cardBackground)
@@ -161,17 +161,14 @@ struct BudgetView: View {
     }
 
     private var actionsSection: some View {
-        Section {
+        VStack {
             PrimaryActionButton(
                 title: model.hasBudget ? "Save Changes" : "Save Budget",
                 isSaving: model.phase == .saving,
-                isEnabled: model.canSave
-            ) {
-                if model.save() { onDismiss() }
-            }
+                isEnabled: model.canSave,
+                action: saveBudget
+            )
             .accessibilityIdentifier("BudgetSaveButton")
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: AppSpacing.small, leading: 0, bottom: AppSpacing.extraSmall, trailing: 0))
 
             if model.hasBudget {
                 Button(role: .destructive) {
@@ -188,7 +185,6 @@ struct BudgetView: View {
                 }
                 .disabled(model.phase != .editing)
                 .accessibilityIdentifier("BudgetRemoveButton")
-                .listRowBackground(AppColors.cardBackground)
                 .alert("Remove this budget?", isPresented: $isConfirmingRemove) {
                     Button("Cancel", role: .cancel) {}
                     Button("Remove Budget", role: .destructive) {
@@ -199,5 +195,11 @@ struct BudgetView: View {
                 }
             }
         }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: AppSpacing.medium, leading: 0, bottom: AppSpacing.medium, trailing: 0))
+    }
+
+    private func saveBudget() {
+        if model.save() { onDismiss() }
     }
 }
