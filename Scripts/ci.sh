@@ -2,6 +2,7 @@
 # Reproducible local/CI build and test driver for Trallet.
 #
 # Usage:
+#   Scripts/ci.sh env         Select Xcode + simulator and print environment
 #   Scripts/ci.sh build       Debug simulator build
 #   Scripts/ci.sh release     Release simulator build
 #   Scripts/ci.sh unit        Unit/integration tests
@@ -10,13 +11,19 @@
 #   Scripts/ci.sh all         build + unit + ui-smoke (matches CI)
 #
 # Environment:
-#   DEVELOPER_DIR      Optional developer directory; otherwise the highest
-#                      installed /Applications/Xcode*.app with major >= 18 is
-#                      selected and logged.
-#   MINIMUM_XCODE_MAJOR  Minimum Xcode major version (default 18).
+#   XCODE_VERSION      Exact Xcode version to select (e.g. "26.6"). When set,
+#                      the script fails if that version is not installed.
+#                      CI pins this; local runs may leave it unset.
+#   DEVELOPER_DIR      Explicit developer directory (used when XCODE_VERSION
+#                      is unset).
+#   MINIMUM_XCODE_MAJOR  Minimum Xcode major for fallback selection (default 18).
 #   SIMULATOR_NAME     Optional simulator device name filter (e.g. "iPhone 17").
 #   RESULT_DIR         Artifact directory (default build/ci-results).
 #   DERIVED_DATA       Derived data path (default build/DerivedData-ci).
+#
+# When running under GitHub Actions (GITHUB_ENV set), the selected
+# DEVELOPER_DIR is exported to subsequent steps so every step uses the same
+# toolchain.
 #
 # The script never suppresses failures: build or test errors exit non-zero.
 
@@ -36,41 +43,94 @@ mkdir -p "$RESULT_DIR" "$DERIVED_DATA"
 
 log() { printf '==> %s\n' "$*"; }
 
-select_xcode() {
-    if [[ -n "${DEVELOPER_DIR:-}" ]]; then
-        export DEVELOPER_DIR
-        log "Using DEVELOPER_DIR=$DEVELOPER_DIR"
-        xcodebuild -version
-        return
-    fi
-    local best_path="" best_version=""
+# Never let an unset global kill the script under set -u.
+DEVELOPER_DIR="${DEVELOPER_DIR:-}"
+XCODE_VERSION="${XCODE_VERSION:-}"
+
+version_of_xcodebuild() {
+    # $1: path to an xcodebuild binary. Pure-bash parsing avoids pipelines that
+    # can SIGPIPE the tool under `set -o pipefail`.
+    local output version_line version=""
+    output="$("$1" -version 2>/dev/null || true)"
+    while IFS= read -r version_line; do
+        case "$version_line" in
+            "Xcode "*)
+                version="${version_line#Xcode }"
+                break
+                ;;
+        esac
+    done <<<"$output"
+    printf '%s' "$version"
+}
+
+list_installed_xcodes() {
+    local candidate
     for candidate in /Applications/Xcode*.app; do
         [[ -d "$candidate" ]] || continue
-        local version
-        version="$("$candidate/Contents/Developer/usr/bin/xcodebuild" -version 2>/dev/null | awk '/^Xcode /{print $2; exit}')"
-        [[ -n "$version" ]] || continue
-        local major="${version%%.*}"
-        [[ "$major" -ge "$MINIMUM_XCODE_MAJOR" ]] || continue
-        if [[ -z "$best_version" ]] || [[ "$(printf '%s\n%s\n' "$best_version" "$version" | sort -V | tail -1)" == "$version" ]]; then
-            best_version="$version"
-            best_path="$candidate/Contents/Developer"
-        fi
+        printf '  %s (%s)\n' "$candidate" "$(version_of_xcodebuild "$candidate/Contents/Developer/usr/bin/xcodebuild")"
     done
-    if [[ -z "$best_path" ]]; then
-        echo "error: no installed Xcode with major version >= $MINIMUM_XCODE_MAJOR found" >&2
-        ls -d /Applications/Xcode*.app 2>/dev/null || true
-        exit 1
+}
+
+export_github_variable() {
+    # $1: NAME, $2: value
+    if [[ -n "${GITHUB_ENV:-}" ]]; then
+        printf '%s=%s\n' "$1" "$2" >> "$GITHUB_ENV"
     fi
-    export DEVELOPER_DIR="$best_path"
-    log "Selected DEVELOPER_DIR=$DEVELOPER_DIR"
+}
+
+select_xcode() {
+    local selected=""
+
+    if [[ -n "$XCODE_VERSION" ]]; then
+        local candidate
+        for candidate in /Applications/Xcode_"${XCODE_VERSION}"*.app /Applications/Xcode.app; do
+            [[ -d "$candidate" ]] || continue
+            if [[ "$(version_of_xcodebuild "$candidate/Contents/Developer/usr/bin/xcodebuild")" == "$XCODE_VERSION" ]]; then
+                selected="$candidate/Contents/Developer"
+                break
+            fi
+        done
+        if [[ -z "$selected" ]]; then
+            echo "error: XCODE_VERSION=$XCODE_VERSION is not installed. Installed Xcodes:" >&2
+            list_installed_xcodes >&2
+            exit 1
+        fi
+        export DEVELOPER_DIR="$selected"
+        log "Selected pinned Xcode $XCODE_VERSION at $DEVELOPER_DIR"
+    elif [[ -n "$DEVELOPER_DIR" ]]; then
+        export DEVELOPER_DIR
+        log "Using DEVELOPER_DIR=$DEVELOPER_DIR"
+    else
+        local best_path="" best_version=""
+        local candidate version major
+        for candidate in /Applications/Xcode*.app; do
+            [[ -d "$candidate" ]] || continue
+            version="$(version_of_xcodebuild "$candidate/Contents/Developer/usr/bin/xcodebuild")"
+            [[ -n "$version" ]] || continue
+            major="${version%%.*}"
+            [[ "$major" =~ ^[0-9]+$ ]] || continue
+            [[ "$major" -ge "$MINIMUM_XCODE_MAJOR" ]] || continue
+            if [[ -z "$best_version" ]] || [[ "$(printf '%s\n%s\n' "$best_version" "$version" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)" == "$version" ]]; then
+                best_version="$version"
+                best_path="$candidate/Contents/Developer"
+            fi
+        done
+        if [[ -z "$best_path" ]]; then
+            echo "error: no installed Xcode with major version >= $MINIMUM_XCODE_MAJOR found" >&2
+            list_installed_xcodes >&2
+            exit 1
+        fi
+        export DEVELOPER_DIR="$best_path"
+        log "Selected highest installed Xcode ($best_version) at $DEVELOPER_DIR"
+    fi
+
+    export_github_variable DEVELOPER_DIR "$DEVELOPER_DIR"
     xcodebuild -version
-    unset APP
 }
 
 select_simulator() {
-    local json
+    local json selection
     json="$(xcrun simctl list devices available -j)"
-    local selection
     selection="$(SIMULATOR_JSON="$json" SIMULATOR_NAME="${SIMULATOR_NAME:-}" python3 - <<'PY'
 import json, os, re, sys
 data = json.loads(os.environ["SIMULATOR_JSON"])
@@ -91,11 +151,9 @@ for runtime, devices in data.get("devices", {}).items():
             continue
         if preferred and preferred not in name:
             continue
-        # Prefer standard iPhone models over SE/Pro Max edge cases.
         score = 0
         model = name.replace("iPhone ", "")
-        plain_number = bool(re.fullmatch(r"\d+", model))
-        if plain_number:
+        if re.fullmatch(r"\d+", model):
             score += 10
         elif "Pro" in model or "Pro Max" in model:
             score += 6
@@ -119,7 +177,29 @@ PY
     xcrun simctl boot "$SIMULATOR_UDID" >/dev/null 2>&1 || true
     xcrun simctl bootstatus "$SIMULATOR_UDID" -b >/dev/null 2>&1 || true
     echo "Device: $SIMULATOR_DEVICE | UDID: $SIMULATOR_UDID | Runtime: $SIMULATOR_RUNTIME" > "$RESULT_DIR/destination.txt"
+    export_github_variable SIMULATOR_UDID "$SIMULATOR_UDID"
+    export_github_variable SIMULATOR_DEVICE "$SIMULATOR_DEVICE"
+    export_github_variable SIMULATOR_RUNTIME "$SIMULATOR_RUNTIME"
     DESTINATION="platform=iOS Simulator,id=${SIMULATOR_UDID}"
+}
+
+write_environment_summary() {
+    local summary="$RESULT_DIR/environment.txt"
+    {
+        echo "Xcode: $(xcodebuild -version | tr '\n' ' ')"
+        echo "DEVELOPER_DIR: ${DEVELOPER_DIR:-unset}"
+        echo "Runner macOS: $(sw_vers -productVersion)"
+        cat "$RESULT_DIR/destination.txt" 2>/dev/null || echo "Destination unavailable"
+    } > "$summary"
+    cat "$summary"
+    if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+        {
+            echo '### Trallet CI environment'
+            echo '```'
+            cat "$summary"
+            echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+    fi
 }
 
 run_xcodebuild() {
@@ -137,7 +217,7 @@ run_xcodebuild() {
         -resultBundlePath "$result" 2>&1 | tee "$logfile"
     local status=${PIPESTATUS[0]}
     set -e
-    # Sanitize absolute host paths and any accidental secrets from retained logs.
+    # Sanitize absolute host paths from retained logs.
     sed -i '' -E 's#/Users/[^/ ]+#/Users/<redacted>#g; s#/Volumes/[^ ]+#/Volumes/<redacted>#g' "$logfile" 2>/dev/null || \
         sed -i -E 's#/Users/[^/ ]+#/Users/<redacted>#g; s#/Volumes/[^ ]+#/Volumes/<redacted>#g' "$logfile" || true
     if [[ $status -ne 0 ]]; then
@@ -145,7 +225,6 @@ run_xcodebuild() {
         return "$status"
     fi
 }
-
 
 # UI smoke subset: one journey per core area, deterministic and cargo-cult free.
 UI_SMOKE_TESTS=(
@@ -161,6 +240,10 @@ UI_SMOKE_TESTS=(
 select_xcode
 
 case "$MODE" in
+    env)
+        select_simulator
+        write_environment_summary
+        ;;
     build)
         select_simulator
         run_xcodebuild "debug-build" -configuration Debug -destination 'generic/platform=iOS Simulator' build
@@ -192,7 +275,7 @@ case "$MODE" in
         run_xcodebuild "ui-smoke" -destination "$DESTINATION" test "${args[@]}"
         ;;
     *)
-        echo "usage: Scripts/ci.sh {build|release|unit|ui-smoke|ui-full|all}" >&2
+        echo "usage: Scripts/ci.sh {env|build|release|unit|ui-smoke|ui-full|all}" >&2
         exit 2
         ;;
 esac

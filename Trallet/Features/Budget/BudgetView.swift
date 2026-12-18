@@ -42,13 +42,18 @@ struct BudgetView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
+                    Button {
                         if model.hasUnsavedChanges {
                             isConfirmingDiscard = true
                         } else {
                             onDismiss()
                         }
+                    } label: {
+                        Text("Cancel")
+                            .font(.body)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
+                    .buttonStyle(.plain)
                     .disabled(model.phase != .editing)
                     .accessibilityIdentifier("BudgetCancelButton")
                 }
@@ -66,28 +71,35 @@ struct BudgetView: View {
     // MARK: - Sections
 
     private var summarySection: some View {
-        Section("Wallet") {
-            LabeledContent("Name", value: model.wallet.name)
-                .foregroundStyle(AppColors.primaryText)
-                .listRowBackground(AppColors.cardBackground)
-            LabeledContent("Currency", value: model.wallet.currency.code)
-                .foregroundStyle(AppColors.primaryText)
-                .listRowBackground(AppColors.cardBackground)
-            LabeledContent("Total Trip Spending") {
-                Text(formatter.string(from: model.wallet.summary.totalTripSpend))
-                    .monospacedDigit()
-                    .foregroundStyle(AppColors.primaryText)
-            }
-            .listRowBackground(AppColors.cardBackground)
+        Section {
+            summaryRow(title: "Name", value: model.wallet.name)
+            summaryRow(title: "Currency", value: model.wallet.currency.code)
+            summaryRow(
+                title: "Total Trip Spending",
+                value: formatter.string(from: model.wallet.summary.totalTripSpend)
+            )
             if let budget = model.wallet.budget {
-                LabeledContent("Current Budget") {
-                    Text(formatter.string(from: budget))
-                        .monospacedDigit()
-                        .foregroundStyle(AppColors.primaryText)
-                }
-                .listRowBackground(AppColors.cardBackground)
+                summaryRow(title: "Current Budget", value: formatter.string(from: budget))
             }
+        } header: {
+            FormSectionHeader(title: "Wallet")
         }
+    }
+
+    private func summaryRow(title: LocalizedStringKey, value: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: AppSpacing.small) {
+            Text(title)
+                .font(.body)
+                .foregroundStyle(AppColors.primaryText)
+            Spacer(minLength: AppSpacing.small)
+            Text(value)
+                .font(.body)
+                .monospacedDigit()
+                .foregroundStyle(AppColors.primaryText)
+                .multilineTextAlignment(.trailing)
+        }
+        .frame(minHeight: AppMetrics.minimumTouchTarget)
+        .listRowBackground(AppColors.cardBackground)
     }
 
     private var archivedSection: some View {
@@ -108,7 +120,7 @@ struct BudgetView: View {
         Section {
             HStack(alignment: .center, spacing: AppSpacing.small) {
                 Text(model.wallet.currency.code)
-                    .font(AppTypography.rowButton)
+                    .font(.headline)
                     .foregroundStyle(AppColors.secondaryText)
                     .accessibilityHidden(true)
                 TextField("0", text: $model.draftText)
@@ -134,21 +146,27 @@ struct BudgetView: View {
                 }
                 .listRowBackground(AppColors.cardBackground)
             }
-        } header: {
-            Text("Budget Amount")
-        } footer: {
+
             Text(model.hasBudget
                  ? "Edit the budget for this trip in \(model.wallet.currency.code)."
                  : "Enter the total budget for this trip in \(model.wallet.currency.code).")
+                .font(AppTypography.metadata)
+                .foregroundStyle(AppColors.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+                .listRowBackground(AppColors.cardBackground)
+        } header: {
+            FormSectionHeader(title: "Budget Amount")
         }
     }
 
     private func previewSection(_ preview: BudgetProgress) -> some View {
-        Section("Preview") {
+        Section {
             BudgetProgressCard(progress: preview)
                 .accessibilityIdentifier("BudgetPreviewCard")
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
+        } header: {
+            FormSectionHeader(title: "Preview")
         }
     }
 

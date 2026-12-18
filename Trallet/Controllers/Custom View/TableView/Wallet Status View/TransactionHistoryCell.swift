@@ -50,7 +50,7 @@ class TransactionHistoryHeader: UITableViewHeaderFooterView, MaskedCorner {
             if let transactionDate = transactionDate {
                 lblDate.text = formatter.string(from: transactionDate)
             } else {
-                lblDate.text = "Unknown date"
+                lblDate.text = NSLocalizedString("Unknown date", comment: "Header for legacy transactions without a date")
             }
         }
     }
@@ -115,7 +115,7 @@ class TransactionHistoryCell: UITableViewCell {
                 transactionTimeLabel.text = timeFormat.string(from: tDateTime)
             } else {
                 // Legacy rows without a date stay visible; the date is unknown.
-                transactionTimeLabel.text = "Unknown time"
+                transactionTimeLabel.text = NSLocalizedString("Unknown time", comment: "Time placeholder for legacy transactions without a date")
             }
             
             // Declare safe variables (optional -> non-optionals)

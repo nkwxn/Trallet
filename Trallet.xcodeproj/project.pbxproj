@@ -73,6 +73,9 @@
 		D5B8E9A8263ABC2500BC192F /* CircularButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B8E9A7263ABC2500BC192F /* CircularButton.swift */; };
 		D5CCAF61264E6DF100002F9D /* AnnotationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = D5CCAF60264E6DF100002F9D /* AnnotationView.xib */; };
 		D5DC6B7F2642305300414B30 /* OrangeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5DC6B7E2642305300414B30 /* OrangeTextField.swift */; };
+		E10000000000000000000001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000002 /* InfoPlist.xcstrings */; };
+		E10000000000000000000011 /* AccessibilityAuditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000012 /* AccessibilityAuditUITests.swift */; };
+		E10000000000000000000021 /* PrivacyOfflineUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000022 /* PrivacyOfflineUITests.swift */; };
 		E30000000000000000002001 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001001 /* AppEnvironment.swift */; };
 		E30000000000000000002002 /* ProfileSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001002 /* ProfileSettings.swift */; };
 		E30000000000000000002003 /* BudgetProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001003 /* BudgetProgress.swift */; };
@@ -220,6 +223,10 @@
 		D5B8E9A7263ABC2500BC192F /* CircularButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularButton.swift; sourceTree = "<group>"; };
 		D5CCAF60264E6DF100002F9D /* AnnotationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AnnotationView.xib; sourceTree = "<group>"; };
 		D5DC6B7E2642305300414B30 /* OrangeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrangeTextField.swift; sourceTree = "<group>"; };
+		E10000000000000000000002 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		E10000000000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Main.strings; sourceTree = "<group>"; };
+		E10000000000000000000012 /* AccessibilityAuditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityAuditUITests.swift; sourceTree = "<group>"; };
+		E10000000000000000000022 /* PrivacyOfflineUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyOfflineUITests.swift; sourceTree = "<group>"; };
 		E30000000000000000001001 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		E30000000000000000001002 /* ProfileSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSettings.swift; sourceTree = "<group>"; };
 		E30000000000000000001003 /* BudgetProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetProgress.swift; sourceTree = "<group>"; };
@@ -374,6 +381,8 @@
 				A62000000000000000000001 /* Phase4UITests.swift */,
 				B10000000000000000000032 /* Phase5UITests.swift */,
 				B10000000000000000000042 /* PerformanceUITests.swift */,
+				E10000000000000000000012 /* AccessibilityAuditUITests.swift */,
+				E10000000000000000000022 /* PrivacyOfflineUITests.swift */,
 			);
 			path = TralletUITests;
 			sourceTree = "<group>";
@@ -539,6 +548,7 @@
 				D529A76D26391F95009D118A /* Info.plist */,
 				A50000000000000000000010 /* PrivacyInfo.xcprivacy */,
 				B10000000000000000000002 /* Localizable.xcstrings */,
+				E10000000000000000000002 /* InfoPlist.xcstrings */,
 			);
 			path = "Supporting Files";
 			sourceTree = "<group>";
@@ -860,6 +870,7 @@
 				D5358A5B263E6AC300332F7A /* TransactionHistoryCell.xib in Resources */,
 				A50000000000000000000041 /* PrivacyInfo.xcprivacy in Resources */,
 				B10000000000000000000001 /* Localizable.xcstrings in Resources */,
+				E10000000000000000000001 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -914,6 +925,8 @@
 				A62000000000000000000002 /* Phase4UITests.swift in Sources */,
 				B10000000000000000000031 /* Phase5UITests.swift in Sources */,
 				B10000000000000000000041 /* PerformanceUITests.swift in Sources */,
+				E10000000000000000000011 /* AccessibilityAuditUITests.swift in Sources */,
+				E10000000000000000000021 /* PrivacyOfflineUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1022,6 +1035,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				D529A76326391F93009D118A /* Base */,
+				E10000000000000000000003 /* en */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";

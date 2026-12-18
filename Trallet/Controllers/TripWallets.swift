@@ -36,7 +36,10 @@ class TripWallets: UITableViewController {
     }
 
     private var filter = WalletFilter.active
-    private let filterControl = UISegmentedControl(items: ["Active", "Archived"])
+    private let filterControl = UISegmentedControl(items: [
+        NSLocalizedString("Active", comment: "Active wallets filter segment"),
+        NSLocalizedString("Archived", comment: "Archived wallets filter segment")
+    ])
 
     private var currentWallets: [Wallet] {
         filter == .archived ? cdHelper.archivedWallets : cdHelper.activeWallets
@@ -48,6 +51,7 @@ class TripWallets: UITableViewController {
         self.navigationItem.leftBarButtonItem = self.editButtonItem
         navigationItem.rightBarButtonItem?.accessibilityIdentifier = "AddWalletButton"
         tableView.accessibilityIdentifier = "WalletList"
+        tableView.accessibilityLabel = NSLocalizedString("Wallets", comment: "Accessibility label for the wallet list")
         configureFilterControl()
     }
 
@@ -95,9 +99,9 @@ class TripWallets: UITableViewController {
         switch currentWallets.count {
         case 0:
             if filter == .archived {
-                tableView.setEmptyView(title: "No archived wallets", message: "Archive a wallet to keep its history without adding new transactions.")
+                tableView.setEmptyView(title: NSLocalizedString("No archived wallets", comment: "Empty archived wallets title"), message: NSLocalizedString("Archive a wallet to keep its history without adding new transactions.", comment: "Empty archived wallets message"))
             } else {
-                tableView.setEmptyView(title: "Traveling really soon", message: "Create a wallet to track your travel spending by tapping the + button.")
+                tableView.setEmptyView(title: NSLocalizedString("Traveling really soon", comment: "Empty wallet list title"), message: NSLocalizedString("Create a wallet to track your travel spending by tapping the + button.", comment: "Empty wallet list message"))
             }
         default:
             tableView.restore()
@@ -133,7 +137,9 @@ class TripWallets: UITableViewController {
         let wallet = currentWallets[indexPath.row]
         let isArchived = wallet.archivedAt != nil
 
-        let archive = UIContextualAction(style: .normal, title: isArchived ? "Restore" : "Archive") { [weak self] _, _, completion in
+        let archive = UIContextualAction(style: .normal, title: isArchived
+            ? NSLocalizedString("Restore", comment: "Restore archived wallet action")
+            : NSLocalizedString("Archive", comment: "Archive wallet action")) { [weak self] _, _, completion in
             guard let self = self else {
                 completion(false)
                 return
@@ -146,13 +152,15 @@ class TripWallets: UITableViewController {
                 completion(true)
             } else {
                 completion(false)
-                self.presentLifecycleFailure(title: archiving ? "Unable to archive wallet" : "Unable to restore wallet")
+                self.presentLifecycleFailure(title: archiving
+                    ? NSLocalizedString("Unable to archive wallet", comment: "Archive wallet failure title")
+                    : NSLocalizedString("Unable to restore wallet", comment: "Restore wallet failure title"))
             }
         }
         archive.image = UIImage(systemName: isArchived ? "arrow.uturn.backward.circle" : "archivebox")
         archive.backgroundColor = isArchived ? AppColors.successTextUIColor : AppColors.actionFillUIColor
 
-        let delete = UIContextualAction(style: .destructive, title: "Delete") { [weak self] _, _, completion in
+        let delete = UIContextualAction(style: .destructive, title: NSLocalizedString("Delete", comment: "Delete wallet action")) { [weak self] _, _, completion in
             // Complete the swipe before presenting the confirmation alert.
             completion(true)
             guard let self = self else { return }
@@ -178,17 +186,17 @@ class TripWallets: UITableViewController {
 
     private func confirmDelete(_ wallet: Wallet) {
         let alert = UIAlertController(
-            title: "Delete Wallet?",
-            message: "This permanently deletes the wallet, all of its transactions and its receipts. Archive instead to keep them.",
+            title: NSLocalizedString("Delete Wallet?", comment: "Delete wallet confirmation title"),
+            message: NSLocalizedString("This permanently deletes the wallet, all of its transactions and its receipts. Archive instead to keep them.", comment: "Delete wallet confirmation message"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Delete", comment: "Delete wallet action"), style: .destructive) { [weak self] _ in
             guard let self = self else { return }
             if self.cdHelper.deleteWallet(wallet) {
                 self.tableView.reloadData()
             } else {
-                self.presentLifecycleFailure(title: "Unable to delete wallet")
+                self.presentLifecycleFailure(title: NSLocalizedString("Unable to delete wallet", comment: "Delete wallet failure title"))
             }
         })
         present(alert, animated: true)
@@ -197,10 +205,10 @@ class TripWallets: UITableViewController {
     private func presentLifecycleFailure(title: String) {
         let failure = UIAlertController(
             title: title,
-            message: "Nothing was changed. Please try again.",
+            message: NSLocalizedString("Nothing was changed. Please try again.", comment: "Wallet mutation failure message"),
             preferredStyle: .alert
         )
-        failure.addAction(UIAlertAction(title: "Okay", style: .default))
+        failure.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
         present(failure, animated: true)
     }
 

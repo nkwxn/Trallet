@@ -13,7 +13,7 @@ class TransactionNotesCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
+        txtNotes.accessibilityLabel = NSLocalizedString("Notes", comment: "Transaction notes field accessibility label")
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

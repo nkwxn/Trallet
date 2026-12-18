@@ -1,0 +1,58 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trallet"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trallet"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trallet uses the camera only when you add a photo to a transaction. You can keep recording expenses without it."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trallet menggunakan kamera hanya saat Anda menambahkan foto ke transaksi. Anda tetap dapat mencatat pengeluaran tanpa kamera."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trallet uses your location only when you tag a transaction with a place, to find and suggest nearby locations. Location is optional."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Trallet menggunakan lokasi Anda hanya saat Anda menandai transaksi dengan suatu tempat, untuk menemukan dan menyarankan lokasi terdekat. Lokasi bersifat opsional."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

@@ -42,8 +42,8 @@ class AttachmentCell: UITableViewCell {
     }
 
     @IBAction func btnAddPressed(_ sender: UIButton) {
-        let actionSheet = UIAlertController(title: "Add images from", message: nil, preferredStyle: .actionSheet)
-        actionSheet.addAction(UIAlertAction(title: "Gallery", style: .default) { action in
+        let actionSheet = UIAlertController(title: NSLocalizedString("Add images from", comment: "Receipt source sheet title"), message: nil, preferredStyle: .actionSheet)
+        actionSheet.addAction(UIAlertAction(title: NSLocalizedString("Gallery", comment: "Photo library receipt source"), style: .default) { action in
             // PHPicker: no photo-library permission prompt is required.
             var configuration = PHPickerConfiguration(photoLibrary: .shared())
             configuration.filter = .images
@@ -52,12 +52,12 @@ class AttachmentCell: UITableViewCell {
             picker.delegate = self
             self.relatedView?.present(picker, animated: true, completion: nil)
         })
-        actionSheet.addAction(UIAlertAction(title: "Camera", style: .default) { action in
+        actionSheet.addAction(UIAlertAction(title: NSLocalizedString("Camera", comment: "Camera receipt source"), style: .default) { action in
             // Open the camera
             self.imagePicker.sourceType = .camera
             self.relatedView?.present(self.imagePicker, animated: true, completion: nil)
         })
-        actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        actionSheet.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
         if let popover = actionSheet.popoverPresentationController {
             popover.sourceView = sender
             popover.sourceRect = sender.bounds
@@ -106,11 +106,11 @@ extension AttachmentCell: PHPickerViewControllerDelegate {
 
     private func reportAttachmentLimit() {
         let alert = UIAlertController(
-            title: "Attachment Limit",
-            message: "You can add up to \(CoreDataLedgerRepository.maximumAttachmentsPerTransaction) receipts per transaction.",
+            title: NSLocalizedString("Attachment Limit", comment: "Receipt limit alert title"),
+            message: String(format: NSLocalizedString("You can add up to %ld receipts per transaction.", comment: "Receipt limit alert message"), CoreDataLedgerRepository.maximumAttachmentsPerTransaction),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Okay", style: .default))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
         relatedView?.present(alert, animated: true)
     }
 }
@@ -138,7 +138,7 @@ extension AttachmentCell: UICollectionViewDelegate, UICollectionViewDataSource, 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         // The empty state
         if imgArray?.count == 0 {
-            collectionView.setEmptyView(text: "No Images Chosen")
+            collectionView.setEmptyView(text: NSLocalizedString("No Images Chosen", comment: "Empty receipt picker state"))
         } else {
             collectionView.restore()
         }
@@ -155,12 +155,12 @@ extension AttachmentCell: UICollectionViewDelegate, UICollectionViewDataSource, 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         
         // Show an alert reminding if sure to delete
-        let actionDelete = UIAlertController(title: "Remove Attachment", message: "Are you sure you want to remove this picture?", preferredStyle: .alert)
-        actionDelete.addAction(UIAlertAction(title: "Remove", style: .destructive) { alertRemove in
+        let actionDelete = UIAlertController(title: NSLocalizedString("Remove Attachment", comment: "Remove receipt confirmation title"), message: NSLocalizedString("Are you sure you want to remove this picture?", comment: "Remove receipt confirmation message"), preferredStyle: .alert)
+        actionDelete.addAction(UIAlertAction(title: NSLocalizedString("Remove", comment: "Remove receipt action"), style: .destructive) { alertRemove in
             self.imgArray?.remove(at: indexPath.row)
             self.imgCollectionView.reloadData()
         })
-        actionDelete.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        actionDelete.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
         self.relatedView?.present(actionDelete, animated: true)
     }
 }

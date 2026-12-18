@@ -32,8 +32,8 @@ struct BudgetProgressCard: View {
             }
 
             VStack(alignment: .leading, spacing: AppSpacing.extraSmall) {
-                amountRow(title: "Budget", money: progress.budget)
-                amountRow(title: "Spent", money: progress.totalTripSpend)
+                amountRow(title: NSLocalizedString("Budget", comment: "Budget card budget row"), money: progress.budget)
+                amountRow(title: NSLocalizedString("Spent", comment: "Budget card spent row"), money: progress.totalTripSpend)
             }
 
             ProgressView(value: progress.visualProgress, total: 1)
@@ -97,12 +97,12 @@ struct BudgetProgressCard: View {
     private var statusText: String {
         switch progress.status {
         case .onTrack:
-            return "\(progress.percentText()) used · \(formatter.string(from: progress.budgetRemaining)) left"
+            return String(format: NSLocalizedString("%@ used · %@ left", comment: "Budget status: remaining"), progress.percentText(), formatter.string(from: progress.budgetRemaining))
         case .fullyConsumed:
-            return "Budget reached · \(progress.percentText()) used"
+            return String(format: NSLocalizedString("Budget reached · %@ used", comment: "Budget status: fully consumed"), progress.percentText())
         case .exceeded:
             let over = progress.overBudgetAmount.map { formatter.string(from: $0) } ?? ""
-            return "\(progress.percentText()) used · \(over) over budget"
+            return String(format: NSLocalizedString("%@ used · %@ over budget", comment: "Budget status: exceeded"), progress.percentText(), over)
         }
     }
 
@@ -114,11 +114,11 @@ struct BudgetProgressCard: View {
         switch progress.status {
         case .exceeded:
             let over = progress.overBudgetAmount.map { formatter.accessibilityString(from: $0) } ?? ""
-            summary = "Trip budget, \(budget). Spent \(spent). \(percent) used. \(over) over budget."
+            summary = String(format: NSLocalizedString("Trip budget, %@. Spent %@. %@ used. %@ over budget.", comment: "Budget accessibility summary: exceeded"), budget, spent, percent, over)
         case .onTrack, .fullyConsumed:
-            summary = "Trip budget, \(budget). Spent \(spent). \(percent) used. \(formatter.accessibilityString(from: progress.budgetRemaining)) remaining."
+            summary = String(format: NSLocalizedString("Trip budget, %@. Spent %@. %@ used. %@ remaining.", comment: "Budget accessibility summary: remaining"), budget, spent, percent, formatter.accessibilityString(from: progress.budgetRemaining))
         }
-        return isArchived ? summary + " Read-only." : summary
+        return isArchived ? summary + NSLocalizedString(" Read-only.", comment: "Budget accessibility summary: archived suffix") : summary
     }
 }
 

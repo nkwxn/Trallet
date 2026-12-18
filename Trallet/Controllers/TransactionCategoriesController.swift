@@ -10,6 +10,16 @@ import UIKit
 enum TransactionType: String {
     case income = "Income"
     case expense = "Expense"
+
+    /// Localized section header; `rawValue` remains the persisted identifier.
+    var displayName: String {
+        switch self {
+        case .income:
+            return NSLocalizedString("Income", comment: "Income transaction section")
+        case .expense:
+            return NSLocalizedString("Expense", comment: "Expense transaction section")
+        }
+    }
 }
 
 class TransactionCategoriesController: UITableViewController {
@@ -51,7 +61,7 @@ class TransactionCategoriesController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        return arrHeader[section].rawValue
+        return arrHeader[section].displayName
     }
     
     override func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
@@ -67,27 +77,27 @@ class TransactionCategoriesController: UITableViewController {
         tableView.cellForRow(at: indexPath)?.isSelected = false
         
         if arrCategories[indexPath.section][indexPath.row] == "Others" {
-            let alert = UIAlertController(title: "Enter Category", message: "If you have chosen other expense category, please kindly fill the customized category name below:", preferredStyle: .alert)
+            let alert = UIAlertController(title: NSLocalizedString("Enter Category", comment: "Custom category alert title"), message: NSLocalizedString("If you have chosen other expense category, please kindly fill the customized category name below:", comment: "Custom category alert message"), preferredStyle: .alert)
             alert.addTextField { txtField in
-                txtField.placeholder = "Other category"
+                txtField.placeholder = NSLocalizedString("Other category", comment: "Custom category name placeholder")
                 txtField.keyboardType = .default
             }
-            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-            alert.addAction(UIAlertAction(title: "Done", style: .default) { _ in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Done", comment: "Confirm action"), style: .default) { _ in
                 // Push to back
                 guard var tfContent = alert.textFields![0].text else { return }
                 if tfContent.isEmpty {
                     tfContent = "Others"
                 }
                 
-                self.categoryTableViewCell.detailTextLabel?.text = "\(self.arrHeader[indexPath.section].rawValue): \(tfContent)"
+                self.categoryTableViewCell.detailTextLabel?.text = "\(self.arrHeader[indexPath.section].displayName): \(tfContent)"
                 
                 self.newTransaction.unwindFromCategory(for: self.arrHeader[indexPath.section], catName: tfContent)
                 self.navigationController?.popViewController(animated: true)
             })
             self.present(alert, animated: true)
         } else {
-            categoryTableViewCell.detailTextLabel?.text = "\(arrHeader[indexPath.section].rawValue): \(arrCategories[indexPath.section][indexPath.row])"
+            categoryTableViewCell.detailTextLabel?.text = "\(arrHeader[indexPath.section].displayName): \(arrCategories[indexPath.section][indexPath.row])"
             newTransaction.unwindFromCategory(for: arrHeader[indexPath.section], catName: arrCategories[indexPath.section][indexPath.row])
             navigationController?.popViewController(animated: true)
         }

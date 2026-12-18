@@ -43,7 +43,7 @@ enum AppTypography {
     static let amount = Font.title2.weight(.semibold).monospacedDigit()
     static let sectionHeading = Font.title3.weight(.semibold)
     static let rowTitle = Font.body
-    static let rowButton = Font.body.weight(.semibold)
+    static let rowButton = Font.headline
     static let supportingValue = Font.subheadline
     static let metadata = Font.footnote
     static let caption = Font.caption

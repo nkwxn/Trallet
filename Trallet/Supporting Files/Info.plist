@@ -24,8 +24,6 @@
 	<string>Trallet uses the camera only when you add a photo to a transaction. You can keep recording expenses without it.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Trallet uses your location only when you tag a transaction with a place, to find and suggest nearby locations. Location is optional.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Access to a photo library is needed to pick images for your transaction attachment</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

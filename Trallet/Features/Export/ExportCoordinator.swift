@@ -27,14 +27,14 @@ final class ExportCoordinator {
         sourceItem: UIBarButtonItem?
     ) {
         guard !isExporting, presenter.presentedViewController == nil else { return }
-        let message = "Creates a CSV file for \(wallet.name) with every transaction, including opening balance and top-ups: dates, types, categories, payment methods, amounts, notes, and stored exchange-rate details. Receipt images, locations, coordinates, and other wallets are not included."
+        let message = String(format: NSLocalizedString("Creates a CSV file for %@ with every transaction, including opening balance and top-ups: dates, types, categories, payment methods, amounts, notes, and stored exchange-rate details. Receipt images, locations, coordinates, and other wallets are not included.", comment: "CSV export confirmation message"), wallet.name)
         let alert = UIAlertController(
-            title: "Export CSV?",
+            title: NSLocalizedString("Export CSV?", comment: "CSV export confirmation title"),
             message: message,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Export CSV", style: .default) { [weak self, weak presenter] _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Export CSV", comment: "Confirm CSV export action"), style: .default) { [weak self, weak presenter] _ in
             guard let self = self, let presenter = presenter else { return }
             let start = {
                 self.beginExport(
@@ -163,26 +163,26 @@ final class ExportCoordinator {
         let message: String
         switch error as? ExportError {
         case .walletUnavailable:
-            message = "This wallet is no longer available."
+            message = NSLocalizedString("This wallet is no longer available.", comment: "Export failure: wallet unavailable")
         case .invalidStoredRate:
-            message = "Stored exchange-rate data for this wallet needs attention. Nothing was exported."
+            message = NSLocalizedString("Stored exchange-rate data for this wallet needs attention. Nothing was exported.", comment: "Export failure: invalid stored rate")
         case .conversionOverflow:
-            message = "An amount is too large to convert safely. Nothing was exported."
+            message = NSLocalizedString("An amount is too large to convert safely. Nothing was exported.", comment: "Export failure: conversion overflow")
         case .repositoryFailure:
-            message = "The wallet couldn't be read. Nothing was changed. Please try again."
+            message = NSLocalizedString("The wallet couldn't be read. Nothing was changed. Please try again.", comment: "Export failure: repository")
         case .alreadyInProgress:
-            message = "An export is already in progress."
+            message = NSLocalizedString("An export is already in progress.", comment: "Export failure: already in progress")
         case .fileCreationFailed:
-            message = "A temporary export file couldn't be created. Nothing was changed. Please try again."
+            message = NSLocalizedString("A temporary export file couldn't be created. Nothing was changed. Please try again.", comment: "Export failure: file creation")
         case .encodingFailed, .none:
-            message = "The CSV couldn't be created. Your transactions are unchanged. Please try again."
+            message = NSLocalizedString("The CSV couldn't be created. Your transactions are unchanged. Please try again.", comment: "Export failure: encoding")
         }
         let alert = UIAlertController(
-            title: "Couldn't export wallet",
+            title: NSLocalizedString("Couldn't export wallet", comment: "Export failure alert title"),
             message: message,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: "Dismiss alert"), style: .default))
         alert.view.accessibilityIdentifier = "ExportFailureAlert"
         presenter.present(alert, animated: true)
     }

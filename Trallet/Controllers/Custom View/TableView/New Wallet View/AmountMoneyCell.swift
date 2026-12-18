@@ -14,9 +14,9 @@ class AmountMoneyCell: UITableViewCell {
         didSet {
             switch enumWallet {
             case .cash:
-                title.text = "Amount of Cash"
+                title.text = NSLocalizedString("Amount of Cash", comment: "New cash wallet opening amount label")
             case .cc:
-                title.text = "Credit Card Limit"
+                title.text = NSLocalizedString("Credit Card Limit", comment: "New card wallet limit label")
             default:
                 AppLog.ui.error("Unhandled money cell type")
             }

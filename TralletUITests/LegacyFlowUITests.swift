@@ -155,6 +155,11 @@ final class LegacyFlowUITests: XCTestCase {
 
         let limitField = app.textFields["WalletCCLimitField"].firstMatch
         XCTAssertTrue(limitField.waitForExistence(timeout: 5))
+        if app.keyboards.firstMatch.exists {
+            // The credit-card limit row can sit under the keyboard after the
+            // switch reveals it; scroll it into the visible area first.
+            app.swipeUp()
+        }
         limitField.tap()
         limitField.typeText("1000")
         app.textFields["WalletCCCurrencyField"].tap()
@@ -219,7 +224,14 @@ final class LegacyFlowUITests: XCTestCase {
 
         startTransaction()
         openCategoryPicker()
-        app.tables.staticTexts["Others"].firstMatch.tap()
+        let others = app.tables.staticTexts["Others"].firstMatch
+        XCTAssertTrue(others.waitForExistence(timeout: 5))
+        var scrolls = 0
+        while !others.isHittable && scrolls < 4 {
+            app.swipeUp()
+            scrolls += 1
+        }
+        others.tap()
 
         let alert = app.alerts["Enter Category"]
         XCTAssertTrue(alert.waitForExistence(timeout: 5))

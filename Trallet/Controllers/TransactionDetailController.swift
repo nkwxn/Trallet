@@ -123,7 +123,8 @@ class TransactionDetailController: UIViewController {
         }
         
         // Set payment method image and text
-        txtPaymentMethod.text = cdTransaction.transPaymentMethod ?? ""
+        txtPaymentMethod.text = cdTransaction.transPaymentMethod.map(PaymentMethod.localizedDisplayName(forPersisted:)) ?? ""
+        txtPaymentMethod.textColor = AppColors.primaryTextUIColor
         switch cdTransaction.transPaymentMethod {
         case "Cash":
             thumbPaymentMethod.image = UIImage(systemName: "dollarsign.circle.fill")
@@ -148,7 +149,7 @@ class TransactionDetailController: UIViewController {
     private func configureDeleteAction() {
         // The protected opening balance entry can never be deleted.
         guard cdTransaction.transCategory != CoreDataHelper.openingBalanceCategory else { return }
-        let deleteItem = UIBarButtonItem(title: "Delete", style: .plain, target: self, action: #selector(deleteTapped))
+        let deleteItem = UIBarButtonItem(title: NSLocalizedString("Delete", comment: "Delete transaction action"), style: .plain, target: self, action: #selector(deleteTapped))
         deleteItem.tintColor = .systemRed
         deleteItem.accessibilityIdentifier = "DeleteTransactionButton"
         toolbarItems = [
@@ -161,20 +162,20 @@ class TransactionDetailController: UIViewController {
 
     @objc private func deleteTapped() {
         let alert = UIAlertController(
-            title: "Delete Transaction?",
-            message: "This permanently removes the transaction from the wallet.",
+            title: NSLocalizedString("Delete Transaction?", comment: "Delete transaction confirmation title"),
+            message: NSLocalizedString("This permanently removes the transaction from the wallet.", comment: "Delete transaction confirmation message"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Delete", comment: "Delete transaction action"), style: .destructive) { [weak self] _ in
             guard let self = self else { return }
             guard self.coreDataHlp.deleteTransaction(self.cdTransaction) else {
                 let failure = UIAlertController(
-                    title: "Unable to delete transaction",
-                    message: "Nothing was removed. Please try again.",
+                    title: NSLocalizedString("Unable to delete transaction", comment: "Delete transaction failure title"),
+                    message: NSLocalizedString("Nothing was removed. Please try again.", comment: "Delete transaction failure message"),
                     preferredStyle: .alert
                 )
-                failure.addAction(UIAlertAction(title: "Okay", style: .default))
+                failure.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
                 self.present(failure, animated: true)
                 return
             }
@@ -223,7 +224,7 @@ extension TransactionDetailController: UICollectionViewDelegate, UICollectionVie
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         if arrImages.count == 0 {
-            collectionView.setEmptyView(text: "No Attachments")
+            collectionView.setEmptyView(text: NSLocalizedString("No Attachments", comment: "Empty receipt state"))
         } else {
             collectionView.restore()
         }

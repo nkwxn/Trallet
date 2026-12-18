@@ -15,7 +15,9 @@ class WalletCell: UITableViewCell {
             circleThumbnailLabel.text = cdWallet.walletThumb
 
             let isArchived = cdWallet.archivedAt != nil
-            walletName.text = isArchived ? "\(cdWallet.walletName ?? "") (Archived)" : cdWallet.walletName
+            walletName.text = isArchived
+                ? String(format: NSLocalizedString("%@ (Archived)", comment: "Wallet name with archived suffix"), cdWallet.walletName ?? "")
+                : cdWallet.walletName
             walletName.textColor = isArchived ? AppColors.secondaryTextUIColor : AppColors.primaryTextUIColor
             AppTypography.apply(walletName, style: .body, weight: .semibold)
 
@@ -31,8 +33,8 @@ class WalletCell: UITableViewCell {
             AppTypography.apply(walletBalance, style: .title3, weight: .semibold, monospacedDigits: true)
 
             circleThumbnailLabel.accessibilityLabel = isArchived
-                ? "Archived wallet thumbnail"
-                : "Wallet thumbnail"
+                ? NSLocalizedString("Archived wallet thumbnail", comment: "Accessibility label for archived wallet icon")
+                : NSLocalizedString("Wallet thumbnail", comment: "Accessibility label for wallet icon")
         }
     }
 
@@ -51,6 +53,15 @@ class WalletCell: UITableViewCell {
         super.awakeFromNib()
         cardBackground.layer.cornerRadius = AppRadius.card
         cardBackground.layer.masksToBounds = true
+        AppTypography.apply(walletName, style: .body, weight: .semibold)
+        AppTypography.apply(walletBalance, style: .title3, weight: .semibold, monospacedDigits: true)
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        walletName.text = nil
+        walletBalance.text = nil
+        circleThumbnailLabel.text = nil
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

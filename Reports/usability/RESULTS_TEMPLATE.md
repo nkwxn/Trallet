@@ -1,6 +1,9 @@
 # Formative Usability Study — Anonymized Results Template
 
 Status: **NOT COLLECTED** — no participant sessions have been conducted yet.
+Record raw anonymized rows in `SESSION_LOG.csv` and run
+`python3 Scripts/usability_summary.py Reports/usability/SESSION_LOG.csv` to
+produce the completion rates (with denominators) and medians below.
 Do not fill in numbers or quotes without real sessions and consent. Delete
 placeholders only as actual anonymized data is entered.
 

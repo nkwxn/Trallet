@@ -10,6 +10,16 @@ import UIKit
 enum WalletStatusType: String {
     case cash = "Cash"
     case cc = "Credit Card"
+
+    /// Localized display name. `rawValue` stays the persisted legacy identifier.
+    var displayName: String {
+        switch self {
+        case .cash:
+            return NSLocalizedString("Cash", comment: "Wallet type: cash")
+        case .cc:
+            return NSLocalizedString("Credit Card", comment: "Wallet type: credit card")
+        }
+    }
 }
 
 class WalletStatusCell: UITableViewCell {
@@ -24,14 +34,14 @@ class WalletStatusCell: UITableViewCell {
     // Wallet status type
     var enumWalletStat: WalletStatusType! {
         didSet {
-            walletType.text = enumWalletStat.rawValue
+            walletType.text = enumWalletStat.displayName
             switch enumWalletStat {
             case .cash:
-                balanceOrExpenseCC.text = "Balance"
-                exchangeCCTitleLabel.text = "Amount of cash exchanged"
+                balanceOrExpenseCC.text = NSLocalizedString("Balance", comment: "Cash wallet balance label")
+                exchangeCCTitleLabel.text = NSLocalizedString("Amount of cash exchanged", comment: "Converted home-currency amount label")
             case .cc:
-                balanceOrExpenseCC.text = "Total Expense"
-                exchangeCCTitleLabel.text = "Transaction Limit"
+                balanceOrExpenseCC.text = NSLocalizedString("Total Expense", comment: "Credit-card total expense label")
+                exchangeCCTitleLabel.text = NSLocalizedString("Transaction Limit", comment: "Credit-card transaction limit label")
                 totalHeight.constant = 0
             default:
                 AppLog.ui.error("Unhandled wallet status type")
@@ -66,9 +76,9 @@ class WalletStatusCell: UITableViewCell {
                 // information only; remaining limits are never calculated.
                 if let ccCurrency = cdWallet.walletCreditCardCurrency,
                    ccCurrency != cdWallet.walletBaseCurrency {
-                    exchangeCCTitleLabel.text = "Transaction Limit (reference)"
+                    exchangeCCTitleLabel.text = NSLocalizedString("Transaction Limit (reference)", comment: "Credit-card limit in another currency")
                 } else {
-                    exchangeCCTitleLabel.text = "Transaction Limit"
+                    exchangeCCTitleLabel.text = NSLocalizedString("Transaction Limit", comment: "Credit-card transaction limit label")
                 }
                 
                 if let ccCurrency = cdWallet.walletCreditCardCurrency {

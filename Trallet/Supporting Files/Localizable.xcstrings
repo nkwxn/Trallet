@@ -1,2864 +1,3943 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "1 expense" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 expense"
+  "sourceLanguage": "en",
+  "strings": {
+    " Read-only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " Read-only."
           }
+        }
+      }
+    },
+    "%@ (Archived)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (Archived)"
+          }
+        }
+      }
+    },
+    "%@ amounts cannot include decimal places.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ amounts cannot include decimal places."
+          }
+        }
+      }
+    },
+    "%@ used · %@ left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ used · %@ left"
+          }
+        }
+      }
+    },
+    "%@ used · %@ over budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ used · %@ over budget"
+          }
+        }
+      }
+    },
+    "%ld of %ld expenses converted using stored exchange rates.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld of %ld expenses converted using stored exchange rates."
+          }
+        }
+      }
+    },
+    "%ld of %ld expenses converted using stored exchange rates. This is not the full trip total.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld of %ld expenses converted using stored exchange rates. This is not the full trip total."
+          }
+        }
+      }
+    },
+    "1 expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 expense"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "1 pengeluaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "1 pengeluaran"
           }
         }
       }
     },
-    "1 expense has" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 expense has"
+    "1 expense has": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 expense has"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "1 pengeluaran memiliki"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "1 pengeluaran memiliki"
           }
         }
       }
     },
-    "A CSV export includes the selected wallet's full transaction history, amounts, categories, payment methods, notes, and any stored exchange-rate details. Receipt images, locations, and coordinates are not included. Anything you export or share is a copy outside Trallet; resetting Trallet does not delete those copies." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A CSV export includes the selected wallet's full transaction history, amounts, categories, payment methods, notes, and any stored exchange-rate details. Receipt images, locations, and coordinates are not included. Anything you export or share is a copy outside Trallet; resetting Trallet does not delete those copies."
+    "A CSV export includes the selected wallet's full transaction history, amounts, categories, payment methods, notes, and any stored exchange-rate details. Receipt images, locations, and coordinates are not included. Anything you export or share is a copy outside Trallet; resetting Trallet does not delete those copies.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A CSV export includes the selected wallet's full transaction history, amounts, categories, payment methods, notes, and any stored exchange-rate details. Receipt images, locations, and coordinates are not included. Anything you export or share is a copy outside Trallet; resetting Trallet does not delete those copies."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Ekspor CSV mencakup seluruh riwayat transaksi, jumlah, kategori, metode pembayaran, catatan, dan detail nilai tukar yang tersimpan dari dompet yang dipilih. Gambar struk, lokasi, dan koordinat tidak disertakan. Apa pun yang Anda ekspor atau bagikan adalah salinan di luar Trallet; mengatur ulang Trallet tidak menghapus salinan tersebut."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Ekspor CSV mencakup seluruh riwayat transaksi, jumlah, kategori, metode pembayaran, catatan, dan detail nilai tukar yang tersimpan dari dompet yang dipilih. Gambar struk, lokasi, dan koordinat tidak disertakan. Apa pun yang Anda ekspor atau bagikan adalah salinan di luar Trallet; mengatur ulang Trallet tidak menghapus salinan tersebut."
           }
         }
       }
     },
-    "A temporary export file couldn't be created. Nothing was changed. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A temporary export file couldn't be created. Nothing was changed. Please try again."
+    "A temporary export file couldn't be created. Nothing was changed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A temporary export file couldn't be created. Nothing was changed. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat membuat file ekspor sementara. Tidak ada yang diubah. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat membuat file ekspor sementara. Tidak ada yang diubah. Silakan coba lagi."
           }
         }
       }
     },
-    "About" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About"
+    "About": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tentang"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tentang"
           }
         }
       }
     },
-    "About Trallet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About Trallet"
+    "About Trallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Trallet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tentang Trallet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tentang Trallet"
+          }
+        }
+      }
+    },
+    "Accounting currency: %@": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Mata uang pembukuan: %@"
           }
         }
       }
     },
-    "Accounting currency: %@" : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Mata uang pembukuan: %@"
+    "Active": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
           }
         }
       }
     },
-    "Add an expense to see spending by category, day, and payment method." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add an expense to see spending by category, day, and payment method."
+    "Add Transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Transaction"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tambahkan pengeluaran untuk melihat belanja per kategori, hari, dan metode pembayaran."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tambahkan Transaksi"
           }
         }
       }
     },
-    "Add Transaction" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Transaction"
+    "Add an expense to see spending by category, day, and payment method.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an expense to see spending by category, day, and payment method."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tambahkan Transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tambahkan pengeluaran untuk melihat belanja per kategori, hari, dan metode pembayaran."
+          }
+        }
+      }
+    },
+    "Add images from": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add images from"
           }
         }
       }
     },
-    "Add your name" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add your name"
+    "Add your name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your name"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tambahkan nama Anda"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tambahkan nama Anda"
+          }
+        }
+      }
+    },
+    "Always use the dark appearance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always use the dark appearance."
+          }
+        }
+      }
+    },
+    "Always use the light appearance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always use the light appearance."
+          }
+        }
+      }
+    },
+    "Amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        }
+      }
+    },
+    "Amount in %@": {
+      "comment": "Transaction amount field accessibility label"
+    },
+    "Amount of Cash": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount of Cash"
+          }
+        }
+      }
+    },
+    "Amount of cash exchanged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount of cash exchanged"
           }
         }
       }
     },
-    "An amount is too large to convert safely. Nothing was exported." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "An amount is too large to convert safely. Nothing was exported."
+    "An amount is too large to convert safely. Nothing was exported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An amount is too large to convert safely. Nothing was exported."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Jumlah terlalu besar untuk dikonversi dengan aman. Tidak ada yang diekspor."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Jumlah terlalu besar untuk dikonversi dengan aman. Tidak ada yang diekspor."
           }
         }
       }
     },
-    "An export is already in progress." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "An export is already in progress."
+    "An export is already in progress.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An export is already in progress."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Ekspor sedang berlangsung."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Ekspor sedang berlangsung."
           }
         }
       }
     },
-    "Appearance" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearance"
+    "Appearance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tampilan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tampilan"
           }
         }
       }
     },
-    "Appearance changes immediately across Trallet. The Home Screen icon and the system launch screen follow your device settings." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearance changes immediately across Trallet. The Home Screen icon and the system launch screen follow your device settings."
+    "Appearance changes immediately across Trallet. The Home Screen icon and the system launch screen follow your device settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance changes immediately across Trallet. The Home Screen icon and the system launch screen follow your device settings."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tampilan langsung berubah di seluruh Trallet. Ikon Layar Utama dan layar peluncuran sistem mengikuti pengaturan perangkat Anda."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tampilan langsung berubah di seluruh Trallet. Ikon Layar Utama dan layar peluncuran sistem mengikuti pengaturan perangkat Anda."
           }
         }
       }
     },
-    "Apply" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apply"
+    "Apply": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Terapkan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Terapkan"
+          }
+        }
+      }
+    },
+    "Archive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive"
           }
         }
       }
     },
-    "Archive Wallet?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Archive Wallet?"
+    "Archive Wallet?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive Wallet?"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Arsipkan Dompet?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Arsipkan Dompet?"
           }
         }
       }
     },
-    "Archived" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Archived"
+    "Archive a wallet to keep its history without adding new transactions.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive a wallet to keep its history without adding new transactions."
           }
+        }
+      }
+    },
+    "Archive wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive wallet"
+          }
+        }
+      }
+    },
+    "Archived": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archived"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Diarsipkan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Diarsipkan"
+          }
+        }
+      }
+    },
+    "Archived wallet thumbnail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archived wallet thumbnail"
           }
         }
       }
     },
-    "Archived wallets are read-only." : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet yang diarsipkan hanya dapat dibaca."
+    "Archived wallets are read-only.": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet yang diarsipkan hanya dapat dibaca."
           }
         }
       }
     },
-    "Budget Amount" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Budget Amount"
+    "Are you sure you want to remove this picture?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to remove this picture?"
           }
+        }
+      }
+    },
+    "Attachment Limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attachment Limit"
+          }
+        }
+      }
+    },
+    "Balance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance"
+          }
+        }
+      }
+    },
+    "Budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget"
+          }
+        }
+      }
+    },
+    "Budget Amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget Amount"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Jumlah Anggaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Jumlah Anggaran"
           }
         }
       }
     },
-    "Budget amount in %@" : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Jumlah anggaran dalam %@"
+    "Budget amount in %@": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Jumlah anggaran dalam %@"
           }
         }
       }
     },
-    "Budget must be greater than zero." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Budget must be greater than zero."
+    "Budget must be greater than zero.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget must be greater than zero."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Anggaran harus lebih besar dari nol."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Anggaran harus lebih besar dari nol."
+          }
+        }
+      }
+    },
+    "Budget reached · %@ used": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget reached · %@ used"
           }
         }
       }
     },
-    "Build" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Build"
+    "Build": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Build"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Build"
+          }
+        }
+      }
+    },
+    "Camera": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
           }
         }
       }
     },
-    "Camera access is needed to add a receipt photo." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Camera access is needed to add a receipt photo."
+    "Camera access is needed to add a receipt photo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera access is needed to add a receipt photo."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Akses kamera diperlukan untuk menambahkan foto struk."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Akses kamera diperlukan untuk menambahkan foto struk."
           }
         }
       }
     },
-    "Cancel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Batalkan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Batalkan"
           }
         }
       }
     },
-    "Card" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Card"
+    "Card": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Kartu"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Kartu"
           }
         }
       }
     },
-    "Cash" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cash"
+    "Cash": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tunai"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tunai"
+          }
+        }
+      }
+    },
+    "Cash (top-up)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash (top-up)"
+          }
+        }
+      }
+    },
+    "Cash exchanged on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash exchanged on"
           }
         }
       }
     },
-    "Categories" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categories"
+    "Categories": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Categories"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Kategori"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Kategori"
           }
         }
       }
     },
-    "Category" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Category"
+    "Category": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Kategori"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Kategori"
+          }
+        }
+      }
+    },
+    "Choose Payment Method": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Payment Method"
+          }
+        }
+      }
+    },
+    "Choose on Map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose on Map"
+          }
+        }
+      }
+    },
+    "Clear Location": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Location"
           }
         }
       }
     },
-    "Converted subtotal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Converted subtotal"
+    "Converted subtotal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Converted subtotal"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Subtotal yang dikonversi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Subtotal yang dikonversi"
           }
         }
       }
     },
-    "Core expense tracking works offline. Searching for a place uses Apple's Maps service, which needs a network connection; you can always type a place name instead." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Core expense tracking works offline. Searching for a place uses Apple's Maps service, which needs a network connection; you can always type a place name instead."
+    "Core expense tracking works offline. Searching for a place uses Apple's Maps service, which needs a network connection; you can always type a place name instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core expense tracking works offline. Searching for a place uses Apple's Maps service, which needs a network connection; you can always type a place name instead."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Pelacakan pengeluaran inti berfungsi tanpa koneksi internet. Pencarian tempat menggunakan layanan Peta Apple, yang memerlukan koneksi jaringan; Anda selalu dapat mengetik nama tempat sebagai gantinya."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Pelacakan pengeluaran inti berfungsi tanpa koneksi internet. Pencarian tempat menggunakan layanan Peta Apple, yang memerlukan koneksi jaringan; Anda selalu dapat mengetik nama tempat sebagai gantinya."
           }
         }
       }
     },
-    "Couldn't export wallet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't export wallet"
+    "Couldn't export wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't export wallet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat mengekspor dompet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat mengekspor dompet"
           }
         }
       }
     },
-    "Couldn't load insights. Your transactions are unchanged. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't load insights. Your transactions are unchanged. Please try again."
+    "Couldn't load insights. Your transactions are unchanged. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load insights. Your transactions are unchanged. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat memuat wawasan. Transaksi Anda tidak berubah. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat memuat wawasan. Transaksi Anda tidak berubah. Silakan coba lagi."
           }
         }
       }
     },
-    "Couldn't reset Trallet data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't reset Trallet data"
+    "Couldn't reset Trallet data": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reset Trallet data"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat mengatur ulang data Trallet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat mengatur ulang data Trallet"
           }
         }
       }
     },
-    "Couldn't save your change" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't save your change"
+    "Couldn't save your change": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save your change"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat menyimpan perubahan Anda"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat menyimpan perubahan Anda"
           }
         }
       }
     },
-    "Couldn't save your changes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't save your changes"
+    "Couldn't save your changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save your changes"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat menyimpan perubahan Anda"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat menyimpan perubahan Anda"
           }
         }
       }
     },
-    "Create a wallet to track travel spending." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create a wallet to track travel spending."
+    "Create a wallet to track travel spending.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a wallet to track travel spending."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Buat dompet untuk melacak pengeluaran perjalanan Anda."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Buat dompet untuk melacak pengeluaran perjalanan Anda."
+          }
+        }
+      }
+    },
+    "Create a wallet to track your travel spending by tapping the + button.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a wallet to track your travel spending by tapping the + button."
           }
         }
       }
     },
-    "Create wallet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create wallet"
+    "Create wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create wallet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Buat dompet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Buat dompet"
+          }
+        }
+      }
+    },
+    "Creates a CSV file for %@ with every transaction, including opening balance and top-ups: dates, types, categories, payment methods, amounts, notes, and stored exchange-rate details. Receipt images, locations, coordinates, and other wallets are not included.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creates a CSV file for %@ with every transaction, including opening balance and top-ups: dates, types, categories, payment methods, amounts, notes, and stored exchange-rate details. Receipt images, locations, coordinates, and other wallets are not included."
           }
         }
       }
     },
-    "Creating an export of %@. Your transactions stay on this device." : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Membuat ekspor %@. Transaksi Anda tetap berada di perangkat ini."
+    "Creating an export of %@. Your transactions stay on this device.": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Membuat ekspor %@. Transaksi Anda tetap berada di perangkat ini."
           }
         }
       }
     },
-    "Credit Card" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Credit Card"
+    "Credit Card": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credit Card"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Kartu Kredit"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Kartu Kredit"
+          }
+        }
+      }
+    },
+    "Credit Card Limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credit Card Limit"
           }
         }
       }
     },
-    "Currency" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Currency"
+    "Currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Mata Uang"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Mata Uang"
           }
         }
       }
     },
-    "Current Budget" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current Budget"
+    "Current Budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current Budget"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Anggaran Saat Ini"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Anggaran Saat Ini"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
           }
         }
       }
     },
-    "Data and Privacy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data and Privacy"
+    "Data and Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data and Privacy"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Data dan Privasi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Data dan Privasi"
           }
         }
       }
     },
-    "Data removed, cleanup unfinished" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data removed, cleanup unfinished"
+    "Data removed, cleanup unfinished": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data removed, cleanup unfinished"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Data telah dihapus, pembersihan belum selesai"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Data telah dihapus, pembersihan belum selesai"
           }
         }
       }
     },
-    "Date" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date"
+    "Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tanggal"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tanggal"
+          }
+        }
+      }
+    },
+    "Date & Time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date & Time"
           }
         }
       }
     },
-    "Date Range" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Range"
+    "Date Range": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date Range"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Rentang Tanggal"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Rentang Tanggal"
           }
         }
       }
     },
-    "Default Home Currency" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Default Home Currency"
+    "Default Home Currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default Home Currency"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Mata Uang Utama Default"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Mata Uang Utama Default"
           }
         }
       }
     },
-    "Delete" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete"
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Hapus"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Hapus"
           }
         }
       }
     },
-    "Delete Transaction?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Transaction?"
+    "Delete Transaction?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Transaction?"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Hapus Transaksi?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Hapus Transaksi?"
           }
         }
       }
     },
-    "Delete Wallet?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Wallet?"
+    "Delete Wallet?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Wallet?"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Hapus Dompet?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Hapus Dompet?"
+          }
+        }
+      }
+    },
+    "Delete transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete transaction"
           }
         }
       }
     },
-    "Depending on your device settings, iCloud or computer backups may contain Trallet data. Resetting Trallet does not change those backups." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Depending on your device settings, iCloud or computer backups may contain Trallet data. Resetting Trallet does not change those backups."
+    "Depending on your device settings, iCloud or computer backups may contain Trallet data. Resetting Trallet does not change those backups.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depending on your device settings, iCloud or computer backups may contain Trallet data. Resetting Trallet does not change those backups."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Bergantung pada pengaturan perangkat Anda, cadangan iCloud atau komputer mungkin berisi data Trallet. Mengatur ulang Trallet tidak mengubah cadangan tersebut."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Bergantung pada pengaturan perangkat Anda, cadangan iCloud atau komputer mungkin berisi data Trallet. Mengatur ulang Trallet tidak mengubah cadangan tersebut."
           }
         }
       }
     },
-    "Device backups" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Device backups"
+    "Device backups": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device backups"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Cadangan perangkat"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Cadangan perangkat"
           }
         }
       }
     },
-    "Discard" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discard"
+    "Discard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Buang"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Buang"
           }
         }
       }
     },
-    "Discard Changes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discard Changes"
+    "Discard Changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard Changes"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Buang Perubahan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Buang Perubahan"
           }
         }
       }
     },
-    "Discard changes?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discard changes?"
+    "Discard changes?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard changes?"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Buang perubahan?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Buang perubahan?"
           }
         }
       }
     },
-    "Display Name" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Display Name"
+    "Display Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display Name"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Nama Tampilan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Nama Tampilan"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
           }
         }
       }
     },
-    "End" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "End"
+    "End": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Akhir"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Akhir"
           }
         }
       }
     },
-    "Enter a budget amount." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter a budget amount."
+    "Enter Category": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter Category"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Masukkan jumlah anggaran."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Masukkan Kategori"
+          }
+        }
+      }
+    },
+    "Enter Location": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter Location"
           }
         }
       }
     },
-    "Enter a valid amount greater than zero." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter a valid amount greater than zero."
+    "Enter Name Manually": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter Name Manually"
           }
+        }
+      }
+    },
+    "Enter a budget amount.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a budget amount."
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Masukkan jumlah yang valid dan lebih besar dari nol."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Masukkan jumlah anggaran."
           }
         }
       }
     },
-    "Enter an amount greater than zero using the wallet currency." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter an amount greater than zero using the wallet currency."
+    "Enter a valid amount greater than zero.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid amount greater than zero."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Masukkan jumlah lebih dari nol dalam mata uang dompet."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Masukkan jumlah yang valid dan lebih besar dari nol."
           }
         }
       }
     },
-    "Enter Category" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter Category"
+    "Enter an amount greater than zero using the wallet currency.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter an amount greater than zero using the wallet currency."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Masukkan Kategori"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Masukkan jumlah lebih dari nol dalam mata uang dompet."
+          }
+        }
+      }
+    },
+    "Enter the budget in %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the budget in %@."
           }
         }
       }
     },
-    "Excludes opening balances and top-ups." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Excludes opening balances and top-ups."
+    "Excludes opening balances and top-ups.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excludes opening balances and top-ups."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak termasuk saldo awal dan isi saldo."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak termasuk saldo awal dan isi saldo."
+          }
+        }
+      }
+    },
+    "Expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expense"
           }
         }
       }
     },
-    "Expenses" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expenses"
+    "Expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expenses"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Pengeluaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Pengeluaran"
           }
         }
       }
     },
-    "Export CSV" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export CSV"
+    "Export CSV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Ekspor CSV"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Ekspor CSV"
           }
         }
       }
     },
-    "Export CSV?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export CSV?"
+    "Export CSV?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV?"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Ekspor CSV?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Ekspor CSV?"
           }
         }
       }
     },
-    "Exports and sharing" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exports and sharing"
+    "Export is unavailable right now. Nothing was changed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export is unavailable right now. Nothing was changed."
           }
+        }
+      }
+    },
+    "Exports and sharing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exports and sharing"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Ekspor dan berbagi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Ekspor dan berbagi"
           }
         }
       }
     },
-    "Feature under development" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feature under development"
+    "Feature under development": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feature under development"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Fitur sedang dikembangkan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Fitur sedang dikembangkan"
           }
         }
       }
     },
-    "Filter transactions" : {
-      "comment" : "Open transaction filters",
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Filter transaksi"
+    "Filter transactions": {
+      "comment": "Open transaction filters",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Filter transaksi"
           }
         }
       }
     },
-    "Filters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filters"
+    "Filters": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filters"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Filter"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Filter"
           }
         }
       }
     },
-    "Food" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Food"
+    "Food": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Food"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Makanan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Makanan"
           }
         }
       }
     },
-    "Funding is recorded, but there are no expenses yet. Add an expense to see spending insights." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funding is recorded, but there are no expenses yet. Add an expense to see spending insights."
+    "Funding is recorded, but there are no expenses yet. Add an expense to see spending insights.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funding is recorded, but there are no expenses yet. Add an expense to see spending insights."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dana sudah dicatat, tetapi belum ada pengeluaran. Tambahkan pengeluaran untuk melihat wawasan belanja Anda."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dana sudah dicatat, tetapi belum ada pengeluaran. Tambahkan pengeluaran untuk melihat wawasan belanja Anda."
+          }
+        }
+      }
+    },
+    "Gallery": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gallery"
+          }
+        }
+      }
+    },
+    "Going Overseas?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Going Overseas?"
           }
         }
       }
     },
-    "Home currency equivalent" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home currency equivalent"
+    "Home currency equivalent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home currency equivalent"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Setara dalam mata uang utama"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Setara dalam mata uang utama"
           }
         }
       }
     },
-    "Home currency equivalent is unavailable because no expenses have stored exchange rates." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home currency equivalent is unavailable because no expenses have stored exchange rates."
+    "Home currency equivalent is unavailable because no expenses have stored exchange rates.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home currency equivalent is unavailable because no expenses have stored exchange rates."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Setara dalam mata uang utama tidak tersedia karena belum ada pengeluaran yang menyimpan kurs."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Setara dalam mata uang utama tidak tersedia karena belum ada pengeluaran yang menyimpan kurs."
           }
         }
       }
     },
-    "Home currency equivalent is unavailable because stored exchange-rate data needs attention." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home currency equivalent is unavailable because stored exchange-rate data needs attention."
+    "Home currency equivalent is unavailable because stored exchange-rate data needs attention.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home currency equivalent is unavailable because stored exchange-rate data needs attention."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Setara dalam mata uang utama tidak tersedia karena data kurs yang tersimpan perlu diperiksa."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Setara dalam mata uang utama tidak tersedia karena data kurs yang tersimpan perlu diperiksa."
           }
         }
       }
     },
-    "Home currency equivalent is unavailable because the converted amount is too large to display safely." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home currency equivalent is unavailable because the converted amount is too large to display safely."
+    "Home currency equivalent is unavailable because stored rates use different home currencies (%@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home currency equivalent is unavailable because stored rates use different home currencies (%@)."
           }
+        }
+      }
+    },
+    "Home currency equivalent is unavailable because the converted amount is too large to display safely.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home currency equivalent is unavailable because the converted amount is too large to display safely."
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Setara dalam mata uang utama tidak tersedia karena jumlah hasil konversi terlalu besar untuk ditampilkan dengan aman."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Setara dalam mata uang utama tidak tersedia karena jumlah hasil konversi terlalu besar untuk ditampilkan dengan aman."
           }
         }
       }
     },
-    "Home currency: %@" : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Mata uang utama: %@"
+    "Home currency: %@": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Mata uang utama: %@"
           }
         }
       }
     },
-    "How Your Data Is Stored" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How Your Data Is Stored"
+    "How Your Data Is Stored": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How Your Data Is Stored"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Cara Data Anda Disimpan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Cara Data Anda Disimpan"
+          }
+        }
+      }
+    },
+    "If you have chosen other expense category, please kindly fill the customized category name below:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you have chosen other expense category, please kindly fill the customized category name below:"
+          }
+        }
+      }
+    },
+    "Income": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Income"
           }
         }
       }
     },
-    "Insights" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Insights"
+    "Insights": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Wawasan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Wawasan"
           }
         }
       }
     },
-    "Insights unavailable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Insights unavailable"
+    "Insights unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights unavailable"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Wawasan tidak tersedia"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Wawasan tidak tersedia"
           }
         }
       }
     },
-    "Keep Editing" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep Editing"
+    "Keep Editing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Editing"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Lanjutkan Mengedit"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Lanjutkan Mengedit"
           }
         }
       }
     },
-    "Loading insights…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading insights…"
+    "Light": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
           }
+        }
+      }
+    },
+    "Loading insights…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading insights…"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Memuat wawasan…"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Memuat wawasan…"
+          }
+        }
+      }
+    },
+    "Location": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
           }
         }
       }
     },
-    "Location access is needed to tag a place. You can type a place name instead." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Location access is needed to tag a place. You can type a place name instead."
+    "Location access is needed to tag a place. You can type a place name instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location access is needed to tag a place. You can type a place name instead."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Akses lokasi diperlukan untuk menandai tempat. Anda dapat mengetik nama tempat sebagai gantinya."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Akses lokasi diperlukan untuk menandai tempat. Anda dapat mengetik nama tempat sebagai gantinya."
+          }
+        }
+      }
+    },
+    "Location name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location name"
+          }
+        }
+      }
+    },
+    "Matches your device appearance.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches your device appearance."
           }
         }
       }
     },
-    "My Trip Wallets" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My Trip Wallets"
+    "My Trip Wallets": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Trip Wallets"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet Perjalanan Saya"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet Perjalanan Saya"
           }
         }
       }
     },
-    "Name" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Nama"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Nama"
           }
         }
       }
     },
-    "New Transaction" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Transaction"
+    "New Transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Transaction"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Transaksi Baru"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Transaksi Baru"
           }
         }
       }
     },
-    "New Wallet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Wallet"
+    "New Wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Wallet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet Baru"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet Baru"
+          }
+        }
+      }
+    },
+    "New wallet": {
+      "comment": "Accessibility label for the new wallet form"
+    },
+    "Newest first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
           }
         }
       }
     },
-    "No account needed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No account needed"
+    "No Attachments": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Attachments"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak perlu akun"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak Ada Lampiran"
+          }
+        }
+      }
+    },
+    "No Images Chosen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Images Chosen"
           }
         }
       }
     },
-    "No Attachments" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Attachments"
+    "No account needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account needed"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak Ada Lampiran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak perlu akun"
           }
         }
       }
     },
-    "No default currency" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No default currency"
+    "No archived wallets": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No archived wallets"
           }
+        }
+      }
+    },
+    "No default currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No default currency"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Belum ada mata uang default"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Belum ada mata uang default"
           }
         }
       }
     },
-    "No expenses yet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No expenses yet"
+    "No expenses yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No expenses yet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Belum ada pengeluaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Belum ada pengeluaran"
           }
         }
       }
     },
-    "No transactions match your search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No transactions match your search"
+    "No transactions match your search": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transactions match your search"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak ada transaksi yang cocok dengan pencarian Anda"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak ada transaksi yang cocok dengan pencarian Anda"
           }
         }
       }
     },
-    "No transactions yet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No transactions yet"
+    "No transactions yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transactions yet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Belum ada transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Belum ada transaksi"
           }
         }
       }
     },
-    "Not set" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not set"
+    "Not set": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not set"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Belum diatur"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Belum diatur"
+          }
+        }
+      }
+    },
+    "Notes": {
+      "comment": "Transaction notes field accessibility label"
+    },
+    "Nothing was changed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was changed. Please try again."
           }
         }
       }
     },
-    "Nothing was deleted. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing was deleted. Please try again."
+    "Nothing was deleted. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was deleted. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak ada yang dihapus. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak ada yang dihapus. Silakan coba lagi."
           }
         }
       }
     },
-    "Nothing was removed. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing was removed. Please try again."
+    "Nothing was removed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was removed. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak ada yang dihapus. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak ada yang dihapus. Silakan coba lagi."
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
     },
-    "Okay" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Okay"
+    "Okay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Oke"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Oke"
+          }
+        }
+      }
+    },
+    "Oldest first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldest first"
           }
         }
       }
     },
-    "Opening balance" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening balance"
+    "Opening Balance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening Balance"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Saldo awal"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Saldo Awal"
           }
         }
       }
     },
-    "Opening Balance" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening Balance"
+    "Opening balance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening balance"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Saldo Awal"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Saldo awal"
           }
         }
       }
     },
-    "Opening balance can't be edited" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening balance can't be edited"
+    "Opening balance can't be edited": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening balance can't be edited"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Saldo awal tidak dapat diedit"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Saldo awal tidak dapat diedit"
           }
         }
       }
     },
-    "Optional permissions" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Optional permissions"
+    "Optional permissions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional permissions"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Izin opsional"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Izin opsional"
+          }
+        }
+      }
+    },
+    "Other category": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other category"
           }
         }
       }
     },
-    "Others" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Others"
+    "Others": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Others"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Lainnya"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Lainnya"
           }
         }
       }
     },
-    "Payment Method" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment Method"
+    "Payment Method": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment Method"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Metode Pembayaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Metode Pembayaran"
           }
         }
       }
     },
-    "Payment methods" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment methods"
+    "Payment methods": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment methods"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Metode pembayaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Metode pembayaran"
+          }
+        }
+      }
+    },
+    "Planning to use Credit Card?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planning to use Credit Card?"
+          }
+        }
+      }
+    },
+    "Please check all of the required fields": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please check all of the required fields"
           }
         }
       }
     },
-    "Preparing CSV…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preparing CSV…"
+    "Preparing CSV…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing CSV…"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Menyiapkan CSV…"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Menyiapkan CSV…"
           }
         }
       }
     },
-    "Preview" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preview"
+    "Preview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Pratinjau"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Pratinjau"
           }
         }
       }
     },
-    "Privacy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy"
+    "Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Privasi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Privasi"
           }
         }
       }
     },
-    "Profile" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profile"
+    "Profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Profil"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Profil"
           }
         }
       }
     },
-    "Read-only" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read-only"
+    "Read-only": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read-only"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Hanya baca"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Hanya baca"
           }
         }
       }
     },
-    "Receipts and locations are optional. Trallet asks for camera or location access only when you use those features, and you can keep recording expenses if you deny them." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Receipts and locations are optional. Trallet asks for camera or location access only when you use those features, and you can keep recording expenses if you deny them."
+    "Receipts and locations are optional. Trallet asks for camera or location access only when you use those features, and you can keep recording expenses if you deny them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receipts and locations are optional. Trallet asks for camera or location access only when you use those features, and you can keep recording expenses if you deny them."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Struk dan lokasi bersifat opsional. Trallet meminta akses kamera atau lokasi hanya saat Anda menggunakan fitur tersebut, dan Anda tetap dapat mencatat pengeluaran meskipun menolak aksesnya."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Struk dan lokasi bersifat opsional. Trallet meminta akses kamera atau lokasi hanya saat Anda menggunakan fitur tersebut, dan Anda tetap dapat mencatat pengeluaran meskipun menolak aksesnya."
+          }
+        }
+      }
+    },
+    "Remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "Remove Attachment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Attachment"
           }
         }
       }
     },
-    "Remove Budget" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Budget"
+    "Remove Budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Budget"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Hapus Anggaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Hapus Anggaran"
           }
         }
       }
     },
-    "Remove this budget?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove this budget?"
+    "Remove this budget?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this budget?"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Hapus anggaran ini?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Hapus anggaran ini?"
           }
         }
       }
     },
-    "Removing…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removing…"
+    "Removing…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing…"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Menghapus…"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Menghapus…"
           }
         }
       }
     },
-    "Reset All Data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset All Data"
+    "Reset All Data": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset All Data"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Atur Ulang Semua Data"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Atur Ulang Semua Data"
           }
         }
       }
     },
-    "Reset all Trallet data?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset all Trallet data?"
+    "Reset Filters": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset Filters"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Atur ulang semua data Trallet?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Atur Ulang Filter"
           }
         }
       }
     },
-    "Reset Filters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset Filters"
+    "Reset all Trallet data?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset all Trallet data?"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Atur Ulang Filter"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Atur ulang semua data Trallet?"
           }
         }
       }
     },
-    "Resetting…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resetting…"
+    "Resetting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetting…"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Mengatur ulang…"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Mengatur ulang…"
           }
         }
       }
     },
-    "Restore Wallet?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore Wallet?"
+    "Restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
           }
+        }
+      }
+    },
+    "Restore Wallet?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Wallet?"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Pulihkan Dompet?"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Pulihkan Dompet?"
+          }
+        }
+      }
+    },
+    "Restore wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore wallet"
           }
         }
       }
     },
-    "Retry" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry"
+    "Retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Coba Lagi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Coba Lagi"
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
           }
         }
       }
     },
-    "Save Budget" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save Budget"
+    "Save Budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Budget"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Simpan Anggaran"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Simpan Anggaran"
           }
         }
       }
     },
-    "Save Changes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save Changes"
+    "Save Changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Changes"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Simpan Perubahan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Simpan Perubahan"
           }
         }
       }
     },
-    "Search currencies" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search currencies"
+    "Search category or notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search category or notes"
           }
+        }
+      }
+    },
+    "Search currencies": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search currencies"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Cari mata uang"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Cari mata uang"
           }
         }
       }
     },
-    "Some financial records could not be removed. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Some financial records could not be removed. Please try again."
+    "Some financial records could not be removed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some financial records could not be removed. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Beberapa catatan keuangan tidak dapat dihapus. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Beberapa catatan keuangan tidak dapat dihapus. Silakan coba lagi."
+          }
+        }
+      }
+    },
+    "Sort Transactions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort Transactions"
+          }
+        }
+      }
+    },
+    "Sort transactions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort transactions"
           }
         }
       }
     },
-    "Spending by category" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spending by category"
+    "Spending by category": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending by category"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Belanja per kategori"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Belanja per kategori"
           }
         }
       }
     },
-    "Spending over time" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spending over time"
+    "Spending over time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending over time"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Belanja dari waktu ke waktu"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Belanja dari waktu ke waktu"
           }
         }
       }
     },
-    "Spent" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spent"
+    "Spent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Terpakai"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Terpakai"
           }
         }
       }
     },
-    "Start" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start"
+    "Start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Mulai"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Mulai"
           }
         }
       }
     },
-    "Stored exchange-rate data for this wallet needs attention. Nothing was exported." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stored exchange-rate data for this wallet needs attention. Nothing was exported."
+    "Stored exchange-rate data for this wallet needs attention. Nothing was exported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stored exchange-rate data for this wallet needs attention. Nothing was exported."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Data kurs yang tersimpan untuk dompet ini perlu diperiksa. Tidak ada yang diekspor."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Data kurs yang tersimpan untuk dompet ini perlu diperiksa. Tidak ada yang diekspor."
           }
         }
       }
     },
-    "Stored on this device" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stored on this device"
+    "Stored on this device": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stored on this device"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tersimpan di perangkat ini"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tersimpan di perangkat ini"
           }
         }
       }
     },
-    "That amount is too large." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "That amount is too large."
+    "System": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
           }
+        }
+      }
+    },
+    "That amount is too large.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That amount is too large."
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Jumlah itu terlalu besar."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Jumlah itu terlalu besar."
           }
         }
       }
     },
-    "The budget must use the wallet's currency." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The budget must use the wallet's currency."
+    "The CSV couldn't be created. Your transactions are unchanged. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The CSV couldn't be created. Your transactions are unchanged. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Anggaran harus menggunakan mata uang dompet."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "File CSV tidak dapat dibuat. Transaksi Anda tidak berubah. Silakan coba lagi."
           }
         }
       }
     },
-    "The CSV couldn't be created. Your transactions are unchanged. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The CSV couldn't be created. Your transactions are unchanged. Please try again."
+    "The budget must use the wallet's currency.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The budget must use the wallet's currency."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "File CSV tidak dapat dibuat. Transaksi Anda tidak berubah. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Anggaran harus menggunakan mata uang dompet."
           }
         }
       }
     },
-    "The wallet and its transactions are kept. Only the budget is removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The wallet and its transactions are kept. Only the budget is removed."
+    "The wallet and its transactions are kept. Only the budget is removed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wallet and its transactions are kept. Only the budget is removed."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet dan transaksinya tetap disimpan. Hanya anggaran yang dihapus."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet dan transaksinya tetap disimpan. Hanya anggaran yang dihapus."
           }
         }
       }
     },
-    "The wallet couldn't be read. Nothing was changed. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The wallet couldn't be read. Nothing was changed. Please try again."
+    "The wallet couldn't be read. Nothing was changed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wallet couldn't be read. Nothing was changed. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet tidak dapat dibaca. Tidak ada yang diubah. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet tidak dapat dibaca. Tidak ada yang diubah. Silakan coba lagi."
+          }
+        }
+      }
+    },
+    "The wallet's financial data couldn't be read. Nothing was changed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wallet's financial data couldn't be read. Nothing was changed."
+          }
+        }
+      }
+    },
+    "The wallet's financial data couldn't be read. Nothing was exported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wallet's financial data couldn't be read. Nothing was exported."
           }
         }
       }
     },
-    "This default is used for new wallets and currency conversion forms. Existing wallets keep their own currency." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This default is used for new wallets and currency conversion forms. Existing wallets keep their own currency."
+    "This default is used for new wallets and currency conversion forms. Existing wallets keep their own currency.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This default is used for new wallets and currency conversion forms. Existing wallets keep their own currency."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Default ini digunakan untuk dompet baru dan formulir konversi mata uang. Dompet yang sudah ada tetap menggunakan mata uangnya sendiri."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Default ini digunakan untuk dompet baru dan formulir konversi mata uang. Dompet yang sudah ada tetap menggunakan mata uangnya sendiri."
           }
         }
       }
     },
-    "This entry protects the starting cash of the wallet. Add a transaction instead." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This entry protects the starting cash of the wallet. Add a transaction instead."
+    "This entry protects the starting cash of the wallet. Add a transaction instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This entry protects the starting cash of the wallet. Add a transaction instead."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Entri ini melindungi saldo awal tunai dompet. Tambahkan transaksi sebagai gantinya."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Entri ini melindungi saldo awal tunai dompet. Tambahkan transaksi sebagai gantinya."
           }
         }
       }
     },
-    "This permanently removes the transaction from the wallet." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This permanently removes the transaction from the wallet."
+    "This permanently deletes the wallet, all of its transactions and its receipts. Archive instead to keep them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This permanently deletes the wallet, all of its transactions and its receipts. Archive instead to keep them."
           }
+        }
+      }
+    },
+    "This permanently removes the transaction from the wallet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This permanently removes the transaction from the wallet."
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Transaksi ini akan dihapus secara permanen dari dompet."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Transaksi ini akan dihapus secara permanen dari dompet."
           }
         }
       }
     },
-    "This permanently removes your wallets, transactions, budgets, receipts, saved locations, and local preferences from Trallet. Files previously exported or stored in device backups are unaffected." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This permanently removes your wallets, transactions, budgets, receipts, saved locations, and local preferences from Trallet. Files previously exported or stored in device backups are unaffected."
+    "This permanently removes your wallets, transactions, budgets, receipts, saved locations, and local preferences from Trallet. Files previously exported or stored in device backups are unaffected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This permanently removes your wallets, transactions, budgets, receipts, saved locations, and local preferences from Trallet. Files previously exported or stored in device backups are unaffected."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet, transaksi, anggaran, struk, lokasi tersimpan, dan preferensi lokal Anda akan dihapus secara permanen dari Trallet. File yang sebelumnya diekspor atau tersimpan dalam cadangan perangkat tidak terpengaruh."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet, transaksi, anggaran, struk, lokasi tersimpan, dan preferensi lokal Anda akan dihapus secara permanen dari Trallet. File yang sebelumnya diekspor atau tersimpan dalam cadangan perangkat tidak terpengaruh."
           }
         }
       }
     },
-    "This wallet is archived. Restore it to change its budget." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This wallet is archived. Restore it to change its budget."
+    "This wallet is archived. Restore it to change its budget.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This wallet is archived. Restore it to change its budget."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet ini telah diarsipkan. Pulihkan untuk mengubah anggarannya."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet ini telah diarsipkan. Pulihkan untuk mengubah anggarannya."
           }
         }
       }
     },
-    "This wallet is no longer available." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This wallet is no longer available."
+    "This wallet is no longer available.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This wallet is no longer available."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet ini tidak lagi tersedia."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet ini tidak lagi tersedia."
           }
         }
       }
     },
-    "Top up" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top up"
+    "Top up": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top up"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Isi Saldo"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Isi Saldo"
+          }
+        }
+      }
+    },
+    "Total Expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total Expense"
           }
         }
       }
     },
-    "Total trip expenses" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total trip expenses"
+    "Total Trip Spending": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total Trip Spending"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Total pengeluaran perjalanan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Total Belanja Perjalanan"
           }
         }
       }
     },
-    "Total Trip Spending" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total Trip Spending"
+    "Total trip expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total trip expenses"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Total Belanja Perjalanan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Total pengeluaran perjalanan"
           }
         }
       }
     },
-    "Trallet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trallet"
+    "Trallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trallet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Trallet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Trallet"
           }
         }
       }
     },
-    "Trallet helps you track travel expenses, manage trip wallets, and understand your spending." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trallet helps you track travel expenses, manage trip wallets, and understand your spending."
+    "Trallet helps you track travel expenses, manage trip wallets, and understand your spending.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trallet helps you track travel expenses, manage trip wallets, and understand your spending."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Trallet membantu Anda melacak pengeluaran perjalanan, mengelola dompet perjalanan, dan memahami belanja Anda."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Trallet membantu Anda melacak pengeluaran perjalanan, mengelola dompet perjalanan, dan memahami belanja Anda."
           }
         }
       }
     },
-    "Transaction History" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transaction History"
+    "Transaction History": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transaction History"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Riwayat Transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Riwayat Transaksi"
+          }
+        }
+      }
+    },
+    "Transaction Limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transaction Limit"
+          }
+        }
+      }
+    },
+    "Transaction Limit (reference)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transaction Limit (reference)"
           }
         }
       }
     },
-    "Transaction Type" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transaction Type"
+    "Transaction Type": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transaction Type"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Jenis Transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Jenis Transaksi"
           }
         }
       }
     },
-    "Transport" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transport"
+    "Transaction form": {
+      "comment": "Accessibility label for the transaction form"
+    },
+    "Transport": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transport"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Transportasi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Transportasi"
           }
         }
       }
     },
-    "Traveling really soon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Traveling really soon"
+    "Traveling really soon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traveling really soon"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Akan segera berangkat"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Akan segera berangkat"
           }
         }
       }
     },
-    "Trip Budget" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trip Budget"
+    "Trip Budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trip Budget"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Anggaran Perjalanan"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Anggaran Perjalanan"
+          }
+        }
+      }
+    },
+    "Trip budget, %@. Spent %@. %@ used. %@ over budget.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trip budget, %@. Spent %@. %@ used. %@ over budget."
+          }
+        }
+      }
+    },
+    "Trip budget, %@. Spent %@. %@ used. %@ remaining.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trip budget, %@. Spent %@. %@ used. %@ remaining."
           }
         }
       }
     },
-    "Try Again" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try Again"
+    "Try Again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Coba Lagi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Coba Lagi"
           }
         }
       }
     },
-    "Try opening your data again" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try opening your data again"
+    "Try opening your data again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try opening your data again"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Coba buka data Anda lagi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Coba buka data Anda lagi"
+          }
+        }
+      }
+    },
+    "Unable to archive wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to archive wallet"
+          }
+        }
+      }
+    },
+    "Unable to create new transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to create new transaction"
+          }
+        }
+      }
+    },
+    "Unable to create new wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to create new wallet"
           }
         }
       }
     },
-    "Unable to delete transaction" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to delete transaction"
+    "Unable to delete transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to delete transaction"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat menghapus transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat menghapus transaksi"
+          }
+        }
+      }
+    },
+    "Unable to delete wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to delete wallet"
+          }
+        }
+      }
+    },
+    "Unable to export wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to export wallet"
+          }
+        }
+      }
+    },
+    "Unable to open insights": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to open insights"
           }
         }
       }
     },
-    "Unable to save transaction" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to save transaction"
+    "Unable to restore wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to restore wallet"
           }
+        }
+      }
+    },
+    "Unable to save transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to save transaction"
+          }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Tidak dapat menyimpan transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Tidak dapat menyimpan transaksi"
+          }
+        }
+      }
+    },
+    "Unable to update wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to update wallet"
+          }
+        }
+      }
+    },
+    "Unidentifiable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unidentifiable"
+          }
+        }
+      }
+    },
+    "Unknown date": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown date"
+          }
+        }
+      }
+    },
+    "Unknown time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown time"
           }
         }
       }
     },
-    "Update Transaction" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update Transaction"
+    "Update Transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Transaction"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Perbarui Transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Perbarui Transaksi"
+          }
+        }
+      }
+    },
+    "Use at most %ld decimal places for %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use at most %ld decimal places for %@."
           }
         }
       }
     },
-    "Use date range" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use date range"
+    "Use date range": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use date range"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Gunakan rentang tanggal"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Gunakan rentang tanggal"
           }
         }
       }
     },
-    "Version" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version"
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Versi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Versi"
           }
         }
       }
     },
-    "Version %@" : {
-      "localizations" : {
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Versi %@"
+    "Version %@": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Versi %@"
           }
         }
       }
     },
-    "View Transaction" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View Transaction"
+    "View Transaction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Transaction"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Lihat Transaksi"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Lihat Transaksi"
           }
         }
       }
     },
-    "Wallet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wallet"
+    "Wallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wallet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet"
+          }
+        }
+      }
+    },
+    "Wallet options": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wallet options"
+          }
+        }
+      }
+    },
+    "Wallet thumbnail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wallet thumbnail"
           }
         }
       }
     },
-    "Wallets" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wallets"
+    "Wallets": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wallets"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet"
+          }
+        }
+      }
+    },
+    "Welcome back, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome back, %@"
           }
         }
       }
     },
-    "Welcome to Trallet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Welcome to Trallet"
+    "Welcome to Trallet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to Trallet"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Selamat datang di Trallet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Selamat datang di Trallet"
           }
         }
       }
     },
-    "Works offline" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Works offline"
+    "Works offline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works offline"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Berfungsi tanpa internet"
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Berfungsi tanpa internet"
+          }
+        }
+      }
+    },
+    "You can add up to %ld receipts per transaction.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can add up to %ld receipts per transaction."
           }
         }
       }
     },
-    "You don't need an account, and Trallet has no analytics, tracking or advertising." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You don't need an account, and Trallet has no analytics, tracking or advertising."
+    "You don't need an account, and Trallet has no analytics, tracking or advertising.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don't need an account, and Trallet has no analytics, tracking or advertising."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Anda tidak perlu akun, dan Trallet tidak memiliki analitik, pelacakan, atau iklan."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Anda tidak perlu akun, dan Trallet tidak memiliki analitik, pelacakan, atau iklan."
           }
         }
       }
     },
-    "Your budget couldn't be saved. Nothing was changed. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your budget couldn't be saved. Nothing was changed. Please try again."
+    "Your budget couldn't be saved. Nothing was changed. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your budget couldn't be saved. Nothing was changed. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Anggaran Anda tidak dapat disimpan. Tidak ada yang diubah. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Anggaran Anda tidak dapat disimpan. Tidak ada yang diubah. Silakan coba lagi."
           }
         }
       }
     },
-    "Your change is still here. Try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your change is still here. Try again."
+    "Your change is still here. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your change is still here. Try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Perubahan Anda masih ada di sini. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Perubahan Anda masih ada di sini. Silakan coba lagi."
           }
         }
       }
     },
-    "Your changes are still here. Try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your changes are still here. Try again."
+    "Your changes are still here. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your changes are still here. Try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Perubahan Anda masih ada di sini. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Perubahan Anda masih ada di sini. Silakan coba lagi."
           }
         }
       }
     },
-    "Your data isn't available right now. Nothing was deleted. Please try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your data isn't available right now. Nothing was deleted. Please try again."
+    "Your data isn't available right now. Nothing was deleted. Please try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data isn't available right now. Nothing was deleted. Please try again."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Data Anda tidak tersedia saat ini. Tidak ada yang dihapus. Silakan coba lagi."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Data Anda tidak tersedia saat ini. Tidak ada yang dihapus. Silakan coba lagi."
+          }
+        }
+      }
+    },
+    "Your details weren't saved. Please review the values and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your details weren't saved. Please review the values and try again."
           }
         }
       }
     },
-    "Your edits to this budget will not be saved." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your edits to this budget will not be saved."
+    "Your edits to this budget will not be saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your edits to this budget will not be saved."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Perubahan Anda pada anggaran ini tidak akan disimpan."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Perubahan Anda pada anggaran ini tidak akan disimpan."
           }
         }
       }
     },
-    "Your profile stays on this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your profile stays on this device."
+    "Your profile stays on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your profile stays on this device."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Profil Anda tetap berada di perangkat ini."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Profil Anda tetap berada di perangkat ini."
           }
         }
       }
     },
-    "Your unsaved transaction will be lost." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your unsaved transaction will be lost."
+    "Your unsaved transaction will be lost.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your unsaved transaction will be lost."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Transaksi Anda yang belum disimpan akan hilang."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Transaksi Anda yang belum disimpan akan hilang."
           }
         }
       }
     },
-    "Your wallets and transactions are stored only on this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wallets and transactions are stored only on this device."
+    "Your wallets and transactions are stored only on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your wallets and transactions are stored only on this device."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet dan transaksi Anda hanya disimpan di perangkat ini."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet dan transaksi Anda hanya disimpan di perangkat ini."
+          }
+        }
+      }
+    },
+    "Your wallets, transactions and preferences were removed, but %ld leftover %@ couldn't be deleted. Run Reset All Data again to finish.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your wallets, transactions and preferences were removed, but %ld leftover %@ couldn't be deleted. Run Reset All Data again to finish."
           }
         }
       }
     },
-    "Your wallets, transactions, budgets, receipts and saved places are stored on this device inside Trallet." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your wallets, transactions, budgets, receipts and saved places are stored on this device inside Trallet."
+    "Your wallets, transactions, budgets, receipts and saved places are stored on this device inside Trallet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your wallets, transactions, budgets, receipts and saved places are stored on this device inside Trallet."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Dompet, transaksi, anggaran, struk, dan tempat yang disimpan, tersimpan di perangkat ini dalam Trallet."
+        "id": {
+          "stringUnit": {
+            "state": "machine_translated",
+            "value": "Dompet, transaksi, anggaran, struk, dan tempat yang disimpan, tersimpan di perangkat ini dalam Trallet."
+          }
+        }
+      }
+    },
+    "file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "file"
+          }
+        }
+      }
+    },
+    "files": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "files"
           }
         }
       }
     }
   },
-  "version" : "1.3"
+  "version": "1.3"
 }

@@ -18,8 +18,8 @@ enum TransactionSortOrder: Equatable {
 
     var title: String {
         switch self {
-        case .newestFirst: return "Newest first"
-        case .oldestFirst: return "Oldest first"
+        case .newestFirst: return NSLocalizedString("Newest first", comment: "Sort order: newest transactions first")
+        case .oldestFirst: return NSLocalizedString("Oldest first", comment: "Sort order: oldest transactions first")
         }
     }
 }

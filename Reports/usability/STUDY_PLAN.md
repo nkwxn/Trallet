@@ -52,4 +52,6 @@ any time with no penalty.
 - `TASK_SCRIPT.md` — synthetic travel scenario and eight task prompts.
 - `OBSERVATION_CHECKLIST.md` — per-task timing, completion and error log.
 - `RESULTS_TEMPLATE.md` — anonymized results table and summary template.
+- `SESSION_LOG.csv` — one row per participant/task for direct import into the summary script.
+- `../../Scripts/usability_summary.py` — computes completion rates with denominators, median timings and PRD pass/fail; prints NOT COLLECTED when empty.
 - `INTERNAL_WALKTHROUGH.md` — engineering self-walkthrough (not participant data).

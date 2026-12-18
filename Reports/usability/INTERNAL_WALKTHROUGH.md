@@ -67,3 +67,10 @@ using isolated synthetic stores via the DEBUG-only UI-test seed arguments.
 No critical or high-severity defects remain in automated/local checks after
 the fixes above. Participant usability metrics and physical-device performance
 acceptance remain pending maintainer/study execution.
+
+
+## S020 addendum (2026-12-17)
+
+- Re-walked core flows through automated UI tests: combined filters apply/cancel/reset/empty state, manual location after denied location permission, offline budget edit, accessibility audits across all primary screens, iPad portrait/landscape captures, and 1,000-transaction launch/save/scroll stress tests.
+- Observed and logged M5-7: at the largest accessibility text size the wallet status summary card truncates income/expense labels. At AX XXXL the budget card requires scrolling above the floating tab bar before tapping.
+- No participant results were collected; `Scripts/usability_summary.py` prints `NOT COLLECTED` for the empty `SESSION_LOG.csv`.

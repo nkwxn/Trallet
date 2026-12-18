@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -12,24 +14,40 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Pinned Xcode on the xcode-27 arm64 runner image. Update deliberately when
+  # GitHub retires this version (runner-images policy replaces old patches).
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+  MINIMUM_XCODE_MAJOR: "27"
+  SIMULATOR_NAME: "iPhone 17"
+
 jobs:
   build-and-test:
     name: Build and test (iOS Simulator)
-    runs-on: macos-26
-    timeout-minutes: 45
+    runs-on: xcode-27
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode and discover simulator
+      - name: Verify build environment
         run: |
-          # Scripts/ci.sh selects and logs the highest installed Xcode with
-          # major >= 18 and an available iOS 18+ iPhone simulator. Override
-          # with DEVELOPER_DIR or SIMULATOR_NAME in repository settings.
-          echo "Runner macOS: $(sw_vers -productVersion)"
+          mkdir -p build/ci-results
+
+          sw_vers
+          uname -m
+
           echo "Installed Xcode applications:"
-          ls -d /Applications/Xcode*.app 2>/dev/null || true
-          Scripts/ci.sh build
+          ls -d /Applications/Xcode*.app
+
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcrun simctl list runtimes
+          xcrun simctl list devices available
+
+      - name: Debug simulator build
+        run: Scripts/ci.sh build
 
       - name: Unit and integration tests
         run: Scripts/ci.sh unit
@@ -37,16 +55,20 @@ jobs:
       - name: UI smoke tests
         run: Scripts/ci.sh ui-smoke
 
-      - name: Summarize destination and Xcode
+      - name: Summarize build environment
         if: always()
         run: |
+          mkdir -p build/ci-results
+
           {
+            echo "Developer directory: $DEVELOPER_DIR"
             echo "Xcode: $(xcodebuild -version | tr '\n' ' ')"
             echo "Runner macOS: $(sw_vers -productVersion)"
-            cat build/ci-results/destination.txt 2>/dev/null || echo "Destination unavailable"
+            cat build/ci-results/destination.txt \
+              2>/dev/null || echo "Destination unavailable"
           } | tee build/ci-results/environment.txt
 
-      - name: Upload XCTest result bundles and logs
+      - name: Upload build and test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -58,9 +80,3 @@ jobs:
             build/ci-results/environment.txt
           if-no-files-found: warn
           retention-days: 14
-
-      - name: Fail on test or build failure
-        if: failure()
-        run: |
-          echo "CI failed. Inspect the uploaded xcresult bundles and logs."
-          exit 1

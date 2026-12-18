@@ -11,10 +11,111 @@ final class LocalizationTests: XCTestCase {
     func testEnglishStringCatalogIsBundledWithBaselineEntries() throws {
         let url = try XCTUnwrap(bundle.url(forResource: "Localizable", withExtension: "strings"))
         let compiled = try XCTUnwrap(NSDictionary(contentsOf: url))
-        XCTAssertEqual(compiled["Profile"] as? String, "Profile")
-        XCTAssertEqual(compiled["Privacy"] as? String, "Privacy")
-        XCTAssertEqual(compiled["Reset all Trallet data?"] as? String, "Reset all Trallet data?")
-        XCTAssertEqual(compiled["Unable to save transaction"] as? String, "Unable to save transaction")
+        for key in [
+            "Profile",
+            "Privacy",
+            "Reset all Trallet data?",
+            "Unable to save transaction",
+            "Delete Wallet?",
+            "Search category or notes",
+            "%@ (Archived)",
+            "Trip budget, %@. Spent %@. %@ used. %@ over budget.",
+            "Welcome back, %@",
+            "Active",
+            "No archived wallets",
+            "Choose on Map",
+            "Enter Location",
+            "Attachment Limit",
+            "You can add up to %ld receipts per transaction.",
+            "No transactions match your search"
+        ] {
+            XCTAssertEqual(compiled[key] as? String, key, "Missing English catalog key: \(key)")
+        }
+    }
+
+    func testInfoPlistStringsAreLocalizedEnglishBaseline() throws {
+        let localizedInfoURL = try XCTUnwrap(
+            bundle.url(forResource: "InfoPlist", withExtension: "strings", subdirectory: "en.lproj")
+        )
+        let localizedInfo = try XCTUnwrap(NSDictionary(contentsOf: localizedInfoURL))
+        XCTAssertNotNil(localizedInfo["NSCameraUsageDescription"] as? String)
+        XCTAssertNotNil(localizedInfo["NSLocationWhenInUseUsageDescription"] as? String)
+        XCTAssertNil(localizedInfo["NSPhotoLibraryUsageDescription"])
+    }
+
+    func testStoryboardLocalizedStringsAreBundledForEnglish() throws {
+        let mainStringsURL = try XCTUnwrap(
+            bundle.url(forResource: "Main", withExtension: "strings", subdirectory: "en.lproj")
+        )
+        let mainStrings = try XCTUnwrap(NSDictionary(contentsOf: mainStringsURL))
+        let values = mainStrings.allValues.compactMap { $0 as? String }
+        XCTAssertTrue(values.contains("New Transaction"))
+        XCTAssertTrue(values.contains("Transaction History"))
+        XCTAssertTrue(values.contains("Categories"))
+    }
+
+    func testUIKitSourcesContainNoUnlocalizedUserFacingLiterals() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Trallet")
+        let allowedFiles: Set<String> = [
+            "SplashViewController.swift", // brand wordmark "Trallet"
+            "WalletCSVExporter.swift",    // invariant CSV column contract
+            "ExportFileStore.swift",      // internal file naming
+            "AppColors.swift"             // asset names
+        ]
+        let pattern = try NSRegularExpression(
+            pattern: #"(?:title|message|placeholder|accessibilityLabel|accessibilityHint|textLabel\?\.text|detailTextLabel\?\.text|\.text)\s*[:=]\s*"[A-Z]"#
+        )
+        let fileManager = FileManager.default
+        let enumerator = try XCTUnwrap(fileManager.enumerator(at: root, includingPropertiesForKeys: nil))
+        var offenders: [String] = []
+        while let url = enumerator.nextObject() as? URL {
+            guard url.pathExtension == "swift", !allowedFiles.contains(url.lastPathComponent) else { continue }
+            // SwiftUI views localize literals automatically through
+            // LocalizedStringKey and the String Catalog; this guard covers
+            // UIKit/Foundation code that needs explicit NSLocalizedString.
+            if url.path.contains("/Features/") { continue }
+            guard let source = try? String(contentsOf: url, encoding: .utf8) else { continue }
+            for (index, line) in source.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
+                if line.contains("NSLocalizedString") || line.contains("String(localized") { continue }
+                let trimmed = line.trimmingCharacters(in: .whitespaces)
+                if trimmed.hasPrefix("//") || trimmed.hasPrefix("*") || trimmed.hasPrefix("/*") { continue }
+                let range = NSRange(line.startIndex..., in: line)
+                if pattern.firstMatch(in: String(line), range: range) != nil {
+                    offenders.append("\(url.lastPathComponent):\(index + 1): \(trimmed)")
+                }
+            }
+        }
+        XCTAssertTrue(
+            offenders.isEmpty,
+            "User-facing string literals must be localized:\n" + offenders.joined(separator: "\n")
+        )
+
+        // Every NSLocalizedString key in the source must exist in the source
+        // String Catalog (English identity values are omitted from the
+        // compiled en string table by Xcode and fall back to the key).
+        let catalogURL = root.appendingPathComponent("Supporting Files/Localizable.xcstrings")
+        let catalogData = try Data(contentsOf: catalogURL)
+        let catalog = try XCTUnwrap(JSONSerialization.jsonObject(with: catalogData) as? [String: Any])
+        let catalogKeys = try XCTUnwrap(catalog["strings"] as? [String: Any])
+        let keyPattern = try NSRegularExpression(pattern: #"NSLocalizedString\(\s*"((?:[^"\\]|\\.)*)""#)
+        var missingKeys: [String] = []
+        let enumerator2 = try XCTUnwrap(fileManager.enumerator(at: root, includingPropertiesForKeys: nil))
+        while let url = enumerator2.nextObject() as? URL {
+            guard url.pathExtension == "swift", let source = try? String(contentsOf: url, encoding: .utf8) else { continue }
+            let range = NSRange(source.startIndex..., in: source)
+            for match in keyPattern.matches(in: source, range: range) {
+                guard let keyRange = Range(match.range(at: 1), in: source) else { continue }
+                let key = String(source[keyRange]).replacingOccurrences(of: "\\\"", with: "\"")
+                if catalogKeys[key] == nil { missingKeys.append(key) }
+            }
+        }
+        XCTAssertTrue(
+            missingKeys.isEmpty,
+            "Missing catalog keys: " + Set(missingKeys).sorted().joined(separator: ", ")
+        )
     }
 
     func testMoneyFormattingIsLocaleAwareAcrossRequiredLocales() throws {

@@ -44,6 +44,7 @@ class NewWalletController: UITableViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        tableView.accessibilityLabel = NSLocalizedString("New wallet", comment: "Accessibility label for the new wallet form")
 
         // Uncomment the following line to preserve selection between presentations
         // self.clearsSelectionOnViewWillAppear = false
@@ -86,10 +87,10 @@ class NewWalletController: UITableViewController {
                             self.prevDelegate?.reloadTable()
                         }
                     } else {
-                        showAlert(title: "Unable to update wallet")
+                        showAlert(title: NSLocalizedString("Unable to update wallet", comment: "Wallet update failed alert"))
                     }
                 } else {
-                    showAlert(title: "Unable to update wallet")
+                    showAlert(title: NSLocalizedString("Unable to update wallet", comment: "Wallet update failed alert"))
                 }
                 return
             }
@@ -118,7 +119,7 @@ class NewWalletController: UITableViewController {
                         self.walletCollections.tableView.reloadData()
                     }
                 } else {
-                    showAlert(title: "Unable to create new wallet", message: "Your details weren't saved. Please review the values and try again.")
+                    showAlert(title: NSLocalizedString("Unable to create new wallet", comment: "Wallet creation failed alert"), message: NSLocalizedString("Your details weren't saved. Please review the values and try again.", comment: "Wallet creation failed message"))
                 }
             } else {
                 showAlert()
@@ -129,9 +130,9 @@ class NewWalletController: UITableViewController {
         }
     }
 
-    func showAlert(title: String = "Unable to create new wallet", message: String = "Please check all of the required fields") {
+    func showAlert(title: String = NSLocalizedString("Unable to create new wallet", comment: "Wallet creation failed alert"), message: String = NSLocalizedString("Please check all of the required fields", comment: "Missing wallet field validation")) {
         let alertView = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alertView.addAction(UIAlertAction(title: "Okay", style: .default))
+        alertView.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
         self.present(alertView, animated: true)
     }
     

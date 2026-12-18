@@ -17,17 +17,17 @@ enum AppearancePreference: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: return "System"
-        case .light: return "Light"
-        case .dark: return "Dark"
+        case .system: return NSLocalizedString("System", comment: "Appearance: follow device")
+        case .light: return NSLocalizedString("Light", comment: "Appearance: light")
+        case .dark: return NSLocalizedString("Dark", comment: "Appearance: dark")
         }
     }
 
     var detail: String {
         switch self {
-        case .system: return "Matches your device appearance."
-        case .light: return "Always use the light appearance."
-        case .dark: return "Always use the dark appearance."
+        case .system: return NSLocalizedString("Matches your device appearance.", comment: "Appearance detail: system")
+        case .light: return NSLocalizedString("Always use the light appearance.", comment: "Appearance detail: light")
+        case .dark: return NSLocalizedString("Always use the dark appearance.", comment: "Appearance detail: dark")
         }
     }
 }

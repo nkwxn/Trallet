@@ -64,7 +64,7 @@ class NewTransactionController: UITableViewController {
     // If we want to make it update transaction instead
     var transTBU: Transaction? {
         didSet {
-            self.navigationItem.title = "Update Transaction"
+            self.navigationItem.title = NSLocalizedString("Update Transaction", comment: "Navigation title when editing a transaction")
             
             // Set the values
             switch transTBU?.transType {
@@ -107,6 +107,7 @@ class NewTransactionController: UITableViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        tableView.accessibilityLabel = NSLocalizedString("Transaction form", comment: "Accessibility label for the transaction form")
         btnDone.accessibilityIdentifier = "SaveTransactionButton"
         navigationController?.isModalInPresentation = false
     }
@@ -148,8 +149,8 @@ class NewTransactionController: UITableViewController {
 
         guard let amount = self.amountMoney, !amount.isZero, !amount.isNegative else {
             showAlert(
-                title: "Unable to save transaction",
-                message: "Enter an amount greater than zero using the wallet currency."
+                title: NSLocalizedString("Unable to save transaction", comment: "Transaction save validation alert title"),
+                message: NSLocalizedString("Enter an amount greater than zero using the wallet currency.", comment: "Transaction amount validation message")
             )
             return
         }
@@ -205,12 +206,12 @@ class NewTransactionController: UITableViewController {
             return
         }
         let alert = UIAlertController(
-            title: "Discard changes?",
-            message: "Your unsaved transaction will be lost.",
+            title: NSLocalizedString("Discard changes?", comment: "Discard draft confirmation title"),
+            message: NSLocalizedString("Your unsaved transaction will be lost.", comment: "Discard draft confirmation message"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Keep Editing", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Discard", style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Keep Editing", comment: "Continue editing action"), style: .cancel))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Discard", comment: "Discard draft action"), style: .destructive) { [weak self] _ in
             self?.dismiss(animated: true)
         })
         present(alert, animated: true)
@@ -222,21 +223,21 @@ class NewTransactionController: UITableViewController {
     }
     
     // Show the alert
-    func showAlert(title: String = "Unable to create new transaction", message: String = "Please check all of the required fields") {
+    func showAlert(title: String = NSLocalizedString("Unable to create new transaction", comment: "Transaction validation alert title"), message: String = NSLocalizedString("Please check all of the required fields", comment: "Missing transaction field validation")) {
         let alertView = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alertView.addAction(UIAlertAction(title: "Okay", style: .default))
+        alertView.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
         self.present(alertView, animated: true)
     }
     
     func showSaveFailedAlert() {
-        let alertView = UIAlertController(title: "Couldn't save your changes", message: "Your changes are still here. Try again.", preferredStyle: .alert)
-        alertView.addAction(UIAlertAction(title: "Okay", style: .default))
+        let alertView = UIAlertController(title: NSLocalizedString("Couldn't save your changes", comment: "Transaction save failure title"), message: NSLocalizedString("Your changes are still here. Try again.", comment: "Transaction save failure message"), preferredStyle: .alert)
+        alertView.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
         self.present(alertView, animated: true)
     }
     
     func showProtectedEntryAlert() {
-        let alertView = UIAlertController(title: "Opening balance can't be edited", message: "This entry protects the starting cash of the wallet. Add a transaction instead.", preferredStyle: .alert)
-        alertView.addAction(UIAlertAction(title: "Okay", style: .default))
+        let alertView = UIAlertController(title: NSLocalizedString("Opening balance can't be edited", comment: "Protected opening balance title"), message: NSLocalizedString("This entry protects the starting cash of the wallet. Add a transaction instead.", comment: "Protected opening balance message"), preferredStyle: .alert)
+        alertView.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
         self.present(alertView, animated: true)
     }
     
@@ -253,11 +254,11 @@ class NewTransactionController: UITableViewController {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StandardCell", for: indexPath)
             
             // Configure the cell...
-            cell.textLabel?.text = "Category"
+            cell.textLabel?.text = NSLocalizedString("Category", comment: "Transaction form category row")
             cell.accessibilityIdentifier = "TransactionCategoryRow"
             if let type = self.type,
                let cat = self.category {
-                cell.detailTextLabel?.text = "\(type.rawValue): \(cat)"
+                cell.detailTextLabel?.text = "\(type.displayName): \(cat)"
             }
             
             return cell
@@ -276,7 +277,7 @@ class NewTransactionController: UITableViewController {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StandardCell", for: indexPath)
             
             // Configure the cell...
-            cell.textLabel?.text = "Location"
+            cell.textLabel?.text = NSLocalizedString("Location", comment: "Transaction form location row")
             cell.accessibilityIdentifier = "TransactionLocationRow"
             cell.detailTextLabel?.text = self.locationItem?.name ?? self.manualLocationName
             
@@ -295,14 +296,14 @@ class NewTransactionController: UITableViewController {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StandardCell", for: indexPath)
 
             // Configure the cell...
-            cell.textLabel?.text = "Payment Method"
+            cell.textLabel?.text = NSLocalizedString("Payment Method", comment: "Transaction form payment method row")
             cell.accessibilityIdentifier = "TransactionPaymentMethodRow"
             if self.type == .income {
-                cell.detailTextLabel?.text = "Cash (top-up)"
+                cell.detailTextLabel?.text = NSLocalizedString("Cash (top-up)", comment: "Payment method for income top-ups")
             } else if let trx = transTBU, trx.transPaymentMethod != nil {
-                cell.detailTextLabel?.text = trx.transPaymentMethod
+                cell.detailTextLabel?.text = trx.transPaymentMethod.map(PaymentMethod.localizedDisplayName(forPersisted:))
             } else if let paymentType = self.paymentType {
-                cell.detailTextLabel?.text = paymentType.rawValue
+                cell.detailTextLabel?.text = paymentType.displayName
             }
 
             return cell
@@ -367,21 +368,21 @@ class NewTransactionController: UITableViewController {
     // MARK: - Location Options
     
     private func presentLocationOptions() {
-        let sheet = UIAlertController(title: "Location", message: nil, preferredStyle: .actionSheet)
-        sheet.addAction(UIAlertAction(title: "Choose on Map", style: .default) { [weak self] _ in
+        let sheet = UIAlertController(title: NSLocalizedString("Location", comment: "Location options sheet title"), message: nil, preferredStyle: .actionSheet)
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Choose on Map", comment: "Pick location on map action"), style: .default) { [weak self] _ in
             self?.performSegue(withIdentifier: "openMap", sender: self)
         })
-        sheet.addAction(UIAlertAction(title: "Enter Name Manually", style: .default) { [weak self] _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Enter Name Manually", comment: "Type a location name action"), style: .default) { [weak self] _ in
             self?.promptManualLocation()
         })
-        sheet.addAction(UIAlertAction(title: "Clear Location", style: .destructive) { [weak self] _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Clear Location", comment: "Clear transaction location action"), style: .destructive) { [weak self] _ in
             self?.locationItem = nil
             self?.manualLocationName = nil
             self?.locationKeyword = nil
             self?.markDirty()
             self?.tableView.reloadRows(at: [IndexPath(row: 2, section: 0)], with: .automatic)
         })
-        sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
         if let popover = sheet.popoverPresentationController {
             popover.sourceView = tableView
             popover.sourceRect = tableView.rectForRow(at: IndexPath(row: 2, section: 0))
@@ -390,13 +391,13 @@ class NewTransactionController: UITableViewController {
     }
     
     private func promptManualLocation() {
-        let alert = UIAlertController(title: "Enter Location", message: nil, preferredStyle: .alert)
+        let alert = UIAlertController(title: NSLocalizedString("Enter Location", comment: "Manual location alert title"), message: nil, preferredStyle: .alert)
         alert.addTextField { field in
-            field.placeholder = "Location name"
+            field.placeholder = NSLocalizedString("Location name", comment: "Manual location name placeholder")
             field.accessibilityIdentifier = "ManualLocationField"
         }
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Save", style: .default) { [weak self, weak alert] _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Save", comment: "Save manual location action"), style: .default) { [weak self, weak alert] _ in
             guard let self = self else { return }
             let name = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines)
             self.locationItem = nil
@@ -419,18 +420,18 @@ class NewTransactionController: UITableViewController {
         case 4:
             // Top-ups are cash funding; card selection is not offered.
             guard self.type != .income else { return }
-            let actionSheet = UIAlertController(title: "Choose Payment Method", message: nil, preferredStyle: .actionSheet)
-            actionSheet.addAction(UIAlertAction(title: "Cash", style: .default, handler: { alert in
-                tableView.cellForRow(at: indexPath)?.detailTextLabel?.text = "Cash"
+            let actionSheet = UIAlertController(title: NSLocalizedString("Choose Payment Method", comment: "Payment method picker title"), message: nil, preferredStyle: .actionSheet)
+            actionSheet.addAction(UIAlertAction(title: PaymentMethod.cash.displayName, style: .default, handler: { alert in
+                tableView.cellForRow(at: indexPath)?.detailTextLabel?.text = PaymentMethod.cash.displayName
                 self.paymentType = .cash
                 self.markDirty()
             }))
-            actionSheet.addAction(UIAlertAction(title: "Credit Card", style: .default, handler: { alert in
-                tableView.cellForRow(at: indexPath)?.detailTextLabel?.text = "Credit Card"
+            actionSheet.addAction(UIAlertAction(title: PaymentMethod.card.displayName, style: .default, handler: { alert in
+                tableView.cellForRow(at: indexPath)?.detailTextLabel?.text = PaymentMethod.card.displayName
                 self.paymentType = .cc
                 self.markDirty()
             }))
-            actionSheet.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+            actionSheet.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel, handler: nil))
             self.present(actionSheet, animated: true, completion: nil)
         default:
             AppLog.ui.error("Unhandled transaction menu action")

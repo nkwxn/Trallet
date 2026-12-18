@@ -18,11 +18,11 @@ class SwitchCell: UITableViewCell {
         didSet {
             switch switchEnum {
             case .goingOverseas:
-                lblTitle.text = "Going Overseas?"
+                lblTitle.text = NSLocalizedString("Going Overseas?", comment: "New wallet toggle: overseas currencies")
             case .planUseCC:
-                lblTitle.text = "Planning to use Credit Card?"
+                lblTitle.text = NSLocalizedString("Planning to use Credit Card?", comment: "New wallet toggle: credit card")
             default:
-                lblTitle.text = "Unidentifiable"
+                lblTitle.text = NSLocalizedString("Unidentifiable", comment: "Fallback for an unknown wallet toggle")
             }
         }
     }

@@ -17,7 +17,7 @@ class WalletDetailController: UITableViewController {
     var cdWallet: Wallet! {
         didSet {
             if cdWallet.archivedAt != nil {
-                self.navigationItem.title = "\(cdWallet.walletName ?? "") (Archived)"
+                self.navigationItem.title = String(format: NSLocalizedString("%@ (Archived)", comment: "Wallet name with archived suffix"), cdWallet.walletName ?? "")
             } else {
                 self.navigationItem.title = cdWallet.walletName
             }
@@ -187,7 +187,7 @@ class WalletDetailController: UITableViewController {
         var items: [UIBarButtonItem] = []
         if let editItem = editItem {
             editItem.image = UIImage(systemName: "slider.horizontal.3")
-            editItem.title = "Edit"
+            editItem.title = NSLocalizedString("Edit", comment: "Edit wallet action")
             editItem.isEnabled = !isArchived
             items.append(editItem)
         }
@@ -200,7 +200,9 @@ class WalletDetailController: UITableViewController {
         )
 
         archiveItem.accessibilityIdentifier = "WalletArchiveButton"
-        archiveItem.accessibilityLabel = isArchived ? "Restore wallet" : "Archive wallet"
+        archiveItem.accessibilityLabel = isArchived
+            ? NSLocalizedString("Restore wallet", comment: "Restore archived wallet accessibility label")
+            : NSLocalizedString("Archive wallet", comment: "Archive wallet accessibility label")
 
         let options: UIBarButtonItem
         if let existingOptions = optionsItem {
@@ -212,7 +214,7 @@ class WalletDetailController: UITableViewController {
                 menu: makeWalletOptionsMenu()
             )
             item.accessibilityIdentifier = "WalletOptionsButton"
-            item.accessibilityLabel = "Wallet options"
+            item.accessibilityLabel = NSLocalizedString("Wallet options", comment: "Wallet options menu accessibility label")
             optionsItem = item
             options = item
         }
@@ -220,7 +222,9 @@ class WalletDetailController: UITableViewController {
         items.append(archiveItem)
 
         navigationItem.rightBarButtonItems = items
-        navigationItem.title = isArchived ? "\(cdWallet.walletName ?? "") (Archived)" : cdWallet.walletName ?? ""
+        navigationItem.title = isArchived
+            ? String(format: NSLocalizedString("%@ (Archived)", comment: "Wallet name with archived suffix"), cdWallet.walletName ?? "")
+            : cdWallet.walletName ?? ""
         floatingAddButton?.isHidden = isArchived
         updateFilterBookmark()
     }
@@ -240,7 +244,7 @@ class WalletDetailController: UITableViewController {
         searchController.searchResultsUpdater = self
         searchController.obscuresBackgroundDuringPresentation = false
         searchController.searchBar.delegate = self
-        searchController.searchBar.placeholder = "Search category or notes"
+        searchController.searchBar.placeholder = NSLocalizedString("Search category or notes", comment: "Transaction search field placeholder")
         searchController.searchBar.accessibilityIdentifier = "TransactionSearchField"
 
         // The filter lives in the search bar's bookmark slot, directly beside
@@ -276,21 +280,19 @@ class WalletDetailController: UITableViewController {
             Set(cdHelper.readAllTransactions(for: cdWallet, query: .all).flatMap { $0.compactMap { $0.transCategory } })
         ).filter { !$0.isEmpty }.sorted()
 
-        var hosting: UIHostingController<TransactionFilterSheet>?
         let sheet = TransactionFilterSheet(
             currency: currency,
             categories: categories,
             initialQuery: activeQuery,
             onApply: { [weak self] query in
                 self?.applyFilter(query)
-                hosting?.dismiss(animated: true)
+                self?.dismiss(animated: true)
             },
-            onCancel: {
-                hosting?.dismiss(animated: true)
+            onCancel: { [weak self] in
+                self?.dismiss(animated: true)
             }
         )
         let controller = UIHostingController(rootView: sheet)
-        hosting = controller
         present(controller, animated: true)
     }
 
@@ -315,7 +317,7 @@ class WalletDetailController: UITableViewController {
         ) { [weak self] _ in
             self?.setSort(.oldestFirst)
         }
-        return UIMenu(title: "Sort Transactions", children: [newest, oldest])
+        return UIMenu(title: NSLocalizedString("Sort Transactions", comment: "Sort menu title"), children: [newest, oldest])
     }
 
     private func setSort(_ order: TransactionSortOrder) {
@@ -334,7 +336,7 @@ class WalletDetailController: UITableViewController {
             button = UIButton(type: .system)
             button.setImage(UIImage(systemName: "arrow.up.arrow.down"), for: .normal)
             button.showsMenuAsPrimaryAction = true
-            button.accessibilityLabel = "Sort transactions"
+            button.accessibilityLabel = NSLocalizedString("Sort transactions", comment: "Sort transactions accessibility label")
             button.accessibilityIdentifier = "SortTransactionsButton"
             button.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
             cell.accessoryView = button
@@ -410,7 +412,7 @@ class WalletDetailController: UITableViewController {
 
     private func makeWalletOptionsMenu() -> UIMenu {
         let insights = UIAction(
-            title: "Insights",
+            title: NSLocalizedString("Insights", comment: "Wallet insights menu action"),
             image: UIImage(systemName: "chart.bar")
         ) { [weak self] _ in
             self?.presentInsights()
@@ -418,13 +420,13 @@ class WalletDetailController: UITableViewController {
         let exportDisabled = exportCoordinator == nil || exportCoordinator?.isExporting == true
         let exportAttributes: UIMenuElement.Attributes = exportDisabled ? [.disabled] : []
         let export = UIAction(
-            title: "Export CSV",
+            title: NSLocalizedString("Export CSV", comment: "Export wallet CSV menu action"),
             image: UIImage(systemName: "square.and.arrow.up"),
             attributes: exportAttributes
         ) { [weak self] _ in
             self?.requestExport()
         }
-        return UIMenu(title: "Wallet options", children: [insights, export])
+        return UIMenu(title: NSLocalizedString("Wallet options", comment: "Wallet options menu title"), children: [insights, export])
     }
 
     private func updateWalletOptionsMenu() {
@@ -434,8 +436,8 @@ class WalletDetailController: UITableViewController {
     private func presentInsights() {
         guard let snapshot = cdHelper.walletSnapshot(cdWallet) else {
             presentFeatureFailure(
-                title: "Unable to open insights",
-                message: "The wallet's financial data couldn't be read. Nothing was changed."
+                title: NSLocalizedString("Unable to open insights", comment: "Insights failure alert title"),
+                message: NSLocalizedString("The wallet's financial data couldn't be read. Nothing was changed.", comment: "Insights failure alert message")
             )
             return
         }
@@ -448,7 +450,7 @@ class WalletDetailController: UITableViewController {
             ledgerProvider: { try repository.ledger(forWallet: walletID) }
         )
         let controller = InsightsHostingController(rootView: InsightsView(model: model))
-        controller.navigationItem.title = "Insights"
+        controller.navigationItem.title = NSLocalizedString("Insights", comment: "Insights navigation title")
         controller.navigationItem.largeTitleDisplayMode = .always
         navigationController.pushViewController(controller, animated: true)
     }
@@ -456,15 +458,15 @@ class WalletDetailController: UITableViewController {
     private func requestExport() {
         guard let coordinator = exportCoordinator else {
             presentFeatureFailure(
-                title: "Unable to export wallet",
-                message: "Export is unavailable right now. Nothing was changed."
+                title: NSLocalizedString("Unable to export wallet", comment: "Export failure alert title"),
+                message: NSLocalizedString("Export is unavailable right now. Nothing was changed.", comment: "Export unavailable alert message")
             )
             return
         }
         guard let snapshot = cdHelper.walletSnapshot(cdWallet) else {
             presentFeatureFailure(
-                title: "Unable to export wallet",
-                message: "The wallet's financial data couldn't be read. Nothing was exported."
+                title: NSLocalizedString("Unable to export wallet", comment: "Export failure alert title"),
+                message: NSLocalizedString("The wallet's financial data couldn't be read. Nothing was exported.", comment: "Export data unreadable alert message")
             )
             return
         }
@@ -477,7 +479,7 @@ class WalletDetailController: UITableViewController {
 
     private func presentFeatureFailure(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: "Dismiss alert"), style: .default))
         present(alert, animated: true)
     }
 
@@ -487,11 +489,13 @@ class WalletDetailController: UITableViewController {
         let archiving = !isArchived
         guard cdHelper.setArchived(cdWallet, archived: archiving) else {
             let alert = UIAlertController(
-                title: archiving ? "Unable to archive wallet" : "Unable to restore wallet",
-                message: "Nothing was changed. Please try again.",
+                title: archiving
+                    ? NSLocalizedString("Unable to archive wallet", comment: "Archive wallet failure title")
+                    : NSLocalizedString("Unable to restore wallet", comment: "Restore wallet failure title"),
+                message: NSLocalizedString("Nothing was changed. Please try again.", comment: "Wallet mutation failure message"),
                 preferredStyle: .alert
             )
-            alert.addAction(UIAlertAction(title: "Okay", style: .default))
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
             present(alert, animated: true)
             return
         }
@@ -552,7 +556,7 @@ class WalletDetailController: UITableViewController {
         default:
             if showsEmptyResults {
                 let cell = tableView.dequeueReusableCell(withIdentifier: "EmptyResultCell", for: indexPath)
-                cell.textLabel?.text = "No transactions match your search"
+                cell.textLabel?.text = NSLocalizedString("No transactions match your search", comment: "Empty search results message")
                 cell.detailTextLabel?.text = nil
                 cell.accessibilityIdentifier = "NoTransactionResults"
                 return cell
@@ -605,34 +609,34 @@ class WalletDetailController: UITableViewController {
         // The protected opening balance entry is never deletable.
         if transaction.transCategory == CoreDataHelper.openingBalanceCategory { return nil }
 
-        let delete = UIContextualAction(style: .destructive, title: "Delete") { [weak self] _, _, completion in
+        let delete = UIContextualAction(style: .destructive, title: NSLocalizedString("Delete", comment: "Delete transaction action")) { [weak self] _, _, completion in
             // Complete the swipe first so the confirmation alert can present.
             completion(true)
             guard let self = self else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                 let alert = UIAlertController(
-                    title: "Delete Transaction?",
-                    message: "This permanently removes the transaction from the wallet.",
+                    title: NSLocalizedString("Delete Transaction?", comment: "Delete transaction confirmation title"),
+                    message: NSLocalizedString("This permanently removes the transaction from the wallet.", comment: "Delete transaction confirmation message"),
                     preferredStyle: .alert
                 )
-                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-                alert.addAction(UIAlertAction(title: "Delete", style: .destructive) { _ in
+                alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel))
+                alert.addAction(UIAlertAction(title: NSLocalizedString("Delete", comment: "Delete transaction action"), style: .destructive) { _ in
                     if self.cdHelper.deleteTransaction(transaction) {
                         self.tableView.reloadData()
                     } else {
                         let failure = UIAlertController(
-                            title: "Unable to delete transaction",
-                            message: "Nothing was removed. Please try again.",
+                            title: NSLocalizedString("Unable to delete transaction", comment: "Delete transaction failure title"),
+                            message: NSLocalizedString("Nothing was removed. Please try again.", comment: "Delete transaction failure message"),
                             preferredStyle: .alert
                         )
-                        failure.addAction(UIAlertAction(title: "Okay", style: .default))
+                        failure.addAction(UIAlertAction(title: NSLocalizedString("Okay", comment: "Dismiss alert"), style: .default))
                         self.present(failure, animated: true)
                     }
                 })
                 self.present(alert, animated: true)
             }
         }
-        delete.accessibilityLabel = "Delete transaction"
+        delete.accessibilityLabel = NSLocalizedString("Delete transaction", comment: "Delete transaction accessibility label")
         return UISwipeActionsConfiguration(actions: [delete])
     }
 

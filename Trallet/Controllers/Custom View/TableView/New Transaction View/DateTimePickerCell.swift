@@ -10,6 +10,15 @@ import UIKit
 enum DateTimeCategory: String {
     case dateExchanged = "Cash exchanged on"
     case dateTimeTransaction = "Date & Time"
+
+    var displayName: String {
+        switch self {
+        case .dateExchanged:
+            return NSLocalizedString("Cash exchanged on", comment: "Date picker label for FX conversion date")
+        case .dateTimeTransaction:
+            return NSLocalizedString("Date & Time", comment: "Transaction date and time picker label")
+        }
+    }
 }
 
 class DateTimePickerCell: UITableViewCell {
@@ -17,7 +26,7 @@ class DateTimePickerCell: UITableViewCell {
     
     var category: DateTimeCategory! {
         didSet {
-            titleLabel.text = category.rawValue
+            titleLabel.text = category.displayName
         }
     }
 

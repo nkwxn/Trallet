@@ -62,7 +62,7 @@ struct InsightsView: View {
             Text("Insights unavailable")
                 .font(AppTypography.sectionHeading)
                 .foregroundStyle(AppColors.primaryText)
-            InlineErrorView(message: message, retryTitle: "Retry") {
+            InlineErrorView(message: message, retryTitle: NSLocalizedString("Retry", comment: "Retry insights load action")) {
                 model.refresh()
             }
         }
@@ -143,11 +143,11 @@ struct InsightsView: View {
         let hasFunding = wallet.summary.incomeTotal.minorUnits > 0
             || wallet.summary.cashAvailable.minorUnits > 0
         let message = hasFunding
-            ? "Funding is recorded, but there are no expenses yet. Add an expense to see spending insights."
-            : "Add an expense to see spending by category, day, and payment method."
+            ? NSLocalizedString("Funding is recorded, but there are no expenses yet. Add an expense to see spending insights.", comment: "Insights empty state with funding")
+            : NSLocalizedString("Add an expense to see spending by category, day, and payment method.", comment: "Insights empty state without expenses")
         return EmptyStateView(
             symbol: "chart.bar.xaxis",
-            title: "No expenses yet",
+            title: NSLocalizedString("No expenses yet", comment: "Insights empty state title"),
             message: message
         )
         .background(AppColors.cardBackground)
@@ -159,7 +159,7 @@ struct InsightsView: View {
 
     private func categoryCard(report: SpendingReport) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.medium) {
-            sectionHeading("Spending by category")
+            sectionHeading(NSLocalizedString("Spending by category", comment: "Insights section heading"))
             VStack(alignment: .leading, spacing: AppSpacing.medium) {
                 ForEach(Array(report.categories.enumerated()), id: \.offset) { _, row in
                     categoryRow(row)
@@ -223,7 +223,7 @@ struct InsightsView: View {
 
     private func timeCard(report: SpendingReport) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.medium) {
-            sectionHeading("Spending over time")
+            sectionHeading(NSLocalizedString("Spending over time", comment: "Insights section heading"))
 
             if !report.days.isEmpty {
                 Text(datedSummary(report))
@@ -324,9 +324,9 @@ struct InsightsView: View {
 
     private func paymentCard(report: SpendingReport) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.medium) {
-            sectionHeading("Payment methods")
+            sectionHeading(NSLocalizedString("Payment methods", comment: "Insights section heading"))
             paymentRow(
-                title: "Cash",
+                title: NSLocalizedString("Cash", comment: "Insights payment method: cash"),
                 symbol: "banknote.fill",
                 money: report.cashExpenses,
                 percentage: report.cashPercentage,
@@ -334,7 +334,7 @@ struct InsightsView: View {
                 amountIdentifier: "InsightsCashAmount"
             )
             paymentRow(
-                title: "Card",
+                title: NSLocalizedString("Card", comment: "Insights payment method: card"),
                 symbol: "creditcard.fill",
                 money: report.cardExpenses,
                 percentage: report.cardPercentage,
@@ -385,36 +385,36 @@ struct InsightsView: View {
         switch report.homeEquivalent {
         case .complete(let homeCurrency, let total, let convertedCount, let totalCount):
             homeValueCard(
-                title: "Home currency equivalent",
+                title: NSLocalizedString("Home currency equivalent", comment: "Insights home currency card title"),
                 homeCurrency: homeCurrency,
                 money: total,
-                note: "\(convertedCount) of \(totalCount) expenses converted using stored exchange rates.",
+                note: String(format: NSLocalizedString("%ld of %ld expenses converted using stored exchange rates.", comment: "Insights home equivalent note"), convertedCount, totalCount),
                 identifier: "InsightsHomeEquivalentComplete"
             )
         case .partial(let homeCurrency, let subtotal, let convertedCount, let totalCount):
             homeValueCard(
-                title: "Converted subtotal",
+                title: NSLocalizedString("Converted subtotal", comment: "Insights partial home currency card title"),
                 homeCurrency: homeCurrency,
                 money: subtotal,
-                note: "\(convertedCount) of \(totalCount) expenses converted using stored exchange rates. This is not the full trip total.",
+                note: String(format: NSLocalizedString("%ld of %ld expenses converted using stored exchange rates. This is not the full trip total.", comment: "Insights partial home equivalent note"), convertedCount, totalCount),
                 identifier: "InsightsHomeEquivalentPartial"
             )
         case .unavailable(.mixedHomeCurrencies(let codes)):
             homeUnavailableCard(
-                message: "Home currency equivalent is unavailable because stored rates use different home currencies (\(codes.joined(separator: ", ")))."
+                message: String(format: NSLocalizedString("Home currency equivalent is unavailable because stored rates use different home currencies (%@).", comment: "Insights mixed home currencies message"), codes.joined(separator: ", "))
             )
         case .unavailable(.invalidStoredSnapshot):
             homeUnavailableCard(
-                message: "Home currency equivalent is unavailable because stored exchange-rate data needs attention."
+                message: NSLocalizedString("Home currency equivalent is unavailable because stored exchange-rate data needs attention.", comment: "Insights invalid stored rate message")
             )
         case .unavailable(.conversionOverflow):
             homeUnavailableCard(
-                message: "Home currency equivalent is unavailable because the converted amount is too large to display safely."
+                message: NSLocalizedString("Home currency equivalent is unavailable because the converted amount is too large to display safely.", comment: "Insights overflow message")
             )
         case .unavailable(.noStoredRates):
             if wallet.homeCurrency != nil {
                 homeUnavailableCard(
-                    message: "Home currency equivalent is unavailable because no expenses have stored exchange rates."
+                    message: NSLocalizedString("Home currency equivalent is unavailable because no expenses have stored exchange rates.", comment: "Insights no stored rates message")
                 )
             }
         case .unavailable(.noExpenses):
@@ -450,7 +450,7 @@ struct InsightsView: View {
 
     private func homeUnavailableCard(message: String) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.small) {
-            sectionHeading("Home currency equivalent")
+            sectionHeading(NSLocalizedString("Home currency equivalent", comment: "Insights home currency card title"))
             Text(message)
                 .font(AppTypography.supportingValue)
                 .foregroundStyle(AppColors.secondaryText)

@@ -19,33 +19,33 @@ struct PrivacyView: View {
     private let items: [Item] = [
         Item(
             symbol: "iphone",
-            title: "Stored on this device",
-            detail: "Your wallets, transactions, budgets, receipts and saved places are stored on this device inside Trallet."
+            title: NSLocalizedString("Stored on this device", comment: "Privacy statement title"),
+            detail: NSLocalizedString("Your wallets, transactions, budgets, receipts and saved places are stored on this device inside Trallet.", comment: "Privacy statement: local storage")
         ),
         Item(
             symbol: "person.crop.circle.badge.checkmark",
-            title: "No account needed",
-            detail: "You don't need an account, and Trallet has no analytics, tracking or advertising."
+            title: NSLocalizedString("No account needed", comment: "Privacy statement title"),
+            detail: NSLocalizedString("You don't need an account, and Trallet has no analytics, tracking or advertising.", comment: "Privacy statement: no account")
         ),
         Item(
             symbol: "camera",
-            title: "Optional permissions",
-            detail: "Receipts and locations are optional. Trallet asks for camera or location access only when you use those features, and you can keep recording expenses if you deny them."
+            title: NSLocalizedString("Optional permissions", comment: "Privacy statement title"),
+            detail: NSLocalizedString("Receipts and locations are optional. Trallet asks for camera or location access only when you use those features, and you can keep recording expenses if you deny them.", comment: "Privacy statement: optional permissions")
         ),
         Item(
             symbol: "wifi.slash",
-            title: "Works offline",
-            detail: "Core expense tracking works offline. Searching for a place uses Apple's Maps service, which needs a network connection; you can always type a place name instead."
+            title: NSLocalizedString("Works offline", comment: "Privacy statement title"),
+            detail: NSLocalizedString("Core expense tracking works offline. Searching for a place uses Apple's Maps service, which needs a network connection; you can always type a place name instead.", comment: "Privacy statement: offline")
         ),
         Item(
             symbol: "square.and.arrow.up",
-            title: "Exports and sharing",
-            detail: "A CSV export includes the selected wallet's full transaction history, amounts, categories, payment methods, notes, and any stored exchange-rate details. Receipt images, locations, and coordinates are not included. Anything you export or share is a copy outside Trallet; resetting Trallet does not delete those copies."
+            title: NSLocalizedString("Exports and sharing", comment: "Privacy statement title"),
+            detail: NSLocalizedString("A CSV export includes the selected wallet's full transaction history, amounts, categories, payment methods, notes, and any stored exchange-rate details. Receipt images, locations, and coordinates are not included. Anything you export or share is a copy outside Trallet; resetting Trallet does not delete those copies.", comment: "Privacy statement: exports")
         ),
         Item(
             symbol: "externaldrive.badge.timemachine",
-            title: "Device backups",
-            detail: "Depending on your device settings, iCloud or computer backups may contain Trallet data. Resetting Trallet does not change those backups."
+            title: NSLocalizedString("Device backups", comment: "Privacy statement title"),
+            detail: NSLocalizedString("Depending on your device settings, iCloud or computer backups may contain Trallet data. Resetting Trallet does not change those backups.", comment: "Privacy statement: backups")
         )
     ]
 

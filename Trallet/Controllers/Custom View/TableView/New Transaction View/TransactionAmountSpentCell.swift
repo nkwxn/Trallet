@@ -19,6 +19,10 @@ class TransactionAmountSpentCell: UITableViewCell {
             currency = cdWallet.walletBaseCurrency.flatMap(CurrencyMetadata.init)
             lblCurrency.text = cdWallet.walletBaseCurrency ?? "---"
             AppTypography.apply(lblCurrency, style: .subheadline, weight: .semibold)
+            txtFieldAmount.accessibilityLabel = String(
+                format: NSLocalizedString("Amount in %@", comment: "Transaction amount field accessibility label"),
+                cdWallet.walletBaseCurrency ?? ""
+            )
         }
     }
 
@@ -29,8 +33,9 @@ class TransactionAmountSpentCell: UITableViewCell {
         txtFieldAmount.delegate = self
         txtFieldAmount.keyboardType = .decimalPad
         txtFieldAmount.addTarget(self, action: #selector(TransactionAmountSpentCell.textFieldDidChange(_:)), for: .editingChanged)
-        lblTitle.text = "Amount"
+        lblTitle.text = NSLocalizedString("Amount", comment: "Transaction amount field label")
         AppTypography.apply(lblTitle, style: .body, weight: .semibold)
+        txtFieldAmount.accessibilityLabel = NSLocalizedString("Amount", comment: "Transaction amount field accessibility label")
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {

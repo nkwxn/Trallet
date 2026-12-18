@@ -116,10 +116,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let seedAudit = arguments.contains("-uitest-seed-audit")
         let seedPhase4Focused = arguments.contains("-uitest-seed-phase4-focused")
         let seedPhase4 = arguments.contains("-uitest-seed-phase4") || seedPhase4Focused
-        guard seedBasic || seedAudit || seedPhase4 else { return }
+        let seedPerformance = arguments.contains("-uitest-seed-perf-1000")
+        guard seedBasic || seedAudit || seedPhase4 || seedPerformance else { return }
         let context = container.viewContext
         let walletRequest = NSFetchRequest<Wallet>(entityName: "Wallet")
         guard let walletCount = try? context.count(for: walletRequest), walletCount == 0 else { return }
+
+        if seedPerformance {
+            seedPerformanceData(in: context)
+            return
+        }
 
         if seedPhase4 {
             seedPhase4Data(in: context, focusedOnly: seedPhase4Focused)
@@ -138,6 +144,41 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             helper.createTransaction(wallet, for: .expense, category: "Food", date: Date(timeIntervalSince1970: 1_700_000_000), amount: 25, paymentMethod: .cash)
             helper.createTransaction(wallet, for: .expense, category: "Transport", date: Date(timeIntervalSince1970: 1_700_086_400), amount: 10, paymentMethod: .cash)
             helper.createTransaction(wallet, for: .income, category: "Top up", date: Date(timeIntervalSince1970: 1_700_086_400), amount: 100, paymentMethod: .cash)
+        }
+    }
+
+    private func seedPerformanceData(in context: NSManagedObjectContext) {
+        guard let usd = CurrencyMetadata(code: "USD") else { return }
+        let repository = CoreDataLedgerRepository(context: context)
+        let baseDate = Date(timeIntervalSince1970: 1_700_000_000)
+        guard let wallet = try? repository.createWallet(WalletDraft(
+            name: "Benchmark Trip",
+            currency: usd,
+            openingBalance: Money(minorUnits: 500_000, currency: usd),
+            thumbText: "BT",
+            createdAt: baseDate
+        )) else { return }
+        let categories = ["Food & drinks", "Transport", "Accommodation", "Shopping", "Activities", "Other"]
+        let attachment = AttachmentDraft(
+            data: Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]),
+            mimeType: "image/png",
+            capturedAt: baseDate
+        )
+        for index in 0..<1_000 {
+            let kind: TransactionKind = index % 7 == 0 ? .cardExpense : .cashExpense
+            let date = baseDate.addingTimeInterval(Double(index % 45) * 86_400 + Double(index % 86_400))
+            let hasAttachment = index % 25 == 0
+            _ = try? repository.createTransaction(TransactionDraft(
+                walletID: wallet.id,
+                kind: kind,
+                amount: Money(minorUnits: Int64(1_250 + (index % 900)), currency: usd),
+                category: categories[index % categories.count],
+                date: date,
+                paymentMethod: PaymentMethod.forKind(kind),
+                notes: index % 3 == 0 ? "Synthetic benchmark note \(index)" : nil,
+                attachments: hasAttachment ? [attachment] : [],
+                replacesAttachments: hasAttachment
+            ))
         }
     }
 

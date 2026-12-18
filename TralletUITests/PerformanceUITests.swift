@@ -1,7 +1,8 @@
 import XCTest
 
-/// Cold-launch benchmark for the PRD §7 target: launch to a usable wallet list
-/// within 2 seconds. Isolated store and preferences are used per run.
+/// End-to-end interaction timing, stress and reliability checks on the
+/// isolated synthetic store. These run on the simulator for development and
+/// on a physical device with the same scheme/destination.
 final class PerformanceUITests: XCTestCase {
     private var storePath = ""
     private var defaultsSuite = ""
@@ -28,6 +29,23 @@ final class PerformanceUITests: XCTestCase {
         UserDefaults(suiteName: defaultsSuite)?.removePersistentDomain(forName: defaultsSuite)
     }
 
+    // MARK: - Helpers
+
+    private func launch(seed: String) {
+        app.launchArguments.append(seed)
+        app.launch()
+    }
+
+    private func openWallet(named name: String) {
+        let walletsTab = app.buttons["Wallets"].firstMatch
+        if walletsTab.exists { walletsTab.tap() }
+        let list = app.tables["WalletList"]
+        let cell = list.cells.containing(.staticText, identifier: name).firstMatch
+        XCTAssertTrue(cell.waitForExistence(timeout: 15), "Wallet not found: \(name)")
+        cell.tap()
+        XCTAssertTrue(app.navigationBars[name].waitForExistence(timeout: 10))
+    }
+
     private func waitForUsableWalletList(timeout: TimeInterval = 5) -> Bool {
         let list = app.tables["WalletList"]
         let emptyTitle = app.staticTexts
@@ -40,6 +58,35 @@ final class PerformanceUITests: XCTestCase {
         }
         return false
     }
+
+    private func transactionRows() -> XCUIElementQuery {
+        app.tables["TransactionHistory"].cells.matching(identifier: "TransactionRow")
+    }
+
+    private func waitForRowCount(_ expected: Int, timeout: TimeInterval = 8) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while transactionRows().count != expected && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        XCTAssertEqual(transactionRows().count, expected)
+    }
+
+    private func fillExpenseForm(amount: String) {
+        let addButton = app.buttons["AddTransactionButton"].firstMatch
+        XCTAssertTrue(addButton.waitForExistence(timeout: 10))
+        addButton.tap()
+        XCTAssertTrue(app.navigationBars["New Transaction"].waitForExistence(timeout: 5))
+        app.tables.cells["TransactionCategoryRow"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Categories"].waitForExistence(timeout: 5))
+        app.tables.staticTexts["Food"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["New Transaction"].waitForExistence(timeout: 5))
+        let amountField = app.textFields["TransactionAmountField"].firstMatch
+        XCTAssertTrue(amountField.waitForExistence(timeout: 5))
+        amountField.tap()
+        amountField.typeText(amount)
+    }
+
+    // MARK: - Cold launch
 
     func testColdLaunchToUsableWalletListMetric() {
         let options = XCTMeasureOptions()
@@ -63,6 +110,85 @@ final class PerformanceUITests: XCTestCase {
             app.launch()
             XCTAssertTrue(waitForUsableWalletList(), "Wallet list did not become usable")
             app.terminate()
+        }
+    }
+
+    // MARK: - Thousand-row scrolling
+
+    func testScrollingThousandTransactionsMetric() {
+        launch(seed: "-uitest-seed-perf-1000")
+        openWallet(named: "Benchmark Trip")
+        let options = XCTMeasureOptions()
+        options.iterationCount = 3
+        measure(metrics: [XCTClockMetric(), XCTMemoryMetric()], options: options) {
+            app.swipeUp()
+            app.swipeUp()
+            app.swipeUp()
+        }
+        XCTAssertTrue(transactionRows().firstMatch.exists)
+    }
+
+    // MARK: - End-to-end save
+
+    func testEndToEndSaveInteractionMetric() {
+        launch(seed: "-uitest-seed-audit")
+        openWallet(named: "Audit Trip")
+        var expectedRows = transactionRows().count
+        let options = XCTMeasureOptions()
+        options.iterationCount = 3
+        measure(metrics: [XCTClockMetric()], options: options) {
+            fillExpenseForm(amount: "12")
+            let save = app.navigationBars["New Transaction"].buttons["SaveTransactionButton"]
+            XCTAssertTrue(save.waitForExistence(timeout: 5))
+            save.tap()
+            XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
+            expectedRows += 1
+            waitForRowCount(expectedRows)
+        }
+        XCTAssertEqual(transactionRows().count, expectedRows)
+    }
+
+    // MARK: - Reliability
+
+    func testRapidRepeatedSavesCreateSingleTransaction() {
+        launch(seed: "-uitest-seed-audit")
+        openWallet(named: "Audit Trip")
+        let initialRows = transactionRows().count
+        fillExpenseForm(amount: "19")
+        let save = app.navigationBars["New Transaction"].buttons["SaveTransactionButton"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        // Double-tap fires two save actions back-to-back; the form must guard
+        // against duplicate submissions.
+        save.doubleTap()
+        XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
+        waitForRowCount(initialRows + 1)
+        app.terminate()
+        app.launchArguments.removeLast()
+        app.launchArguments.append("-uitest-seed-audit")
+        app.launch()
+        openWallet(named: "Audit Trip")
+        waitForRowCount(initialRows + 1)
+    }
+
+    func testBackgroundForegroundAndRepeatedRelaunchPreserveData() {
+        launch(seed: "-uitest-seed-audit")
+        openWallet(named: "Audit Trip")
+        let initialRows = transactionRows().count
+        XCTAssertEqual(initialRows, 4)
+
+        XCUIDevice.shared.press(.home)
+        let backgrounded = NSPredicate(format: "state == %d", XCUIApplication.State.runningBackground.rawValue)
+        expectation(for: backgrounded, evaluatedWith: app)
+        waitForExpectations(timeout: 5)
+        app.activate()
+        XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 10))
+        XCTAssertEqual(transactionRows().count, initialRows)
+
+        for _ in 0..<2 {
+            app.terminate()
+            app.launch()
+            openWallet(named: "Audit Trip")
+            XCTAssertEqual(transactionRows().count, initialRows)
         }
     }
 }

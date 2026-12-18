@@ -313,3 +313,12 @@ Describes the Insights and CSV export experience actually implemented. Existing 
 
 - Simulated light and dark appearances render the card hierarchy, chart, category/payment bars and share/progress sheets with sufficient token contrast and explicit labels. Screenshots: `Reports/screenshots/phase4/` (overview, chart/payment methods, funding-only, archived/long category, unknown dates, partial home coverage, dark overview/chart, AX XXXL, export confirmation/share sheet).
 - Dynamic Type: category rows stack at accessibility sizes; headings and amounts wrap without truncation. A focused Insights journey was verified at accessibility-extra-extra-extra-large; the full multi-wallet UI suite was not run at that size. VoiceOver labels are implemented and checked via accessibility element labels in UI tests, not a device voice pass. Increased contrast, iPad/landscape and physical-device checks remain Phase 5/manual.
+
+
+## 13. Phase 5 accessibility/design hardening details (2026-12-17, S020)
+
+- Legacy UIKit labels, text fields and buttons in storyboards/XIBs use Dynamic Type text styles (`UICTFontTextStyle*`) with `adjustsFontForContentSizeCategory`; the fixed 97 pt wallet thumbnail glyph and emoji picker glyphs stay non-scaling by design. `WalletCell` applies `AppTypography` to name/balance in `awakeFromNib`.
+- Contrast: payment-method detail text uses `AppColors.primaryTextUIColor`; destructive Reset All Data uses `AppColors.expenseText`; disabled `PrimaryActionButton` uses `primaryText` on `borderSubtle` via `PrimaryActionButtonStyle`; Form section headers/footers and helper text use `FormSectionHeader`/`AppColors.secondaryText` (measured ~5.8:1 on `BackgroundColor` light).
+- Filter/Budget toolbar Cancel/Apply use plain `.font(.body)` labels with `.fixedSize(horizontal: true)` so glass toolbar styling does not lower contrast or truncate on iPad. Filter sheet dismissal is handled by the presenting `WalletDetailController` (`self.dismiss`). On iPad the search field collapses into a Search button; the filter sits beside it once opened.
+- Profile list adds a bottom safe-area inset so the final rows can scroll above the floating tab bar.
+- Known limitation (M5-7): at the largest accessibility text size `WalletStatusCell` summary labels can truncate horizontally.

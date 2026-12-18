@@ -69,6 +69,15 @@ final class Phase5UITests: XCTestCase {
 
     private func openFilters() {
         let bookmark = app.buttons["filter"].firstMatch
+        if !bookmark.waitForExistence(timeout: 3) {
+            // iPadOS collapses the inline search field into a Search button.
+            let searchButton = app.navigationBars.buttons.matching(
+                NSPredicate(format: "label CONTAINS[c] 'search' OR identifier CONTAINS[c] 'search'")
+            ).firstMatch
+            if searchButton.exists, searchButton.isHittable {
+                searchButton.tap()
+            }
+        }
         XCTAssertTrue(bookmark.waitForExistence(timeout: 10))
         bookmark.tap()
         XCTAssertTrue(app.navigationBars["Filters"].waitForExistence(timeout: 5))
@@ -253,15 +262,43 @@ final class Phase5UITests: XCTestCase {
 
         openFilters()
         attachScreenshot(named: "Phase5_Filters")
-        app.navigationBars["Filters"].buttons["Cancel"].tap()
+        let filtersNavBar = app.navigationBars["Filters"]
+        let filtersGone = NSPredicate(format: "exists == false")
+        filtersNavBar.buttons["Cancel"].tap()
+        let tapDeadline = Date().addingTimeInterval(1.5)
+        while filtersNavBar.exists && Date() < tapDeadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        if filtersNavBar.exists {
+            // iPadOS form-sheet toolbar buttons can report an offset
+            // accessibility frame; tap the visible top-leading button region.
+            filtersNavBar.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap()
+        }
+        expectation(for: filtersGone, evaluatedWith: app.navigationBars["Filters"])
+        waitForExpectations(timeout: 5)
         XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
 
         let budgetCard = app.descendants(matching: .any).matching(identifier: "SetBudgetCard").firstMatch
         if budgetCard.waitForExistence(timeout: 5) {
+            let hittableDeadline = Date().addingTimeInterval(5)
+            while !budgetCard.isHittable && Date() < hittableDeadline {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+            }
+            // At the largest accessibility text sizes the floating tab bar can
+            // overlap the card's tap point; scroll it up before tapping.
+            app.swipeUp()
             budgetCard.tap()
-            XCTAssertTrue(app.navigationBars["Trip Budget"].waitForExistence(timeout: 5))
+            let budgetNav = app.navigationBars["Trip Budget"]
+            XCTAssertTrue(budgetNav.waitForExistence(timeout: 5))
             attachScreenshot(named: "Phase5_BudgetEditor")
-            app.navigationBars["Trip Budget"].buttons["Cancel"].tap()
+            let cancelBudget = app.buttons["BudgetCancelButton"].firstMatch
+            if cancelBudget.waitForExistence(timeout: 3) {
+                cancelBudget.tap()
+            } else {
+                budgetNav.buttons["Cancel"].tap()
+            }
+            expectation(for: filtersGone, evaluatedWith: budgetNav)
+            waitForExpectations(timeout: 5)
             XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
         }
 
@@ -283,5 +320,17 @@ final class Phase5UITests: XCTestCase {
             XCTAssertTrue(app.navigationBars["Privacy"].waitForExistence(timeout: 5))
             attachScreenshot(named: "Phase5_Privacy")
         }
+    }
+
+    func testCaptureLandscapeWalletScreens() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launch(seed: true)
+        let list = app.tables["WalletList"]
+        XCTAssertTrue(list.waitForExistence(timeout: 10))
+        attachScreenshot(named: "Phase5_Landscape_WalletList")
+        openAuditWallet()
+        attachScreenshot(named: "Phase5_Landscape_WalletDetail")
+        XCUIDevice.shared.orientation = .portrait
+        XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
     }
 }

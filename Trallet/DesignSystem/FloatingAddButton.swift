@@ -44,7 +44,7 @@ final class FloatingAddButton: UIView {
         button.tintColor = AppColors.onActionFillUIColor
         button.backgroundColor = .clear
         button.accessibilityIdentifier = "AddTransactionButton"
-        button.accessibilityLabel = "Add Transaction"
+        button.accessibilityLabel = NSLocalizedString("Add Transaction", comment: "Floating add-transaction button accessibility label")
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(handleTap), for: .touchUpInside)
 

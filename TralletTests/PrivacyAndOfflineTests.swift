@@ -33,12 +33,13 @@ final class PrivacyAndOfflineTests: XCTestCase {
         let info = try XCTUnwrap(appBundle.infoDictionary)
         for key in [
             "NSCameraUsageDescription",
-            "NSLocationWhenInUseUsageDescription",
-            "NSPhotoLibraryUsageDescription"
+            "NSLocationWhenInUseUsageDescription"
         ] {
             let value = try XCTUnwrap(info[key] as? String, "Missing usage description: \(key)")
             XCTAssertFalse(value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
+        // Receipts use PHPicker, which requires no photo-library permission.
+        XCTAssertNil(info["NSPhotoLibraryUsageDescription"])
         XCTAssertNil(info["NSAppTransportSecurity"], "No network calls should require ATS exceptions")
         XCTAssertEqual(info["CFBundleDevelopmentRegion"] as? String, "en")
         XCTAssertEqual(info["UILaunchScreen"] as? [String: String], ["UIColorName": "BackgroundColor"])

@@ -62,6 +62,19 @@ struct EmptyStateView: View {
     }
 }
 
+// MARK: - FormSectionHeader
+
+/// Consistent, high-contrast Form section heading that keeps Dynamic Type.
+struct FormSectionHeader: View {
+    let title: LocalizedStringKey
+
+    var body: some View {
+        Text(title)
+            .font(.subheadline)
+            .foregroundStyle(AppColors.secondaryText)
+    }
+}
+
 // MARK: - InlineErrorView
 
 struct InlineErrorView: View {
@@ -101,7 +114,7 @@ struct PrimaryActionButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(AppTypography.rowButton)
-            .foregroundStyle(AppColors.onActionFill)
+            .foregroundStyle(isEnabled ? AppColors.onActionFill : AppColors.primaryText)
             .frame(maxWidth: .infinity, minHeight: AppMetrics.minimumTouchTarget)
             .padding(.horizontal, AppSpacing.medium)
             .background(isEnabled ? AppColors.actionFill : AppColors.borderSubtle)
@@ -122,18 +135,13 @@ struct PrimaryActionButton: View {
                 if isSaving {
                     ProgressView()
                         .controlSize(.small)
-                        .tint(AppColors.onActionFill)
+                        .tint(isEnabled ? AppColors.onActionFill : AppColors.primaryText)
                         .accessibilityHidden(true)
                 }
                 Text(isSaving ? "Saving…" : title)
             }
-            .font(AppTypography.rowButton)
-            .foregroundStyle(AppColors.onActionFill)
-            .frame(maxWidth: .infinity, minHeight: AppMetrics.minimumTouchTarget)
         }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.roundedRectangle(radius: AppRadius.input))
-        .tint(AppColors.actionFill)
+        .buttonStyle(PrimaryActionButtonStyle(isEnabled: isEnabled && !isSaving))
         .disabled(!isEnabled || isSaving)
     }
 }
@@ -233,7 +241,7 @@ struct TransactionRow: View {
     private var isFunding: Bool { transaction.kind.isFunding }
 
     private var dateText: String {
-        guard let date = transaction.date else { return "Unknown date" }
+        guard let date = transaction.date else { return NSLocalizedString("Unknown date", comment: "Legacy transaction date placeholder") }
         let df = DateFormatter()
         df.dateStyle = .medium
         df.timeStyle = .short

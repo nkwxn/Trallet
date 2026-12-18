@@ -80,16 +80,16 @@ final class BudgetViewModel {
         guard !isReadOnly, phase == .editing else { return false }
         guard let draft = draft else {
             if draftText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                validationMessage = "Enter a budget amount."
+                validationMessage = NSLocalizedString("Enter a budget amount.", comment: "Budget validation: empty")
             }
             return false
         }
         guard draft.minorUnits > 0 else {
-            validationMessage = "Budget must be greater than zero."
+            validationMessage = NSLocalizedString("Budget must be greater than zero.", comment: "Budget validation: positive amount")
             return false
         }
         guard draft.currency.code == wallet.currency.code else {
-            validationMessage = "Enter the budget in \(wallet.currency.code)."
+            validationMessage = String(format: NSLocalizedString("Enter the budget in %@.", comment: "Budget validation: currency code"), wallet.currency.code)
             return false
         }
         phase = .saving
@@ -138,7 +138,7 @@ final class BudgetViewModel {
             guard parsed.minorUnits > 0 else {
                 draft = nil
                 preview = nil
-                validationMessage = "Budget must be greater than zero."
+                validationMessage = NSLocalizedString("Budget must be greater than zero.", comment: "Budget validation: positive amount")
                 return
             }
             draft = parsed
@@ -151,7 +151,7 @@ final class BudgetViewModel {
         } catch {
             draft = nil
             preview = nil
-            validationMessage = "Enter a valid amount greater than zero."
+            validationMessage = NSLocalizedString("Enter a valid amount greater than zero.", comment: "Budget validation: invalid amount")
         }
     }
 
@@ -198,32 +198,32 @@ final class BudgetViewModel {
         switch error {
         case .fractionalDigitsExceeded(let maximum):
             return maximum == 0
-                ? "\(currency.code) amounts cannot include decimal places."
-                : "Use at most \(maximum) decimal places for \(currency.code)."
+                ? String(format: NSLocalizedString("%@ amounts cannot include decimal places.", comment: "Budget validation: zero-decimal currency"), currency.code)
+                : String(format: NSLocalizedString("Use at most %ld decimal places for %@.", comment: "Budget validation: decimal places limit"), maximum, currency.code)
         case .overflow:
-            return "That amount is too large."
+            return NSLocalizedString("That amount is too large.", comment: "Budget validation: overflow")
         case .negativeAmountNotAllowed:
-            return "Budget must be greater than zero."
+            return NSLocalizedString("Budget must be greater than zero.", comment: "Budget validation: positive amount")
         default:
-            return "Enter a valid amount greater than zero."
+            return NSLocalizedString("Enter a valid amount greater than zero.", comment: "Budget validation: invalid amount")
         }
     }
 
     private static func failureMessage(for error: Error) -> String {
         guard let repositoryError = error as? RepositoryError else {
-            return "Your budget couldn't be saved. Nothing was changed. Please try again."
+            return NSLocalizedString("Your budget couldn't be saved. Nothing was changed. Please try again.", comment: "Budget save failure") 
         }
         switch repositoryError {
         case .archivedReadOnly:
-            return "This wallet is archived. Restore it to change its budget."
+            return NSLocalizedString("This wallet is archived. Restore it to change its budget.", comment: "Budget failure: archived wallet")
         case .notFound:
-            return "This wallet is no longer available."
+            return NSLocalizedString("This wallet is no longer available.", comment: "Budget failure: wallet unavailable")
         case .validation(.amountCurrencyMismatch):
-            return "The budget must use the wallet's currency."
+            return NSLocalizedString("The budget must use the wallet's currency.", comment: "Budget failure: currency mismatch")
         case .validation(.nonPositiveAmount):
-            return "Budget must be greater than zero."
+            return NSLocalizedString("Budget must be greater than zero.", comment: "Budget validation: positive amount")
         default:
-            return "Your budget couldn't be saved. Nothing was changed. Please try again."
+            return NSLocalizedString("Your budget couldn't be saved. Nothing was changed. Please try again.", comment: "Budget save failure")
         }
     }
 }

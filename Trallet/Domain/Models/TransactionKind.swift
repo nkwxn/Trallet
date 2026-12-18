@@ -28,6 +28,27 @@ enum PaymentMethod: String, Equatable {
     case cash
     case card
 
+    var displayName: String {
+        switch self {
+        case .cash:
+            return NSLocalizedString("Cash", comment: "Payment method: cash")
+        case .card:
+            return NSLocalizedString("Credit Card", comment: "Payment method: credit card")
+        }
+    }
+
+    /// Maps legacy persisted payment-method strings to their localized label.
+    static func localizedDisplayName(forPersisted value: String) -> String {
+        switch value {
+        case "Cash":
+            return PaymentMethod.cash.displayName
+        case "Credit Card":
+            return PaymentMethod.card.displayName
+        default:
+            return value
+        }
+    }
+
     /// Funding entries are always cash-funded.
     static func forKind(_ kind: TransactionKind) -> PaymentMethod? {
         switch kind {

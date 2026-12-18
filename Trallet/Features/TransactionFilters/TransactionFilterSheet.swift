@@ -41,30 +41,36 @@ struct TransactionFilterSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Transaction Type") {
+                Section {
                     Toggle("Expenses", isOn: binding(contains: expenseKinds))
                         .listRowBackground(AppColors.cardBackground)
                     Toggle("Top-ups", isOn: binding(contains: [.topUp]))
                         .listRowBackground(AppColors.cardBackground)
                     Toggle("Opening balance", isOn: binding(contains: [.openingBalance]))
                         .listRowBackground(AppColors.cardBackground)
+                } header: {
+                    FormSectionHeader(title: "Transaction Type")
                 }
 
-                Section("Category") {
+                Section {
                     ForEach(categories, id: \.self) { category in
                         Toggle(category, isOn: bindingCategories([category]))
                             .listRowBackground(AppColors.cardBackground)
                     }
+                } header: {
+                    FormSectionHeader(title: "Category")
                 }
 
-                Section("Payment Method") {
+                Section {
                     Toggle("Cash", isOn: bindingMethods([.cash]))
                         .listRowBackground(AppColors.cardBackground)
                     Toggle("Credit Card", isOn: bindingMethods([.card]))
                         .listRowBackground(AppColors.cardBackground)
+                } header: {
+                    FormSectionHeader(title: "Payment Method")
                 }
 
-                Section("Date Range") {
+                Section {
                     Toggle("Use date range", isOn: $usesDateRange)
                         .listRowBackground(AppColors.cardBackground)
                     if usesDateRange {
@@ -87,6 +93,8 @@ struct TransactionFilterSheet: View {
                         )
                         .listRowBackground(AppColors.cardBackground)
                     }
+                } header: {
+                    FormSectionHeader(title: "Date Range")
                 }
 
                 Section {
@@ -94,7 +102,7 @@ struct TransactionFilterSheet: View {
                         draft = TransactionQuery(searchText: draft.searchText)
                         usesDateRange = false
                     }
-                    .foregroundStyle(AppColors.secondaryText)
+                    .foregroundStyle(AppColors.primaryText)
                     .listRowBackground(AppColors.cardBackground)
                 }
             }
@@ -109,10 +117,15 @@ struct TransactionFilterSheet: View {
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { onCancel() }
+                    Button { onCancel() } label: {
+                        Text("Cancel")
+                            .font(.body)
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
+                    .buttonStyle(.plain)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Apply") {
+                    Button {
                         var applied = draft
                         if usesDateRange {
                             // The pickers display today until edited, so apply
@@ -132,7 +145,12 @@ struct TransactionFilterSheet: View {
                             applied.endDate = nil
                         }
                         onApply(applied)
+                    } label: {
+                        Text("Apply")
+                            .font(.body)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
+                    .buttonStyle(.plain)
                 }
             }
         }

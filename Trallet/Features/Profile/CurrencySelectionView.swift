@@ -54,6 +54,8 @@ struct CurrencySelectionView: View {
                 }
             } footer: {
                 Text("This default is used for new wallets and currency conversion forms. Existing wallets keep their own currency.")
+                    .font(AppTypography.metadata)
+                    .foregroundStyle(AppColors.secondaryText)
             }
         }
         .listStyle(.insetGrouped)

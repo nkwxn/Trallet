@@ -55,9 +55,9 @@ final class ProfileViewModel {
 
     var greeting: String {
         if let name = profile.displayName {
-            return "Welcome back, \(name)"
+            return String(format: NSLocalizedString("Welcome back, %@", comment: "Profile greeting with display name"), name)
         }
-        return "Welcome to Trallet"
+        return NSLocalizedString("Welcome to Trallet", comment: "Profile greeting without display name")
     }
 
     var initials: String? {

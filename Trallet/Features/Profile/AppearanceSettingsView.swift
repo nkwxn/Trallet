@@ -51,6 +51,8 @@ struct AppearanceSettingsView: View {
                 }
             } footer: {
                 Text("Appearance changes immediately across Trallet. The Home Screen icon and the system launch screen follow your device settings.")
+                    .font(AppTypography.metadata)
+                    .foregroundStyle(AppColors.secondaryText)
             }
         }
         .listStyle(.insetGrouped)

@@ -23,6 +23,10 @@ struct ProfileView: View {
         .tint(AppColors.actionFill)
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.large)
+        .safeAreaInset(edge: .bottom) {
+            // Keeps the last rows scrollable above the floating tab bar.
+            Color.clear.frame(height: AppSpacing.section + AppSpacing.large)
+        }
         .alert(resetOutcomeTitle, isPresented: resetOutcomePresented) {
             Button("OK", role: .cancel) {
                 model.dismissResetOutcome()
@@ -73,14 +77,22 @@ struct ProfileView: View {
     }
 
     private var preferencesSection: some View {
-        Section("Preferences") {
+        Section {
             NavigationLink {
                 CurrencySelectionView(selectedCode: model.profile.homeCurrency?.code) { code in
                     model.setHomeCurrency(code)
                 }
             } label: {
-                LabeledContent("Default Home Currency", value: model.profile.homeCurrency?.code ?? "Not set")
-                    .foregroundStyle(AppColors.primaryText)
+                HStack(alignment: .firstTextBaseline, spacing: AppSpacing.small) {
+                    Text("Default Home Currency")
+                        .font(.body)
+                        .foregroundStyle(AppColors.primaryText)
+                    Spacer(minLength: AppSpacing.small)
+                    Text(model.profile.homeCurrency?.code ?? NSLocalizedString("Not set", comment: "No default home currency selected"))
+                        .font(.body)
+                        .foregroundStyle(AppColors.secondaryText)
+                }
+                .frame(minHeight: AppMetrics.minimumTouchTarget)
             }
             .accessibilityIdentifier("ProfileHomeCurrencyRow")
             .listRowBackground(AppColors.cardBackground)
@@ -90,11 +102,21 @@ struct ProfileView: View {
                     model.setAppearance(appearance)
                 }
             } label: {
-                LabeledContent("Appearance", value: model.profile.appearance.title)
-                    .foregroundStyle(AppColors.primaryText)
+                HStack(alignment: .firstTextBaseline, spacing: AppSpacing.small) {
+                    Text("Appearance")
+                        .font(.body)
+                        .foregroundStyle(AppColors.primaryText)
+                    Spacer(minLength: AppSpacing.small)
+                    Text(model.profile.appearance.title)
+                        .font(.body)
+                        .foregroundStyle(AppColors.secondaryText)
+                }
+                .frame(minHeight: AppMetrics.minimumTouchTarget)
             }
             .accessibilityIdentifier("ProfileAppearanceRow")
             .listRowBackground(AppColors.cardBackground)
+        } header: {
+            FormSectionHeader(title: "Preferences")
         }
     }
 
@@ -118,6 +140,7 @@ struct ProfileView: View {
                     }
                     Text(model.isResetting ? "Resetting…" : "Reset All Data")
                         .font(AppTypography.rowTitle)
+                        .foregroundStyle(AppColors.expenseText)
                 }
                 .frame(minHeight: AppMetrics.minimumTouchTarget, alignment: .leading)
             }
@@ -133,14 +156,16 @@ struct ProfileView: View {
                 Text("This permanently removes your wallets, transactions, budgets, receipts, saved locations, and local preferences from Trallet. Files previously exported or stored in device backups are unaffected.")
             }
         } header: {
-            Text("Data and Privacy")
+            FormSectionHeader(title: "Data and Privacy")
         } footer: {
             Text("Your wallets and transactions are stored only on this device.")
+                .font(AppTypography.metadata)
+                .foregroundStyle(AppColors.secondaryText)
         }
     }
 
     private var aboutSection: some View {
-        Section("About") {
+        Section {
             NavigationLink {
                 AboutView()
             } label: {
@@ -155,6 +180,8 @@ struct ProfileView: View {
             }
             .accessibilityIdentifier("ProfileAboutRow")
             .listRowBackground(AppColors.cardBackground)
+        } header: {
+            FormSectionHeader(title: "About")
         }
     }
 
@@ -198,8 +225,10 @@ struct ProfileView: View {
         case .failed(let message):
             return message
         case .completedWithWarnings(let count):
-            let noun = count == 1 ? "file" : "files"
-            return "Your wallets, transactions and preferences were removed, but \(count) leftover \(noun) couldn't be deleted. Run Reset All Data again to finish."
+            let noun = count == 1
+                ? NSLocalizedString("file", comment: "Singular leftover file noun")
+                : NSLocalizedString("files", comment: "Plural leftover file noun")
+            return String(format: NSLocalizedString("Your wallets, transactions and preferences were removed, but %ld leftover %@ couldn't be deleted. Run Reset All Data again to finish.", comment: "Reset completed with leftover files"), count, noun)
         case .idle, .resetting:
             return ""
         }

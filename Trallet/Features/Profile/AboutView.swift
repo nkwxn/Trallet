@@ -60,8 +60,8 @@ struct AboutView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: AppSpacing.small) {
-                    infoRow(title: "Version", value: AppInfo.version ?? "—")
-                    infoRow(title: "Build", value: AppInfo.build ?? "—")
+                    infoRow(title: NSLocalizedString("Version", comment: "About row: app version"), value: AppInfo.version ?? "—")
+                    infoRow(title: NSLocalizedString("Build", comment: "About row: build number"), value: AppInfo.build ?? "—")
                 }
                 .padding(AppSpacing.cardPadding)
                 .frame(maxWidth: .infinity, alignment: .leading)
