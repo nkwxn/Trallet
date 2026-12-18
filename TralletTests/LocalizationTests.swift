@@ -201,4 +201,94 @@ final class LocalizationTests: XCTestCase {
             XCTAssertFalse(metadata.displayName.isEmpty)
         }
     }
+
+    func testIndonesianCatalogCoversEveryEnglishKeyAndPreservesFormatSpecifiers() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Trallet")
+        let catalogURL = root.appendingPathComponent("Supporting Files/Localizable.xcstrings")
+        let data = try Data(contentsOf: catalogURL)
+        let catalog = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let strings = try XCTUnwrap(catalog["strings"] as? [String: Any])
+        XCTAssertFalse(strings.isEmpty)
+
+        let specifierPattern = try NSRegularExpression(
+            pattern: #"%(?:\d+\$)?[-+0# ]*(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:hh|h|ll|l|q|L|z|t|j)?[@dDiuUxXoOfeEgGcCsSpaA]"#
+        )
+        func specifiers(_ text: String) -> [String] {
+            let range = NSRange(text.startIndex..., in: text)
+            return specifierPattern.matches(in: text, range: range).map {
+                String(text[Range($0.range, in: text)!])
+            }
+        }
+
+        var missingIndonesian: [String] = []
+        var stateProblems: [String] = []
+        for (key, rawEntry) in strings {
+            let entry = try XCTUnwrap(rawEntry as? [String: Any])
+            let localizations = try XCTUnwrap(entry["localizations"] as? [String: Any])
+            let enUnit = try XCTUnwrap(localizations["en"] as? [String: Any])
+            let enValue = try XCTUnwrap(
+                (enUnit["stringUnit"] as? [String: Any])?["value"] as? String
+            )
+            guard let idUnit = localizations["id"] as? [String: Any],
+                  let idString = idUnit["stringUnit"] as? [String: Any],
+                  let idValue = idString["value"] as? String,
+                  !idValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                missingIndonesian.append(key)
+                continue
+            }
+            for (language, unit) in [("en", enUnit), ("id", idUnit)] {
+                let state = (unit["stringUnit"] as? [String: Any])?["state"] as? String
+                if state == "machine_translated" || state == "needs_review" {
+                    stateProblems.append("\(language):\(key):\(state ?? "nil")")
+                }
+            }
+            XCTAssertEqual(
+                specifiers(enValue).sorted(),
+                specifiers(idValue).sorted(),
+                "Format specifiers differ for key: \(key)"
+            )
+        }
+        XCTAssertTrue(missingIndonesian.isEmpty, "Missing Indonesian values: \(missingIndonesian)")
+        XCTAssertTrue(stateProblems.isEmpty, "Unreviewed localization states: \(stateProblems)")
+    }
+
+    func testIndonesianResourcesAreBundled() throws {
+        let localizedInfoURL = try XCTUnwrap(
+            bundle.url(forResource: "InfoPlist", withExtension: "strings", subdirectory: "id.lproj")
+        )
+        let localizedInfo = try XCTUnwrap(NSDictionary(contentsOf: localizedInfoURL))
+        let camera = try XCTUnwrap(localizedInfo["NSCameraUsageDescription"] as? String)
+        XCTAssertTrue(camera.contains("kamera"))
+        XCTAssertTrue(camera.contains("Trallet"))
+
+        let mainURL = try XCTUnwrap(
+            bundle.url(forResource: "Main", withExtension: "strings", subdirectory: "id.lproj")
+        )
+        let main = try XCTUnwrap(NSDictionary(contentsOf: mainURL))
+        XCTAssertEqual(main["o0e-qu-t6q.text"] as? String, "Saldo Saat Ini:")
+        XCTAssertEqual(main["DpI-4Z-e51.text"] as? String, "Riwayat Transaksi")
+        XCTAssertEqual(main["t7C-A4-uFs.normalTitle"] as? String, "Tambah Gambar")
+    }
+
+    func testIndonesianMoneyFormattingExamplesForIDRAndForeignCurrency() throws {
+        let idLocale = Locale(identifier: "id_ID")
+        let formatter = MoneyFormatter(locale: idLocale)
+
+        let idr = try money(1_234_567, "IDR")
+        XCTAssertEqual(formatter.string(from: idr), "IDR 12.345,67")
+        let usd = try money(123_456, "USD")
+        XCTAssertEqual(formatter.string(from: usd), "USD 1.234,56")
+        XCTAssertEqual(formatter.accessibilityString(from: usd), "1.234,56 USD")
+        XCTAssertEqual(
+            try Money.parse("12.345,67", currency: try XCTUnwrap(CurrencyMetadata(code: "IDR")), locale: idLocale).minorUnits,
+            1_234_567
+        )
+        XCTAssertEqual(
+            try Money.parse("1.234,56", currency: try XCTUnwrap(CurrencyMetadata(code: "USD")), locale: idLocale).minorUnits,
+            123_456
+        )
+    }
 }

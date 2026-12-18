@@ -52,6 +52,7 @@ class TransactionDetailController: UIViewController {
     var coreDataHlp: CoreDataHelper!
     
     var onTransactionUpdated: (() -> Void)?
+    private var lastAttachmentLayoutSize: CGSize = .zero
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -63,7 +64,6 @@ class TransactionDetailController: UIViewController {
         
         // Collection View Flow Layout
         let layout = UICollectionViewFlowLayout()
-        layout.itemSize = CGSize(width: attachmentCollectionView.frame.size.width / 3 - 2, height: attachmentCollectionView.frame.size.width / 3 - 2)
         layout.scrollDirection = .horizontal
         layout.sectionInset = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
         layout.minimumInteritemSpacing = 1
@@ -72,6 +72,14 @@ class TransactionDetailController: UIViewController {
         attachmentCollectionView.collectionViewLayout = layout
         attachmentCollectionView.delegate = self
         attachmentCollectionView.dataSource = self
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let size = attachmentCollectionView.bounds.size
+        guard size.width > 0, size != lastAttachmentLayoutSize else { return }
+        lastAttachmentLayoutSize = size
+        attachmentCollectionView.collectionViewLayout.invalidateLayout()
     }
     
     func loadData() {
@@ -220,8 +228,14 @@ extension TransactionDetailController: TransactionUpdateDelegate {
     }
 }
 
-extension TransactionDetailController: UICollectionViewDelegate, UICollectionViewDataSource, UIViewControllerPreviewingDelegate {
+extension TransactionDetailController: UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, UICollectionViewDataSource, UIViewControllerPreviewingDelegate {
     
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let widthSide = (collectionView.bounds.width - 2) / 3
+        let side = max(0, floor(min(widthSide, collectionView.bounds.height)))
+        return CGSize(width: side, height: side)
+    }
+
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         if arrImages.count == 0 {
             collectionView.setEmptyView(text: NSLocalizedString("No Attachments", comment: "Empty receipt state"))

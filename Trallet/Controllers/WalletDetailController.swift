@@ -36,16 +36,29 @@ class WalletDetailController: UITableViewController {
     private var exportCoordinator: ExportCoordinator?
     private var floatingAddButton: FloatingAddButton?
     private var sortOrder: TransactionSortOrder = .newestFirst
+    private var lastHistoryTitleWidth: CGFloat = 0
 
     private var isArchived: Bool { cdWallet.archivedAt != nil }
-    private var sections: [[Transaction]] { cdHelper.readAllTransactions(for: cdWallet, query: activeQuery, sortOrder: sortOrder) }
-    private var headers: [Date?] { cdHelper.getTransactionsHeader(for: cdWallet, query: activeQuery, sortOrder: sortOrder) }
-    private var showsEmptyResults: Bool { activeQuery.hasActiveFilters && sections.isEmpty }
+    private var cachedSections: [[Transaction]] = []
+    private var cachedHeaders: [Date?] = []
+    private var sections: [[Transaction]] { cachedSections }
+    private var headers: [Date?] { cachedHeaders }
+    private var showsEmptyResults: Bool { activeQuery.hasActiveFilters && cachedSections.isEmpty }
+
+    /// Recomputes the grouped transactions once per query/order/data change.
+    /// Data-source callbacks read the cache instead of re-aggregating on every
+    /// table access, which kept large wallets off the main thread for seconds.
+    private func refreshSectionsFromStore() {
+        let snapshot = cdHelper.transactionSectionSnapshot(for: cdWallet, query: activeQuery, sortOrder: sortOrder)
+        cachedSections = snapshot.sections
+        cachedHeaders = snapshot.headers
+    }
 
     // MARK: - Filter hit target
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        updateVisibleHistoryTitleCellsIfNeeded()
         guard view.window != nil else { return }
         let searchBar = searchController.searchBar
         guard let systemButton = findSystemFilterButton(in: searchBar) else { return }
@@ -108,10 +121,25 @@ class WalletDetailController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.accessibilityIdentifier = "TransactionHistory"
+        // Positive estimated height keeps automatic row heights lazy for
+        // 1,000-row wallets; -1 (.automaticDimension) measured every row up
+        // front and blocked the main thread for seconds on device.
+        tableView.rowHeight = UITableView.automaticDimension
+        tableView.estimatedRowHeight = 96
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-uitest-benchmark-hide-table-ax") {
+            // XCUITest snapshots a 1,000-row table too slowly for device
+            // measurements. Rendering/scrolling are unchanged; only the
+            // accessibility exposure of the large table is suppressed for the
+            // benchmark run so gestures can execute.
+            tableView.accessibilityElementsHidden = true
+        }
+        #endif
         configureNavigationItems()
         configureSearch()
         configureFloatingAddButton()
         registerViewsToTableView()
+        refreshSectionsFromStore()
     }
 
     private func registerViewsToTableView() {
@@ -252,6 +280,7 @@ class WalletDetailController: UITableViewController {
         let text = searchController.searchBar.text ?? ""
         guard text != activeQuery.searchText else { return }
         activeQuery.searchText = text
+        refreshSectionsFromStore()
         tableView.reloadData()
     }
 
@@ -286,6 +315,7 @@ class WalletDetailController: UITableViewController {
     private func applyFilter(_ query: TransactionQuery) {
         activeQuery = query
         updateFilterBookmark()
+        refreshSectionsFromStore()
         tableView.reloadData()
     }
 
@@ -310,6 +340,7 @@ class WalletDetailController: UITableViewController {
     private func setSort(_ order: TransactionSortOrder) {
         guard order != sortOrder else { return }
         sortOrder = order
+        refreshSectionsFromStore()
         tableView.reloadData()
     }
 
@@ -330,15 +361,25 @@ class WalletDetailController: UITableViewController {
         }
         button.menu = makeSortMenu()
         cell.accessibilityIdentifier = "TransactionHistoryTitle"
+        updateHistoryTitleLabelLayout(in: cell)
+    }
 
-        // The prototype label uses a fixed frame; keep it clear of the
-        // trailing button so Dynamic Type and long text do not overlap.
-        if let label = cell.contentView.subviews.compactMap({ $0 as? UILabel }).first {
-            let baseWidth = tableView.bounds.width > 0 ? tableView.bounds.width : cell.contentView.bounds.width
-            let availableWidth = max(0, baseWidth - 20 - 56)
-            if availableWidth > 0 && label.frame.width != availableWidth {
-                label.frame.size.width = availableWidth
-            }
+    private func updateHistoryTitleLabelLayout(in cell: UITableViewCell) {
+        let baseWidth = tableView.bounds.width > 0 ? tableView.bounds.width : cell.contentView.bounds.width
+        let availableWidth = max(0, baseWidth - 20 - 56)
+        guard let label = cell.contentView.subviews.compactMap({ $0 as? UILabel }).first,
+              availableWidth > 0 else { return }
+        if label.frame.width != availableWidth {
+            label.frame.size.width = availableWidth
+        }
+    }
+
+    private func updateVisibleHistoryTitleCellsIfNeeded() {
+        let width = tableView.bounds.width
+        guard width > 0, abs(width - lastHistoryTitleWidth) > 0.5 else { return }
+        lastHistoryTitleWidth = width
+        for cell in tableView.visibleCells where cell.accessibilityIdentifier == "TransactionHistoryTitle" {
+            updateHistoryTitleLabelLayout(in: cell)
         }
     }
 
@@ -395,23 +436,9 @@ class WalletDetailController: UITableViewController {
         }
     }
 
-    // MARK: - Edit, Insights, export, and Archive in one options
+    // MARK: - Insights, export, and Archive in one options menu
 
     private func makeWalletOptionsMenu() -> UIMenu {
-        // Edit
-        if let editItem = editItem {
-            editItem.image = UIImage(systemName: "slider.horizontal.3")
-            editItem.title = NSLocalizedString("Edit", comment: "Edit wallet action")
-            editItem.isEnabled = !isArchived
-//            items.append(editItem)
-        }
-        
-        let edit = UIAction(
-            title: NSLocalizedString("Edit", comment: "Edit wallet action")
-        ) { _ in
-            
-        }
-        
         // Insights
         let insights = UIAction(
             title: NSLocalizedString("Insights", comment: "Wallet insights menu action"),
@@ -747,8 +774,10 @@ extension WalletDetailController: PreviousPageDelegate {
         // array position) so an in-place metadata edit keeps the same record.
         let objectID = cdWallet.objectID
         cdWallet = cdHelper.getSpecificWallet(matching: objectID) ?? cdWallet
+        refreshSectionsFromStore()
         self.tableView.reloadData()
         rebuildNavigationItems()
+        PerformanceSignposts.endSaveCommit()
     }
 }
 

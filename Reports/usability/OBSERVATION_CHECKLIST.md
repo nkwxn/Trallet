@@ -13,6 +13,13 @@ For each task record: start/end timestamps (or stopwatch), unassisted completion
 yes/no, assistance prompts (count and brief quote), errors/mis-taps, data or
 arithmetic anomalies, accessibility friction, verbatim quote.
 
+Expense-entry timing (Task 2 only): start the stopwatch when the participant
+selects/opens the Harbor Trip wallet; stop when the committed transaction row
+is visible after tapping Save. Do not include reading the prompt or Task 1.
+Record any interruption/exclusion reason in `exclusion_reason`; never silently
+drop a failed, assisted, missing or excluded timing. Record data-loss and
+arithmetic anomalies separately (`data_loss`, `arithmetic_error`).
+
 | Task | Completed unassisted? (Y/N) | Time (s) | Assistance (count / note) | Errors / recoveries | Quote / observation |
 |---|---|---|---|---|---|
 | 1 Wallet creation | | | | | |

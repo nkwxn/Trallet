@@ -22,23 +22,39 @@ class AttachmentCell: UITableViewCell {
     @IBOutlet weak var imgPickerHeight: NSLayoutConstraint!
     
     var imagePicker = UIImagePickerController()
-    var imgArray: [UIImage]? = [UIImage]()
-    
+    var imgArray: [UIImage]? = [UIImage]() {
+        didSet {
+            imgCollectionView?.reloadData()
+        }
+    }
+    private var lastLayoutWidth: CGFloat = 0
+
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
+        // Let the square tile size follow the available width in every pose.
+        imgPickerHeight.isActive = false
+        let aspect = imgCollectionView.heightAnchor.constraint(equalTo: imgCollectionView.widthAnchor, multiplier: 0.25)
+        aspect.priority = .defaultHigh
+        aspect.isActive = true
+
         let layout = UICollectionViewFlowLayout()
-        layout.itemSize = CGSize(width: imgCollectionView.frame.size.width / 4 - 2, height: imgCollectionView.frame.size.width / 4 - 2)
         layout.scrollDirection = .horizontal
         layout.sectionInset = UIEdgeInsets(top: 1, left: 1, bottom: 1, right: 1)
         layout.minimumInteritemSpacing = 1
-        
-        imgPickerHeight.constant = imgCollectionView.frame.size.width / 4 - 2
-        
+        layout.minimumLineSpacing = 1
+
         imagePicker.delegate = self
         imgCollectionView.delegate = self
         imgCollectionView.dataSource = self
         imgCollectionView.collectionViewLayout = layout
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let width = imgCollectionView.bounds.width
+        guard width > 0, abs(width - lastLayoutWidth) > 0.5 else { return }
+        lastLayoutWidth = width
+        imgCollectionView.collectionViewLayout.invalidateLayout()
     }
 
     @IBAction func btnAddPressed(_ sender: UIButton) {
@@ -116,7 +132,7 @@ extension AttachmentCell: PHPickerViewControllerDelegate {
 }
 
 // Delegate Methods
-extension AttachmentCell: UICollectionViewDelegate, UICollectionViewDataSource, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
+extension AttachmentCell: UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, UICollectionViewDataSource, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
     
     // MARK: - Image Picker Controller Delegate Method
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
@@ -135,6 +151,11 @@ extension AttachmentCell: UICollectionViewDelegate, UICollectionViewDataSource, 
     }
     
     // MARK: - Collection View Delegate
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let side = max(0, floor(collectionView.bounds.height - 2))
+        return CGSize(width: side, height: side)
+    }
+
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         // The empty state
         if imgArray?.count == 0 {

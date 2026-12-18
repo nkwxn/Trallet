@@ -1,9 +1,13 @@
 # Formative Usability Study — Anonymized Results Template
 
 Status: **NOT COLLECTED** — no participant sessions have been conducted yet.
-Record raw anonymized rows in `SESSION_LOG.csv` and run
+Record raw anonymized rows in `SESSION_LOG.csv` (columns defined in
+`MODERATOR_HANDOFF.md`) and run
 `python3 Scripts/usability_summary.py Reports/usability/SESSION_LOG.csv` to
-produce the completion rates (with denominators) and medians below.
+produce the completion rates (with denominators), exclusions and medians below.
+The script returns non-zero until all PRD criteria PASS with at least five
+distinct eligible consenting participants and valid results for every core task;
+a 1/1 result is NOT VERIFIED and is not a pass.
 Do not fill in numbers or quotes without real sessions and consent. Delete
 placeholders only as actual anonymized data is entered.
 

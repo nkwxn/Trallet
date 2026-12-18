@@ -275,10 +275,26 @@ struct InsightsView: View {
     }
 
     private func undatedDisclosure(_ report: SpendingReport) -> some View {
-        let countText = report.undatedExpenseCount == 1
-            ? "1 expense has"
-            : "\(report.undatedExpenseCount) expenses have"
-        let message = "\(formatter.string(from: report.undatedExpenseTotal)) across \(countText) no recorded date. Included in total expenses, but not shown in the chart."
+        let totalText = formatter.string(from: report.undatedExpenseTotal)
+        let message: String
+        if report.undatedExpenseCount == 1 {
+            message = String(
+                format: NSLocalizedString(
+                    "%@ across 1 expense with no recorded date. Included in total expenses, but not shown in the chart.",
+                    comment: "Insights undated expenses disclosure, singular"
+                ),
+                totalText
+            )
+        } else {
+            message = String(
+                format: NSLocalizedString(
+                    "%@ across %ld expenses with no recorded date. Included in total expenses, but not shown in the chart.",
+                    comment: "Insights undated expenses disclosure, plural"
+                ),
+                totalText,
+                report.undatedExpenseCount
+            )
+        }
         return HStack(alignment: .top, spacing: AppSpacing.small) {
             Image(systemName: "calendar.badge.exclamationmark")
                 .foregroundStyle(AppColors.warningText)
@@ -303,9 +319,25 @@ struct InsightsView: View {
         let total = formatter.string(from: report.datedExpenseTotal)
         let dayCount = report.days.count
         if first == last {
-            return "Dated expenses total \(total) on \(mediumDate(first))."
+            return String(
+                format: NSLocalizedString(
+                    "Dated expenses total %@ on %@.",
+                    comment: "Insights dated summary, single day"
+                ),
+                total,
+                mediumDate(first)
+            )
         }
-        return "Dated expenses total \(total) across \(dayCount) days, from \(mediumDate(first)) to \(mediumDate(last))."
+        return String(
+            format: NSLocalizedString(
+                "Dated expenses total %@ across %ld days, from %@ to %@.",
+                comment: "Insights dated summary, multiple days"
+            ),
+            total,
+            dayCount,
+            mediumDate(first),
+            mediumDate(last)
+        )
     }
 
     /// Limits explicit date-axis marks to roughly five labels while keeping
@@ -475,11 +507,19 @@ struct InsightsView: View {
     }
 
     private func displayCategory(_ category: String) -> String {
-        category.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Uncategorized" : category
+        category.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? NSLocalizedString("Uncategorized", comment: "Category fallback for transactions without a category")
+            : category
     }
 
     private func expenseCountText(_ count: Int) -> String {
-        count == 1 ? "1 expense" : "\(count) expenses"
+        if count == 1 {
+            return NSLocalizedString("1 expense", comment: "Insights count for a single expense")
+        }
+        return String(
+            format: NSLocalizedString("%ld expenses", comment: "Insights count for multiple expenses"),
+            count
+        )
     }
 
     /// Converts an already-exact `Money` value to major units only for Swift

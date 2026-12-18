@@ -36,7 +36,7 @@ struct TabContainerView: View {
                         exportService: environment.export
                     )
                         .id(resetGeneration)
-                        .ignoresSafeArea(edges: [.top, .bottom])
+                        .ignoresSafeArea()
                         .toolbarBackground(backgroundColor, for: .tabBar)
                         .toolbarBackground(.visible, for: .tabBar)
                 }

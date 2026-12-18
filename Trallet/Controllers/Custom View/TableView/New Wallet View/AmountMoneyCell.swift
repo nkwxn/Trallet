@@ -59,12 +59,21 @@ class AmountMoneyCell: UITableViewCell {
     }
 
     @objc func textChanged(_ textField: UITextField) {
-        guard var text = textField.text else { return }
-        if text.contains(",") {
-            text.removeLast()
-            textField.text = "\(text)."
+        amountDelegate?.sendData(enumWallet, currencyCode: tfCurrency.text, amount: parsedAmount())
+    }
+
+    /// Parses the entered amount with the current locale and currency scale
+    /// (e.g. "1.234,56" for IDR on an Indonesian device) before handing the
+    /// legacy Double bridge to the existing wallet model.
+    private func parsedAmount() -> Double? {
+        guard let code = tfCurrency.text?.trimmingCharacters(in: .whitespacesAndNewlines),
+              let currency = CurrencyMetadata(code: code),
+              let text = tfAmount.text?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !text.isEmpty,
+              let money = try? Money.parse(text, currency: currency, locale: .current) else {
+            return nil
         }
-        amountDelegate?.sendData(enumWallet, currencyCode: tfCurrency.text!, amount: Double("\(tfAmount.text!)"))
+        return NSDecimalNumber(decimal: money.majorUnits).doubleValue
     }
 }
 
@@ -79,7 +88,6 @@ extension AmountMoneyCell: CurrencyPickerDelegate, UITextFieldDelegate {
     }
     
     func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason) {
-
-        amountDelegate?.sendData(enumWallet, currencyCode: tfCurrency.text!, amount: Double("\(tfAmount.text!)"))
+        amountDelegate?.sendData(enumWallet, currencyCode: tfCurrency.text, amount: parsedAmount())
     }
 }

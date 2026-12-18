@@ -1,0 +1,236 @@
+diff --git a/TASKS.md b/TASKS.md
+--- a/TASKS.md
++++ b/TASKS.md
+@@ -1,5 +1,5 @@
+ # Trallet | Implementation Tasks
+ 
+-Status: Phase 0 complete (2026-12-06). Phase 1 complete (2026-12-12): T1.1–T1.8 and T1.5b done. Phase 2 complete (2026-12-16): T2.1–T2.6 (manual accessibility/appearance pass still open). Phase 3 complete (2026-12-16): T3.1–T3.4 done. Phase 4 complete (2026-12-17): T4.1–T4.3 done. Phase 5 (quality hardening) S020: T5.2 complete (55 UI tests passing); T5.1 local CI hardened but remote green run on new commit pending push; T5.3 simulator benchmarks expanded, physical-device run pending (devices offline); T5.4 UIKit localization, accessibility audits/fixes, privacy/offline automation verified on simulator, manual device checklist + M5-7/M5-6 + credential rotation pending; T5.5 materials/tooling ready, participant sessions pending. Phase 6 tasks pending. Dependencies refer to task IDs. Each checkbox requires acceptance evidence and relevant tests. P0 tasks block release; T7.1 is optional. Use the Evidence column convention by appending `Evidence: <test/command, outcome, commit if available>` under a completed task. If blocked, leave unchecked and record blocker in MEMORY. Do not mark partial work complete.
++Status: Phase 0 complete (2026-12-06). Phase 1 complete (2026-12-12): T1.1–T1.8 and T1.5b done. Phase 2 complete (2026-12-16): T2.1–T2.6 (manual accessibility/appearance pass still open). Phase 3 complete (2026-12-16): T3.1–T3.4 done. Phase 4 complete (2026-12-17): T4.1–T4.3 done. Phase 5 (quality hardening) S020: T5.2 complete (55 UI tests passing); T5.1 local CI hardened but remote green run on new commit pending push; T5.3 simulator benchmarks expanded, physical-device run pending (devices offline); T5.4 UIKit localization, accessibility audits/fixes, privacy/offline automation verified on simulator, manual device checklist + M5-7/M5-6 + credential rotation pending; T5.5 materials/tooling ready, participant sessions pending. T5.6 added 2026-12-18, pending iPhone Duo Simulator validation. Phase 6 tasks pending. Dependencies refer to task IDs. Each checkbox requires acceptance evidence and relevant tests. P0 tasks block release; T7.1 is optional. Use the Evidence column convention by appending `Evidence: <test/command, outcome, commit if available>` under a completed task. If blocked, leave unchecked and record blocker in MEMORY. Do not mark partial work complete.
+ 
+ ## Phase 0 | Baseline
+@@ -85,19 +85,43 @@
+ ## Phase 5 | Quality hardening
+ 
++Phase 5 is open. T5.2 passed in S020. T5.1, T5.3, T5.4 and T5.5 retain their existing gates. T5.6 adds simulator-only foldable coverage on 2026-12-18. Keep earlier results tied to their original builds.
++
++### Build and regression
++
+ - [ ] T5.1 CI and reproducibility (P0, T0.3, T4.3). Add macOS CI using available pinned/controlled Xcode and simulator selection, run build/unit/integration tests on PR, UI smoke on appropriate runner. Acceptance: successful CI run with retained test results; no signing secrets needed for simulator; failures visible.
+   Evidence (S020): `.github/workflows/ci.yml` now triggers on `push` to `main`, PRs to `main`, and dispatch; pins `XCODE_VERSION: "26.6"` on `macos-26`; shares the selected `DEVELOPER_DIR` through `$GITHUB_ENV`; tees every step to `build/ci-results/step-*.log`; uploads `.xcresult` + sanitized logs on `always()`; `contents: read`, concurrency cancellation, 45-min timeout, `CODE_SIGNING_ALLOWED=NO`. `Scripts/ci.sh` adds `env` mode, exact pinned Xcode resolution with failure listing, pure-bash version parsing (fixed SIGPIPE under pipefail), `env`/`simctl` iOS 18+ iPhone discovery without hardcoded UUIDs, destination recording. Fixed D5-5 after remote run `50062678738` (head `7af0891`, `workflow_dispatch`) failed at setup in ~1 s with no retained log. Local reproduction: `Scripts/ci.sh env` (pinned/unpinned/missing paths), `bash -n`, YAML parse, Debug/Release builds, 282 unit tests, 7-test UI smoke all pass locally. **Still unchecked:** remote CI must run green on the new commit (maintainer commit/push; `gh` unauthenticated locally) with run URL, SHA, selected Xcode/simulator and artifact names recorded in `Reports/PHASE5_REPORT.md`.
+ - [x] T5.2 Full UI regression (P0, T2.5, T3.2, T3.4, T4.3). XCUITest with isolated synthetic data: create wallet, add/edit/delete cash/card, top-up, filter, budget, archive/restore, profile, export/reset. Acceptance: full suite passes; no real data, no hidden network dependence.
+   Evidence (S020 revalidation): UI suite now **55 tests** across `LegacyFlowUITests` (14), `Phase2UITests` (7), `Phase3UITests` (8), `Phase4UITests` (6), `TransactionEditUITests` (3), `PrivacyOfflineUITests` (2), `Phase5UITests` (6), `AccessibilityAuditUITests` (3), `PerformanceUITests` (6), executed on iPhone 17 simulator iOS 27.3 with Xcode 27.3; results/limits in `Reports/PHASE5_REPORT.md`. All use isolated temporary stores/defaults and synthetic seeds. New coverage: 44 pt filter/overlay and dismissal, combined filters/cancel/reset/date-range empty state, duplicate-named wallets + relaunch, invalid amount/opening protection, offline denied-location manual entry + budget, expanded accessibility audits, iPad portrait/landscape captures, 1,000-transaction seed, E2E save, rapid-save dedupe, background/foreground/relaunch. Fixed test robustness without weakening assertions (D5-11) and iPad search-bar/search-button/filter coordinate fallbacks.
++
++### Performance, accessibility and privacy
++
+ - [ ] T5.3 Performance and reliability (P0, T4.2, T4.3). Measure cold launch, save latency and 1,000-transaction scroll/filter on named physical device; stress rapid taps, background/foreground and repeated app restart. Acceptance: documented measurements meet PRD targets or owner-approved revised targets; no data loss or unbounded media memory growth.
+   Evidence (simulator only; physical-device gate pending because all paired physical iPhones reported `unavailable`/offline in S020): `TralletTests/PerformanceTests` (in-memory 0/100/1,000 tx, attachments) and `TralletUITests/PerformanceUITests` (isolated `-uitest-seed-perf-1000`). Simulator iPhone 17 iOS 27.3: app-launch metric avg 0.905 s (0.903/0.922/0.890), launch-to-list clock 3.808 s (includes XCUITest handshake), repository save ~2 ms avg + median < 500 ms assertion, history/filter ~7 ms, report ~3.8 ms, CSV ~12 ms, peak memory ~64–66 MB; 1,000-row scroll memory peak avg 48.3 MB with no growth across iterations; E2E form+save 16.07 s (includes automation typing/navigation), rapid double-tap creates one row, background/foreground + repeated relaunch preserve 4 rows. Exact physical-device procedure and result template in `Reports/PHASE5_MANUAL_CHECKLIST.md`; must run on a named iPhone (preferably `PerformanceUITests` isolated store) and record model/iOS/Xcode/values before checking T5.3.
+ - [ ] T5.4 Accessibility, localization and privacy pass (P0, T2.5, T3.2, T4.2, T4.3). Verify all PRD accessibility criteria, English String Catalog, locale formats, denied permissions, airplane mode, rotation and supported devices. Audit privacy manifest, permissions, secrets and data exports. Acceptance: checklist evidence, no critical/high issues; actual shipped data flows match disclosures.
+   Evidence (S020 implementation + simulator verification; manual/device items pending): extracted legacy UIKit strings across controllers/cells/DesignSystem/Domain/Services to `NSLocalizedString`; catalog auto-synced to 272 keys (English baseline; 171 pre-existing `machine_translated` Indonesian entries flagged M5-6); added `InfoPlist.xcstrings` (camera/location) and `en.lproj/Main.strings`; removed unused `NSPhotoLibraryUsageDescription` (PHPicker needs no permission); added localization coverage test (no unwrapped UIKit UI literals in Controllers/DesignSystem/Services/Domain; all source keys present in catalog; compiled InfoPlist/Main strings) and locale tests en_US/en_SG/id_ID/ja_JP + KWD/JPY. Dynamic Type: converted storyboard/XIB fonts to text styles with `adjustsFontForContentSizeCategory`, opted decorative glyphs out, fixed XIB warning, applied `AppTypography` in `WalletCell`, fixed `UICTFontTextStyleTitle0`; AX XXXL capture passes but `WalletStatusCell` truncates summary labels at largest size (M5-7 Medium, open). Automated `performAccessibilityAudit`: hit-region/sufficient-description/contrast pass across wallet flow, forms, filter, export alert, Insights (Profile stack contrast scoped for floating tab bar overlay), plus earlier Profile/wallet-detail test. Contrast fixes: payment method text, Reset All Data token, disabled Save Budget style, form headers/footers. Simulator screenshots captured light/dark/Increase Contrast/AX XXXL/iPad portrait+landscape under `Reports/screenshots/phase5/`. Offline/denied: `PrivacyOfflineUITests` denies location prompt, enters manual location, saves expense; offline manual-FX/entry/budget/report/CSV unit test; source has no URLSession/credential/ATS. **Still unchecked:** physical-device VoiceOver/Reduce Motion/Increase Contrast/airplane-mode manual checklist, M5-7 AX truncation fix, credential rotation (A5-1), and maintainer decisions on `armv7`/DEVELOPMENT_TEAM; see `Reports/PHASE5_MANUAL_CHECKLIST.md`.
++
++### Usability and bug triage
++
+ - [ ] T5.5 Usability and bug triage (P0, T5.2, T5.3, T5.4). Run formative synthetic-trip usability study against PRD targets with consent; document completion/time and prioritized issues. Acceptance: fix release blockers and retest; report small-sample results accurately. Owner approves any unresolved lower-severity issue.
+   Evidence (preparation/internal walkthrough only; participant sessions pending): `Reports/usability/` has plan, consent script, task script (8 tasks), observation checklist, uncollected results template, `SESSION_LOG.csv` and `Scripts/usability_summary.py` (prints NOT COLLECTED when empty; computes completion with denominators, medians, PRD pass/fail). Internal walkthrough found/fixed defects listed in `Reports/PHASE5_DEFECT_LOG.md` (D5-1–D5-11 + S020 items). **Still unchecked:** at least five consenting participants must complete the study; record anonymized rows, run the summary script, complete results and triage any new defects. No participant data fabricated.
+ 
++### Foldable compatibility and screenshot readiness
++
++- [ ] T5.6 Foldable device compatibility, starting with iPhone Duo Simulator (P0, T5.2). Coordinate accessibility checks with T5.4. Follow `Reports/PHASE5_MANUAL_CHECKLIST.md`, section T5.6.
++  - [ ] T5.6a Establish the baseline. Record revision, Xcode, iOS SDK, runtime and exact simulator destination. Build with the iOS 27.1 SDK or later. Keep the iOS 18 deployment target.
++  - [ ] T5.6b Exercise both displays. Launch closed and open. Fold and unfold during use. Rotate in supported poses, check partial folds and resize in inner-display Split View. Keep navigation, amounts and controls clear of system bars and reserved regions.
++  - [ ] T5.6c Verify ledger continuity. Resize mid-edit with a receipt and keyboard open. Save once. Confirm one update, correct totals on every affected screen without refresh, and persistence after relaunch. Repeat with Cancel and verify unchanged data.
++  - [ ] T5.6d Check usability. Cover Wallets, filters, Wallet options, archive/restore, Budget, Insights, CSV sharing and Profile. Check English and Indonesian, light and dark, default and largest accessibility text, focus order and 44 × 44 pt targets. Retest M5-7.
++  - [ ] T5.6e Produce screenshot candidates. Save one clean native PNG per display per language using synthetic trips. Verify pixel dimensions, no alpha channel and accurate content. Link the four approved QA candidates to T6.2.
++  - [ ] T5.6f Verify fixes. Add targeted regression coverage, run relevant tests on Duo and smoke-test a standard iPhone and iPad simulator. Log defects, results and evidence paths in `Reports/PHASE5_REPORT.md`. Leave blocked checks open.
++
++Close T5.6 only after all six checks pass, with reproducible evidence and no unresolved critical or high defects in scope. Simulator evidence covers T5.6 only. T6.2 owns release screenshots and final approval.
++
++Planned on 2026-12-18. Duo testing and screenshot capture are pending.
++
+ ## Phase 6 | Release candidate
+ 
+-- [ ] T6.1 Release validation (P0, T5.1–T5.5). Physical-device full smoke test, clean install and legacy upgrade test, release build and archive validation; owner supplies signing and version/build decisions. Acceptance: verified upgrade preserves data and no critical/high defects; release archive validates.
+-- [ ] T6.2 Privacy and support materials (P0, T5.4). Prepare privacy policy, support contact/page, App Store screenshots/description and actual data-use declarations. Review current store requirements at submission time. Acceptance: owner confirms accurate claims and assets; no real receipt/transaction data in screenshots.
++- [ ] T6.1 Release validation (P0, T5.1–T5.6). Physical-device full smoke test, clean install and legacy upgrade test, release build and archive validation; owner supplies signing and version/build decisions. Acceptance: verified upgrade preserves data and no critical/high defects; release archive validates.
++- [ ] T6.2 Privacy and support materials (P0, T5.4, T5.6). Prepare privacy policy, support contact/page, App Store screenshots/description and actual data-use declarations. Recheck Apple’s screenshot rules at submission. Review the T5.6 candidates against the release candidate, recapture changed screens and retain required standard iPhone and iPad sets. Acceptance: owner confirms accurate claims and assets; no real receipt/transaction data in screenshots.
+ - [ ] T6.3 TestFlight and release checklist (P0, T6.1, T6.2). Owner authorizes upload and tester access; gather feedback, resolve blockers and revalidate. Acceptance: actual TestFlight build/test evidence, P0 traceability and owner release approval. Do not upload or publish without authorization.
+ - [ ] T6.4 Portfolio documentation (P0, T6.1, T6.2). Update README with product overview, screenshots using synthetic trips, setup instructions, architecture diagram, tradeoffs (hybrid UIKit/SwiftUI and Core Data), testing, migration and measured outcomes. Acceptance: reproducible setup and accurate distinction between implemented and deferred features.
+@@ -110,2 +134,4 @@
+ 
+ FR-01: T1.3–T1.5, T2.3; FR-02: T1.1–T1.6, T2.5; FR-03: T1.1–T1.3, T1.8, T3.1; FR-04: T2.4; FR-05: T1.7, T2.5; FR-06: T3.3–T3.4; FR-07: T4.1–T4.2; FR-08: T3.1–T3.2; FR-09: T4.3; FR-10: T1.6–T1.8, T5.2–T5.4; FR-11: T7.1. Release gates: T5.1–T6.4.
++
++PRD section 7 adaptive layouts → T5.6 verification → T6.1 release gate and T6.2 screenshot review.
+diff --git a/PHASES.md b/PHASES.md
+--- a/PHASES.md
++++ b/PHASES.md
+@@ -35,12 +35,15 @@
+ ## Phase 5 | Quality hardening
+ 
+-Goal: validate full journeys across conditions and devices. Tasks T5.1–T5.5.
++Goal: validate full journeys across conditions and devices. Tasks T5.1–T5.6.
+ 
+ Deliverables: CI, end-to-end tests, performance measurements, permission/security review, localization and accessibility pass, formative usability test. Exit: CI and regression suite green, performance targets measured, usability issues triaged and release-blocking issues fixed; no unresolved critical/high-severity defects. If a target is missed, fix or record owner-approved scope/target revision with evidence.
++
++Additional exit criterion (2026-12-18). Complete T5.6 on iPhone Duo Simulator. Show continuity across both displays, readable system and custom controls, correct ledger updates and standard iPhone/iPad regression results. Send four verified screenshot candidates to T6.2 for release review. Track each open check in `TASKS.md`.
++
+ Implementation status (2026-12-17, S020): T5.2 complete with 55 UI tests (see TASKS/PHASE5_REPORT). Independent engineering for T5.1/T5.3/T5.4/T5.5 is implemented and verified on simulator (CI hardening + pinned Xcode + step logs, UIKit localization extraction/catalog/InfoPlist/Main strings, expanded accessibility audits/contrast/Dynamic Type fixes, offline+denied-location UI tests, 1,000-row benchmarks/stress tests, usability session log/script). Phase 5 is **not complete**: remote CI green run on the new commit (requires push), physical-device performance + VoiceOver/Reduce Motion/Increase Contrast/airplane-mode manual checks (paired iPhones offline), largest-AX wallet-status truncation (M5-7), pre-existing machine translations review (M5-6), credential rotation (A5-1), armv7/DEVELOPMENT_TEAM decisions and ≥5 participant usability sessions remain pending.
+ 
+ ## Phase 6 | Release candidate and portfolio
+ 
+-Goal: produce a distribution-ready candidate with evidence. Tasks T6.1–T6.4.
++Goal: produce a distribution-ready candidate with evidence. Tasks T6.1–T6.4. T6.1 requires T5.1 through T5.6. T6.2 reviews T5.6 captures alongside standard iPhone and iPad assets against current App Store Connect rules.
+ 
+ Deliverables: real-device smoke test, upgrade verification, validated signed archive and TestFlight build (owner authorized), privacy/support materials and portfolio case study. Exit: every P0 requirement in PRD verified; all release-blocking tasks complete; actual privacy disclosures reviewed; rollback/recovery instructions documented; owner approves release. App Store publication is a separate owner action. No claim of production readiness before these gates pass.
+diff --git a/PRD.md b/PRD.md
+--- a/PRD.md
++++ b/PRD.md
+@@ -70,4 +70,5 @@
+ - Privacy: local store only; no analytics collection by default, no required account, no external transmission of receipts or transaction data. Disclose OS-managed device backups and explicit exports. Verify permissions and App Store privacy disclosures against actual shipped behavior.
+ - Localize all new user-facing strings via String Catalog. Ship English first; ensure locale-aware numbers/dates and readiness for Indonesian localization.
++- Adaptive layouts (P0, T5.6). Resizing, folding and rotating preserve the active wallet, visible transaction, unsaved inputs, receipts, selection and filters. Keep totals readable and actions reachable on both displays. A single save updates the existing entry once and refreshes affected totals immediately. Cancel leaves the ledger unchanged. Verify on iPhone Duo Simulator.
+ 
+ ## 8. Success measures and release gate
+diff --git a/DESIGN.md b/DESIGN.md
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -323,2 +323,9 @@
+ - Profile list adds a bottom safe-area inset so the final rows can scroll above the floating tab bar.
+ - Known limitation (M5-7): at the largest accessibility text size `WalletStatusCell` summary labels can truncate horizontally.
++
++### Adaptive layout checks for T5.6
++
++- Fit content to the current container. Reflow summary cells and charts before amounts or labels clip. Keep scroll position anchored to the same record when space changes. Let the receipt grid adapt to usable width.
++- Prefer system bars, sheets and menus. Test vertical bars and overflow. Respect safe areas, keyboard insets, camera and fold regions. Keep Add, Search, Filter, Save and Cancel accessible and clear of the final row. Keep interactive targets at least 44 × 44 pt.
++- Preserve editing focus and logical reading order as controls move. Verify English and Indonesian in both appearances at default and maximum accessibility text. Retest `WalletStatusCell` for M5-7.
++- Use synthetic wallet content for screenshots. Keep realistic amounts and labels visible. The capture matrix lives in `Reports/PHASE5_MANUAL_CHECKLIST.md`.
+diff --git a/ARCHITECTURE.md b/ARCHITECTURE.md
+--- a/ARCHITECTURE.md
++++ b/ARCHITECTURE.md
+@@ -384,2 +384,9 @@
+ - **Privacy/offline:** `PrivacyAndOfflineTests` + `PrivacyOfflineUITests` cover manifest reasons, permission keys, no ATS exceptions, offline manual-FX/entry/budget/report/CSV, and denied-location manual place entry + save. Source has no `URLSession`/credential references. `armv7` capability and `DEVELOPMENT_TEAM` are unchanged pending maintainer decisions.
+ - **Performance harness:** DEBUG seed `-uitest-seed-perf-1000` creates an isolated 1,000-transaction wallet with synthetic notes/categories/attachments; `PerformanceUITests` covers cold launch metrics, 1,000-row swipe memory/clock, form+save flow timing, rapid double-save dedupe, and background/foreground/relaunch persistence. Physical-device procedure lives in `Reports/PHASE5_MANUAL_CHECKLIST.md`.
++
++## 18. Foldable layout requirements (T5.6, proposed 2026-12-18)
++
++- Let UIKit and SwiftUI use current container bounds, size classes, safe areas and layout margins. Recalculate custom hit frames and collection item sizes after usable bounds change. Avoid model names, fixed screen dimensions and orientation as layout switches.
++- Prefer system handling of reserved regions. Guard newer APIs by availability and preserve iOS 18 behavior. Keep existing UIKit controllers and SwiftUI hosting boundaries.
++- Keep the current navigation stack, selected wallet ID, transaction draft, query and store alive across a resize. Layout callbacks must never write to Core Data, reseed data, replace a controller to refresh totals or trigger a second presentation. Reuse the existing post-save refresh path.
++- Verify T5.6 with isolated simulator stores. Discover the Duo destination explicitly. Keep the standard CI simulator job independent of Duo availability.
+diff --git a/Reports/PHASE5_MANUAL_CHECKLIST.md b/Reports/PHASE5_MANUAL_CHECKLIST.md
+--- a/Reports/PHASE5_MANUAL_CHECKLIST.md
++++ b/Reports/PHASE5_MANUAL_CHECKLIST.md
+@@ -1,8 +1,10 @@
+ # Phase 5 Manual Verification Checklist (Device / Human-in-the-Loop)
+ 
+-Complete these checks on a named physical iPhone and iPad (or landscape iPad
++For T5.3 and T5.4, use a named physical iPhone and iPad (or landscape iPad
+ simulator) with synthetic data only. Record model, iOS version, Xcode version
+ and build SHA in the report. Automated simulator evidence is recorded in
+ `Reports/PHASE5_REPORT.md` and must not be confused with these device checks.
++
++T5.6 has its own simulator-only procedure below.
+ 
+ ## Physical-device performance (T5.3)
+@@ -72,2 +74,65 @@
+ `xcrun simctl ui <device> content_size large`. Physical-device traversal with
+ VoiceOver remains required above.
++
++## T5.6 | iPhone Duo Simulator only
++
++Use an isolated store, isolated defaults and synthetic receipts. Verify the app’s displayed language on each run. Override any English-only test launch settings for Indonesian checks. Record results in `Reports/PHASE5_REPORT.md`. Start each destructive test from a fresh fixture. Restore simulator settings after testing.
++
++### T5.6a | Build and identify the destination
++
++- [ ] Record branch, commit, local changes, build, Xcode version, iOS SDK and runtime. Check `xcodebuild -version`, `xcodebuild -showsdks`, `xcrun simctl list devices available` and `xcodebuild -project Trallet.xcodeproj -scheme Trallet -showdestinations`.
++- [ ] Select the actual Duo simulator by destination ID. Verify a build with the iOS 27.1 SDK or later. Keep deployment at iOS 18. If the destination is missing, log the blocker and continue independent work. A generic resizable window does not establish a Duo pass.
++
++### T5.6b | Resize while using the app
++
++Use Device Hub for poses without verified automation. Run each row. Record the supported orientations and poses exercised, including any gaps. Check tent, book and laptop positions where available.
++
++| Done | Exercise | Expected result |
++| --- | --- | --- |
++| [ ] | Launch closed on the outer display and open on the inner display. Rotate through portrait and both landscape directions where supported. | Correct first layout. Readable content, no blank regions from stale frames, no inaccessible controls. |
++| [ ] | Open → partially fold → close → reopen with Wallet Detail visible. Rotate in intermediate poses offered by Device Hub. | Same wallet, search text, filters, sort order and visible record. No repeated navigation or lost selection. |
++| [ ] | Resize inner-display Split View on each side. Open a sheet and change width. | Content reflows. System bars, keyboard and reserved regions leave actions reachable. Each sheet appears once. |
++| [ ] | Resize with search active, then open Wallet options. Test Add, Filter, sorting and Archive/Restore on a separate fixture. | Hit targets follow the visible controls. No overlapping actions. Archived state still blocks writes. |
++
++### T5.6c | Transaction regression
++
++Use a USD wallet with a 400 budget. Add opening cash 500, a 100 top-up, a 75 cash expense with a synthetic receipt and a 50 card expense. Keep all entries inside the Insights period. Clear filters for totals.
++
++| Step | Cash balance | Total spent | Budget left | Ledger entries including opening |
++| --- | ---: | ---: | ---: | ---: |
++| Initial | 525 | 125 | 275 | 4 |
++| Save cash expense from 75 to 80 | 520 | 130 | 270 | 4 |
++| Edit 80 to 90 and cancel | 520 | 130 | 270 | 4 |
++| Relaunch after cancellation | 520 | 130 | 270 | 4 |
++
++- [ ] Start editing on the outer display. Change 75 to 80. With the keyboard visible, unfold and fold back. Check draft, category, payment type, focus and receipt. Save once.
++- [ ] Without a pull-to-refresh or restart, verify 80 on Transaction Detail and Wallet Detail. Check the wallet list, Budget and Insights against the table wherever those values appear. Insights excludes funding and reports 80 cash plus 50 card.
++- [ ] Start the next edit on the inner display. Change 80 to 90, close and reopen, then cancel. Confirm the receipt and original 80 expense survive cancellation and relaunch. Check for duplicates.
++- [ ] Repeat a resize with the new transaction form and Budget editor open separately. Preserve draft values. Cancel each form and verify unchanged data.
++
++### T5.6d | Usability and accessibility
++
++- [ ] Check Wallets, Wallet Detail, receipt thumbnails, transaction forms, Budget, Insights charts and labels, and Profile’s last row on both displays. Verify amount alignment, 44 × 44 pt controls, keyboard dismissal and logical accessibility focus.
++- [ ] Exercise English and Indonesian, light and dark appearance and default and largest accessibility text on both displays. Inspect long wallet names and localized amounts. Verify M5-7, especially `WalletStatusCell`. Record any clipping by configuration.
++- [ ] Open Export CSV and resize. Check the share presentation and anchor. Cancel without sharing. Verify dismissal and cleanup. Confirm no duplicate export or navigation.
++
++### T5.6e | App Store screenshot candidates
++
++Apple lists the Duo screenshot requirement from April 2027 for builds using the iOS 27.1 SDK or later. Trallet’s QA target is four native PNGs. T6.2 rechecks App Store Connect requirements and reviews the release build before submission.
++
++| Display | Portrait pixels | Landscape pixels | English candidate | Indonesian candidate |
++| --- | --- | --- | --- | --- |
++| Outer | 1398 × 2034 | 2034 × 1398 | [ ] Wallet Detail | [ ] Wallet Detail |
++| Inner | 2007 × 2853 | 2853 × 2007 | [ ] Insights | [ ] Insights |
++
++- [ ] Choose one listed orientation per candidate. Capture directly from the selected simulator at native size. Show a populated synthetic trip. Exclude simulator chrome, frames, debug overlays, keyboards and personal information. Do not stretch or crop existing images.
++- [ ] Save under `Reports/screenshots/phase5/iphone-duo/outer/` or `inner/`. Use names such as `en-wallet-detail-portrait.png` and `id-insights-landscape.png`. Keep accessibility and diagnostic captures separate from candidates.
++- [ ] Run `sips -g pixelWidth -g pixelHeight -g hasAlpha <file>` for each PNG. Require the listed dimensions and no alpha channel. Visually review legibility and localization. Record path, display, locale, orientation, screen, build and validation output. Flag any missing candidate.
++
++### T5.6f | Regression and evidence
++
++- [ ] Add or extend targeted tests for the draft, single update, cancel and immediate totals. Use manual Device Hub steps for transitions without supported automation. Record automated and manual results separately.
++- [ ] Run relevant build, unit and UI checks on Duo. Smoke-test the affected routes on a standard iPhone and iPad simulator. Verify no new constraints, clipping, navigation or ledger regressions. Keep the existing CI destination. Record the actual selected simulator for every run.
++- [ ] Record evidence per check. Log reproducible defects in `Reports/PHASE5_DEFECT_LOG.md` with steps, severity and retest results. Leave failures, blocked checks and untested poses open. T5.6 requires all six checks and no open critical or high defects.
++
++Apple references reviewed 2026-12-18. [Prepare for iPhone Duo](https://developer.apple.com/iphone-duo/prepare/), [testing guidance](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo), [design guidance](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo) and [App Store Connect screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
+diff --git a/Reports/PHASE5_REPORT.md b/Reports/PHASE5_REPORT.md
+--- a/Reports/PHASE5_REPORT.md
++++ b/Reports/PHASE5_REPORT.md
+@@ -6,4 +6,19 @@
+ Primary environment: Xcode 27.3 (27C47), macOS 27.3, iPhone 17 simulator (iOS 27.3, UDID `CA7C63A6-172A-4F15-A26D-4D131798A40D`); secondary iPad Pro 11-inch (M5) simulator (`B32A5367-B407-430E-870A-FA419E5F7199`).
+ Status: **T5.2 complete; T5.1, T5.3, T5.4, T5.5 implemented as far as engineering can go but unchecked pending maintainer/human gates** (remote CI on the new commit, physical-device performance/accessibility/airplane-mode checks, manual accessibility review, participant sessions, credential rotation and product decisions). See "Task status" for exact missing evidence.
++
++## T5.6 | Foldable compatibility addendum, 2026-12-18
++
++Scope added after S020. No Duo results recorded yet. Follow `Reports/PHASE5_MANUAL_CHECKLIST.md`. For each run, record commit and local changes, build, Xcode, SDK, runtime, destination, date, command or manual steps, and evidence path. Use one row per configuration. Use Pass, Fail, Blocked or Not run.
++
++| Check | Display, pose, orientation | Language, appearance, text | Result | Evidence or blocker |
++| --- | --- | --- | --- | --- |
++| T5.6a Baseline | Pending | Pending | Not run | No build recorded |
++| T5.6b Layout | Pending | Pending | Not run | No transitions recorded |
++| T5.6c Ledger | Pending | Pending | Not run | No edit or cancel results |
++| T5.6d Usability | Pending | Pending | Not run | M5-7 retest pending |
++| T5.6e Captures | Pending | Pending | Not run | No PNGs verified |
++| T5.6f Regression | Pending | Pending | Not run | No test results recorded |
++
++For each screenshot, record file path, screen, pixels, alpha check and visual review. Link confirmed defects and reruns. Preserve the S020 results below as historical evidence.
+ 
+ ## Executive summary
+diff --git a/MEMORY.md b/MEMORY.md
+--- a/MEMORY.md
++++ b/MEMORY.md
+@@ -3,5 +3,10 @@
+ Purpose: concise, factual repository memory shared by Codex, Claude Code and future contributors. Read at session start and update before session end, including incomplete sessions. This is not the source of truth for code, scope or task completion. AGENTS defines behavior; PRD defines scope; ARCHITECTURE and DESIGN define contracts; TASKS tracks evidence.
+ 
+-## Current state (2026-12-17)
++## Phase 5 scope update (2026-12-18)
++
++- T5.6 adds simulator-only foldable QA for iPhone Duo. The prior T5.1 through T5.5 evidence stands. T6.1 depends on T5.6. T6.2 reviews screenshot candidates for both displays in English and Indonesian.
++- Documentation only. No Duo build, test or capture recorded. Start with T5.6a destination discovery, then run `Reports/PHASE5_MANUAL_CHECKLIST.md` and record evidence in `Reports/PHASE5_REPORT.md`. Check the current workflow and working tree before relying on earlier environment details.
++
++## S020 baseline (2026-12-17)
+ 
+ - Repository: https://github.com/nkwxn/Trallet, default branch main. HEAD is `7af0891` ("Commit for Phase 5 Progress", Phase 5 implementation from S019); S020 completion-session changes are uncommitted in the working tree (no commit/push authorized).

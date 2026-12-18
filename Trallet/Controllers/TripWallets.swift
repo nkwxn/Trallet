@@ -21,7 +21,11 @@ struct TripWalletsSwiftUIWrapper: UIViewControllerRepresentable {
         let wallets = storyboard.instantiateViewController(withIdentifier: "TripWallets") as! TripWallets
         wallets.settings = settings
         wallets.exportService = exportService
-        return UINavigationController(rootViewController: wallets)
+        let navigationController = UINavigationController(rootViewController: wallets)
+        // Paint the brand background behind the whole hosted view, including the
+        // horizontal safe-area strips on iPad/Duo, so no system white shows through.
+        navigationController.view.backgroundColor = UIColor(named: "BackgroundColor")
+        return navigationController
     }
 }
 
@@ -55,6 +59,11 @@ class TripWallets: UITableViewController {
         configureFilterControl()
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        PerformanceSignposts.endLaunchToList()
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         cdHelper.load()
@@ -70,10 +79,12 @@ class TripWallets: UITableViewController {
         container.backgroundColor = .clear
         filterControl.translatesAutoresizingMaskIntoConstraints = false
         container.addSubview(filterControl)
+        // Pin to the safe-area guide so the control lines up with the wallet cards
+        // on devices with side insets (landscape iPad, Duo), keeping 16pt padding.
         NSLayoutConstraint.activate([
-            filterControl.centerXAnchor.constraint(equalTo: container.centerXAnchor),
-            filterControl.centerYAnchor.constraint(equalTo: container.centerYAnchor),
-            filterControl.widthAnchor.constraint(equalTo: container.widthAnchor, constant: -32)
+            filterControl.leadingAnchor.constraint(equalTo: container.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            filterControl.trailingAnchor.constraint(equalTo: container.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+            filterControl.centerYAnchor.constraint(equalTo: container.centerYAnchor)
         ])
         tableView.tableHeaderView = container
     }

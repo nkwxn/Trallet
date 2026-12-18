@@ -95,6 +95,7 @@
 		E30000000000000000002102 /* AppearancePreferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001102 /* AppearancePreferenceTests.swift */; };
 		E30000000000000000002103 /* DataResetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001103 /* DataResetTests.swift */; };
 		E30000000000000000002104 /* BudgetEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001104 /* BudgetEditorTests.swift */; };
+		E40000000000000000002104 /* FoldableCompatibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40000000000000000001104 /* FoldableCompatibilityTests.swift */; };
 		E30000000000000000002105 /* BudgetProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001105 /* BudgetProgressTests.swift */; };
 		E30000000000000000002121 /* Phase3UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30000000000000000001121 /* Phase3UITests.swift */; };
 		F10000000000000000000002 /* TransactionKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* TransactionKind.swift */; };
@@ -133,6 +134,9 @@
 		F70000000000000000000004 /* TransactionEntryValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000014 /* TransactionEntryValidationTests.swift */; };
 		F80000000000000000000001 /* Phase2UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F80000000000000000000011 /* Phase2UITests.swift */; };
 		F90000000000000000000001 /* FloatingAddButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90000000000000000000011 /* FloatingAddButton.swift */; };
+		E10000000000000000000031 /* LocalizationJourneyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000032 /* LocalizationJourneyUITests.swift */; };
+		E20000000000000000000031 /* FoldableCompatibilityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000032 /* FoldableCompatibilityUITests.swift */; };
+		E10000000000000000000051 /* PerformanceSignposts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000052 /* PerformanceSignposts.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -225,6 +229,7 @@
 		D5DC6B7E2642305300414B30 /* OrangeTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrangeTextField.swift; sourceTree = "<group>"; };
 		E10000000000000000000002 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		E10000000000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Main.strings; sourceTree = "<group>"; };
+		E10000000000000000000004 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/Main.strings; sourceTree = "<group>"; };
 		E10000000000000000000012 /* AccessibilityAuditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityAuditUITests.swift; sourceTree = "<group>"; };
 		E10000000000000000000022 /* PrivacyOfflineUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyOfflineUITests.swift; sourceTree = "<group>"; };
 		E30000000000000000001001 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
@@ -246,6 +251,7 @@
 		E30000000000000000001102 /* AppearancePreferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearancePreferenceTests.swift; sourceTree = "<group>"; };
 		E30000000000000000001103 /* DataResetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataResetTests.swift; sourceTree = "<group>"; };
 		E30000000000000000001104 /* BudgetEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetEditorTests.swift; sourceTree = "<group>"; };
+		E40000000000000000001104 /* FoldableCompatibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldableCompatibilityTests.swift; sourceTree = "<group>"; };
 		E30000000000000000001105 /* BudgetProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetProgressTests.swift; sourceTree = "<group>"; };
 		E30000000000000000001121 /* Phase3UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase3UITests.swift; sourceTree = "<group>"; };
 		F10000000000000000000020 /* TransactionKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionKind.swift; sourceTree = "<group>"; };
@@ -285,6 +291,9 @@
 		F70000000000000000000014 /* TransactionEntryValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEntryValidationTests.swift; sourceTree = "<group>"; };
 		F80000000000000000000011 /* Phase2UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase2UITests.swift; sourceTree = "<group>"; };
 		F90000000000000000000011 /* FloatingAddButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAddButton.swift; sourceTree = "<group>"; };
+		E10000000000000000000032 /* LocalizationJourneyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationJourneyUITests.swift; sourceTree = "<group>"; };
+		E20000000000000000000032 /* FoldableCompatibilityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldableCompatibilityUITests.swift; sourceTree = "<group>"; };
+		E10000000000000000000052 /* PerformanceSignposts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceSignposts.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -358,6 +367,7 @@
 				E30000000000000000001102 /* AppearancePreferenceTests.swift */,
 				E30000000000000000001103 /* DataResetTests.swift */,
 				E30000000000000000001104 /* BudgetEditorTests.swift */,
+				E40000000000000000001104 /* FoldableCompatibilityTests.swift */,
 				E30000000000000000001105 /* BudgetProgressTests.swift */,
 				A61000000000000000000001 /* SpendingReportTests.swift */,
 				A61000000000000000000003 /* InsightsViewModelTests.swift */,
@@ -383,6 +393,8 @@
 				B10000000000000000000042 /* PerformanceUITests.swift */,
 				E10000000000000000000012 /* AccessibilityAuditUITests.swift */,
 				E10000000000000000000022 /* PrivacyOfflineUITests.swift */,
+				E10000000000000000000032 /* LocalizationJourneyUITests.swift */,
+				E20000000000000000000032 /* FoldableCompatibilityUITests.swift */,
 			);
 			path = TralletUITests;
 			sourceTree = "<group>";
@@ -667,7 +679,8 @@
 				E30000000000000000003002 /* Settings */,
 				E30000000000000000003003 /* DataManagement */,
 				A60000000000000000000023 /* Export */,
-			);
+							E10000000000000000000052 /* PerformanceSignposts.swift */,
+);
 			path = Services;
 			sourceTree = "<group>";
 		};
@@ -902,6 +915,7 @@
 				E30000000000000000002102 /* AppearancePreferenceTests.swift in Sources */,
 				E30000000000000000002103 /* DataResetTests.swift in Sources */,
 				E30000000000000000002104 /* BudgetEditorTests.swift in Sources */,
+				E40000000000000000002104 /* FoldableCompatibilityTests.swift in Sources */,
 				E30000000000000000002105 /* BudgetProgressTests.swift in Sources */,
 				A61000000000000000000002 /* SpendingReportTests.swift in Sources */,
 				A61000000000000000000004 /* InsightsViewModelTests.swift in Sources */,
@@ -927,6 +941,8 @@
 				B10000000000000000000041 /* PerformanceUITests.swift in Sources */,
 				E10000000000000000000011 /* AccessibilityAuditUITests.swift in Sources */,
 				E10000000000000000000021 /* PrivacyOfflineUITests.swift in Sources */,
+				E10000000000000000000031 /* LocalizationJourneyUITests.swift in Sources */,
+				E20000000000000000000031 /* FoldableCompatibilityUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1012,7 +1028,8 @@
 				A6000000000000000000000E /* ExportService.swift in Sources */,
 				A60000000000000000000010 /* ExportProgressView.swift in Sources */,
 				A60000000000000000000012 /* ExportCoordinator.swift in Sources */,
-			);
+							E10000000000000000000051 /* PerformanceSignposts.swift in Sources */,
+);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -1036,6 +1053,7 @@
 			children = (
 				D529A76326391F93009D118A /* Base */,
 				E10000000000000000000003 /* en */,
+				E10000000000000000000004 /* id */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";

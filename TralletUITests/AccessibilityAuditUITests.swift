@@ -234,4 +234,33 @@ final class AccessibilityAuditUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Insights"].waitForExistence(timeout: 5))
         try audit("insights")
     }
+
+    // MARK: - Largest Dynamic Type (M5-7 regression)
+
+    func testLargestAccessibilityTextWalletSummaryDoesNotTruncate() {
+        app.launchArguments = [
+            "-uitest-store-path", storePath,
+            "-uitest-defaults-suite", defaultsSuite,
+            "-uitest-seed-audit",
+            "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+            "-AppleLocale", "en_US",
+            "-AppleLanguages", "(en)"
+        ]
+        app.launch()
+        openAuditWallet()
+        let balance = app.staticTexts["WalletStatusBalance"].firstMatch
+        XCTAssertTrue(balance.waitForExistence(timeout: 10))
+        XCTAssertTrue(balance.label.contains("565.00"), "Balance label: \(balance.label)")
+        XCTAssertFalse(balance.label.contains("…"))
+        XCTAssertFalse(balance.label.contains("..."))
+        XCTAssertTrue(app.staticTexts["Wallet Status"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["Total Income"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["Total Expense"].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["WalletStatusTotalIncome"].firstMatch.label.contains("100.00"))
+        XCTAssertTrue(app.staticTexts["WalletStatusTotalExpense"].firstMatch.label.contains("35.00"))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "M5_7_AX_WalletSummary"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
 }

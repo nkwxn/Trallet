@@ -43,6 +43,16 @@ final class Phase3UITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
 
+    /// Archive/Restore moved into the wallet options menu (commit 91a4bb5).
+    private func tapArchiveFromWalletMenu() {
+        let options = app.navigationBars.buttons["WalletOptionsButton"].firstMatch
+        XCTAssertTrue(options.waitForExistence(timeout: 5))
+        options.tap()
+        let archive = app.buttons["WalletArchiveButton"].firstMatch
+        XCTAssertTrue(archive.waitForExistence(timeout: 5))
+        archive.tap()
+    }
+
     private func openProfile() {
         let tab = app.buttons["Profile"].firstMatch
         XCTAssertTrue(tab.waitForExistence(timeout: 10))
@@ -367,9 +377,7 @@ final class Phase3UITests: XCTestCase {
         tapWhenHittable(app.buttons["BudgetSaveButton"])
         waitForDisappearance(app.navigationBars["Trip Budget"])
 
-        let archive = app.navigationBars.buttons["WalletArchiveButton"].firstMatch
-        XCTAssertTrue(archive.waitForExistence(timeout: 5))
-        archive.tap()
+        tapArchiveFromWalletMenu()
         XCTAssertTrue(app.navigationBars["Audit Trip (Archived)"].waitForExistence(timeout: 5))
 
         let card = element("BudgetProgressCard")
@@ -382,7 +390,7 @@ final class Phase3UITests: XCTestCase {
         XCTAssertFalse(app.navigationBars["Trip Budget"].waitForExistence(timeout: 2))
 
         // Restoring the wallet re-enables budget editing.
-        app.navigationBars.buttons["WalletArchiveButton"].firstMatch.tap()
+        tapArchiveFromWalletMenu()
         XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
         tapWhenHittable(element("BudgetProgressCard"))
         XCTAssertTrue(app.navigationBars["Trip Budget"].waitForExistence(timeout: 5))

@@ -69,6 +69,7 @@ Keep three tabs: Wallets, Analysis and Profile. The Analysis tab is currently a 
 - Performance targets (to verify on a physical baseline device): cold launch to usable wallet list within 2s; normal save interaction within 500ms excluding media/network; scroll/search responsive for 1,000 transactions. Document actual device, OS and measurements. Targets are not measured results.
 - Privacy: local store only; no analytics collection by default, no required account, no external transmission of receipts or transaction data. Disclose OS-managed device backups and explicit exports. Verify permissions and App Store privacy disclosures against actual shipped behavior.
 - Localize all new user-facing strings via String Catalog. Ship English first; ensure locale-aware numbers/dates and readiness for Indonesian localization.
+- Adaptive layouts (P0, T5.6). Resizing, folding and rotating preserve the active wallet, visible transaction, unsaved inputs, receipts, selection and filters. Keep totals readable and actions reachable on both displays. A single save updates the existing entry once and refreshes affected totals immediately. Cancel leaves the ledger unchanged. Verify on iPhone Duo Simulator.
 
 ## 8. Success measures and release gate
 

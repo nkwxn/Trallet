@@ -289,6 +289,18 @@ class CoreDataHelper {
         return transactionSections(for: wallet, query: query, sortOrder: sortOrder).map { $0.items }
     }
 
+    /// Returns both section rows and their date headers from a single grouping
+    /// pass so callers can cache the result instead of recomputing for every
+    /// table data-source callback.
+    func transactionSectionSnapshot(
+        for wallet: Wallet,
+        query: TransactionQuery = .all,
+        sortOrder: TransactionSortOrder = .newestFirst
+    ) -> (sections: [[Transaction]], headers: [Date?]) {
+        let grouped = transactionSections(for: wallet, query: query, sortOrder: sortOrder)
+        return (grouped.map { $0.items }, grouped.map { $0.day })
+    }
+
     private func transactionSections(for wallet: Wallet, query: TransactionQuery, sortOrder: TransactionSortOrder) -> [(day: Date?, items: [Transaction])] {
         let calendar = Calendar.current
         let walletCurrency = ManagedMapper.currency(for: wallet)

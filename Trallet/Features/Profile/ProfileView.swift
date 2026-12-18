@@ -24,8 +24,15 @@ struct ProfileView: View {
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.large)
         .safeAreaInset(edge: .bottom) {
-            // Keeps the last rows scrollable above the floating tab bar.
-            Color.clear.frame(height: AppSpacing.section + AppSpacing.large)
+            // iOS 26+ floating tab bar overlays scroll content; keep the last
+            // rows scrollable above it. Earlier systems already inset the
+            // table for the standard tab bar, and an extra inset there shifts
+            // SwiftUI row accessibility frames away from the visible row.
+            if #available(iOS 26.0, *) {
+                Color.clear
+                    .frame(height: AppSpacing.section + AppSpacing.large)
+                    .allowsHitTesting(false)
+            }
         }
         .alert(resetOutcomeTitle, isPresented: resetOutcomePresented) {
             Button("OK", role: .cancel) {

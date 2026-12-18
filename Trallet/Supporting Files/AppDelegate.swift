@@ -37,6 +37,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }()
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        PerformanceSignposts.beginLaunchToList()
         _ = bootstrapOnce
         return true
     }
@@ -83,7 +84,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let arguments = ProcessInfo.processInfo.arguments
         if let storePathIndex = arguments.firstIndex(of: "-uitest-store-path"),
            storePathIndex + 1 < arguments.count {
-            return URL(fileURLWithPath: arguments[storePathIndex + 1])
+            // UI tests pass a unique path from the test runner. Physical
+            // devices cannot write into the runner's sandbox, so keep the
+            // unique filename but place the store in the app's own temporary
+            // directory. The default store is never opened while this
+            // override is present.
+            let filename = URL(fileURLWithPath: arguments[storePathIndex + 1]).lastPathComponent
+            if !filename.isEmpty {
+                return FileManager.default.temporaryDirectory.appendingPathComponent(filename)
+            }
         }
         #endif
         return nil
@@ -117,13 +126,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let seedPhase4Focused = arguments.contains("-uitest-seed-phase4-focused")
         let seedPhase4 = arguments.contains("-uitest-seed-phase4") || seedPhase4Focused
         let seedPerformance = arguments.contains("-uitest-seed-perf-1000")
-        guard seedBasic || seedAudit || seedPhase4 || seedPerformance else { return }
+        let seedDuo = arguments.contains("-uitest-seed-duo")
+        guard seedBasic || seedAudit || seedPhase4 || seedPerformance || seedDuo else { return }
         let context = container.viewContext
         let walletRequest = NSFetchRequest<Wallet>(entityName: "Wallet")
         guard let walletCount = try? context.count(for: walletRequest), walletCount == 0 else { return }
 
         if seedPerformance {
             seedPerformanceData(in: context)
+            return
+        }
+
+        if seedDuo {
+            seedDuoData(in: context)
             return
         }
 
@@ -180,6 +195,91 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 replacesAttachments: hasAttachment
             ))
         }
+    }
+
+    private func seedDuoData(in context: NSManagedObjectContext) {
+        guard let usd = CurrencyMetadata(code: "USD") else { return }
+        let repository = CoreDataLedgerRepository(context: context)
+        let today = Calendar.current.startOfDay(for: Date())
+        let day1 = today.addingTimeInterval(-86_400)
+        let day2 = today
+        let receiptData = syntheticReceiptPNG()
+        guard let wallet = try? repository.createWallet(WalletDraft(
+            name: "Duo Trip",
+            currency: usd,
+            openingBalance: Money(minorUnits: 50_000, currency: usd),
+            thumbText: "DU",
+            createdAt: day1
+        )) else { return }
+        do {
+            _ = try repository.createTransaction(TransactionDraft(
+                walletID: wallet.id,
+                kind: .topUp,
+                amount: Money(minorUnits: 10_000, currency: usd),
+                category: "Top up",
+                date: day1,
+                paymentMethod: PaymentMethod.forKind(.topUp)
+            ))
+            _ = try repository.createTransaction(TransactionDraft(
+                walletID: wallet.id,
+                kind: .cashExpense,
+                amount: Money(minorUnits: 7_500, currency: usd),
+                category: "Food",
+                date: day1,
+                paymentMethod: PaymentMethod.forKind(.cashExpense),
+                notes: "Synthetic lunch",
+                attachments: [
+                    AttachmentDraft(
+                        data: receiptData,
+                        mimeType: "image/png",
+                        capturedAt: day1
+                    )
+                ],
+                replacesAttachments: true
+            ))
+            _ = try repository.createTransaction(TransactionDraft(
+                walletID: wallet.id,
+                kind: .cardExpense,
+                amount: Money(minorUnits: 5_000, currency: usd),
+                category: "Transport",
+                date: day2,
+                paymentMethod: PaymentMethod.forKind(.cardExpense),
+                notes: "Synthetic train"
+            ))
+            try repository.setBudget(id: wallet.id, budget: Money(minorUnits: 40_000, currency: usd))
+        } catch {
+            AppLog.persistence.error("Duo UI test seed failed: \(String(describing: type(of: error)))")
+        }
+    }
+
+    private func syntheticReceiptPNG() -> Data {
+        let size = CGSize(width: 600, height: 800)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: size, format: format)
+        let image = renderer.image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            UIColor(red: 0.90, green: 0.36, blue: 0.17, alpha: 1).setFill()
+            context.fill(CGRect(x: 0, y: 0, width: size.width, height: 140))
+            let title = NSAttributedString(
+                string: "SYNTHETIC RECEIPT",
+                attributes: [
+                    .font: UIFont.systemFont(ofSize: 44, weight: .bold),
+                    .foregroundColor: UIColor.white
+                ]
+            )
+            title.draw(at: CGPoint(x: 40, y: 46))
+            let body = NSAttributedString(
+                string: "Duo Cafe\nLunch  USD 75.00\nThank you",
+                attributes: [
+                    .font: UIFont.systemFont(ofSize: 34, weight: .medium),
+                    .foregroundColor: UIColor.darkGray
+                ]
+            )
+            body.draw(in: CGRect(x: 40, y: 190, width: size.width - 80, height: 300))
+        }
+        return image.pngData() ?? Data()
     }
 
     private func seedPhase4Data(in context: NSManagedObjectContext, focusedOnly: Bool) {

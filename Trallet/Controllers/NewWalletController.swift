@@ -196,6 +196,8 @@ class NewWalletController: UITableViewController {
             cell.targetCurrencyTF.accessibilityIdentifier = "WalletTargetCurrencyField"
             cell.originAmountTF.accessibilityIdentifier = "WalletOriginAmountField"
             cell.targetAmountTF.accessibilityIdentifier = "WalletTargetAmountField"
+            cell.originRateTF.accessibilityIdentifier = "WalletOriginRateField"
+            cell.targetRateTF.accessibilityIdentifier = "WalletTargetRateField"
             cell.prefillDefaultCurrency(resolvedSettings?.profile.homeCurrency?.code)
 
             return cell

@@ -322,3 +322,10 @@ Describes the Insights and CSV export experience actually implemented. Existing 
 - Filter/Budget toolbar Cancel/Apply use plain `.font(.body)` labels with `.fixedSize(horizontal: true)` so glass toolbar styling does not lower contrast or truncate on iPad. Filter sheet dismissal is handled by the presenting `WalletDetailController` (`self.dismiss`). On iPad the search field collapses into a Search button; the filter sits beside it once opened.
 - Profile list adds a bottom safe-area inset so the final rows can scroll above the floating tab bar.
 - Known limitation (M5-7): at the largest accessibility text size `WalletStatusCell` summary labels can truncate horizontally.
+
+### Adaptive layout checks for T5.6
+
+- Fit content to the current container. Reflow summary cells and charts before amounts or labels clip. Keep scroll position anchored to the same record when space changes. Let the receipt grid adapt to usable width.
+- Prefer system bars, sheets and menus. Test vertical bars and overflow. Respect safe areas, keyboard insets, camera and fold regions. Keep Add, Search, Filter, Save and Cancel accessible and clear of the final row. Keep interactive targets at least 44 × 44 pt.
+- Preserve editing focus and logical reading order as controls move. Verify English and Indonesian in both appearances at default and maximum accessibility text. Retest `WalletStatusCell` for M5-7.
+- Use synthetic wallet content for screenshots. Keep realistic amounts and labels visible. The capture matrix lives in `Reports/PHASE5_MANUAL_CHECKLIST.md`.

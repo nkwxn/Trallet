@@ -1,1 +1,1 @@
-participant,task,completed_unassisted,time_seconds,assistance_events,arithmetic_error,notes
+participant,task,completed_unassisted,time_seconds,assistance_events,arithmetic_error,data_loss,eligible,consent_recorded,exclusion_reason,notes

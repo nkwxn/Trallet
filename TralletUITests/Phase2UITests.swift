@@ -27,6 +27,16 @@ final class Phase2UITests: XCTestCase {
         app.launch()
     }
 
+    /// Archive/Restore moved into the wallet options menu (commit 91a4bb5).
+    private func tapArchiveFromWalletMenu() {
+        let options = app.navigationBars.buttons["WalletOptionsButton"].firstMatch
+        XCTAssertTrue(options.waitForExistence(timeout: 5))
+        options.tap()
+        let archive = app.buttons["WalletArchiveButton"].firstMatch
+        XCTAssertTrue(archive.waitForExistence(timeout: 5))
+        archive.tap()
+    }
+
     private func openAuditWallet() {
         let cell = app.tables["WalletList"].cells.containing(.staticText, identifier: "Audit Trip").firstMatch
         XCTAssertTrue(cell.waitForExistence(timeout: 10))
@@ -68,13 +78,11 @@ final class Phase2UITests: XCTestCase {
         let addButton = app.buttons["AddTransactionButton"].firstMatch
         XCTAssertTrue(addButton.waitForExistence(timeout: 10))
 
-        let archive = app.navigationBars.buttons["WalletArchiveButton"].firstMatch
-        XCTAssertTrue(archive.waitForExistence(timeout: 5))
-        archive.tap()
+        tapArchiveFromWalletMenu()
         XCTAssertTrue(app.navigationBars["Audit Trip (Archived)"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["AddTransactionButton"].firstMatch.exists)
 
-        app.navigationBars.buttons["WalletArchiveButton"].firstMatch.tap()
+        tapArchiveFromWalletMenu()
         XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["AddTransactionButton"].firstMatch.waitForExistence(timeout: 5))
     }
@@ -150,9 +158,7 @@ final class Phase2UITests: XCTestCase {
         launch()
         openAuditWallet()
 
-        let archive = app.navigationBars.buttons["WalletArchiveButton"].firstMatch
-        XCTAssertTrue(archive.waitForExistence(timeout: 5))
-        archive.tap()
+        tapArchiveFromWalletMenu()
 
         // The detail title reflects read-only archived state immediately.
         XCTAssertTrue(app.navigationBars["Audit Trip (Archived)"].waitForExistence(timeout: 5))
@@ -167,9 +173,7 @@ final class Phase2UITests: XCTestCase {
         XCTAssertTrue(archivedCell.waitForExistence(timeout: 10))
         archivedCell.tap()
 
-        let restore = app.navigationBars.buttons["WalletArchiveButton"].firstMatch
-        XCTAssertTrue(restore.waitForExistence(timeout: 5))
-        restore.tap()
+        tapArchiveFromWalletMenu()
         XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
         goBack()
 

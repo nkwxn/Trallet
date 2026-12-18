@@ -52,6 +52,8 @@ any time with no penalty.
 - `TASK_SCRIPT.md` — synthetic travel scenario and eight task prompts.
 - `OBSERVATION_CHECKLIST.md` — per-task timing, completion and error log.
 - `RESULTS_TEMPLATE.md` — anonymized results table and summary template.
-- `SESSION_LOG.csv` — one row per participant/task for direct import into the summary script.
-- `../../Scripts/usability_summary.py` — computes completion rates with denominators, median timings and PRD pass/fail; prints NOT COLLECTED when empty.
+- `SESSION_LOG.csv` — one row per participant/task with columns: `participant,task,completed_unassisted,time_seconds,assistance_events,arithmetic_error,data_loss,eligible,consent_recorded,exclusion_reason,notes`.
+- `MODERATOR_HANDOFF.md` — timing definition, exclusion rules, recording steps, summary command and open gates.
+- `../../Scripts/usability_summary.py` — validates rows, requires five distinct eligible consenting participants with valid results per core task before any PASS, computes completion rates with denominators and median timings, and lists excluded timings/errors; prints NOT COLLECTED when empty.
+- `../../Scripts/test_usability_summary.py` — 16 synthetic-fixture regression tests for the scoring script (duplicates, missing core tasks, assisted/aborted attempts, data-loss/arithmetic flags, 1/1 NOT VERIFIED, 90% boundary, exclusions).
 - `INTERNAL_WALKTHROUGH.md` — engineering self-walkthrough (not participant data).

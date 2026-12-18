@@ -33,6 +33,9 @@ final class PerformanceUITests: XCTestCase {
 
     private func launch(seed: String) {
         app.launchArguments.append(seed)
+        if seed == "-uitest-seed-perf-1000" {
+            app.launchArguments.append("-uitest-benchmark-hide-table-ax")
+        }
         app.launch()
     }
 
@@ -113,6 +116,45 @@ final class PerformanceUITests: XCTestCase {
         }
     }
 
+    func testLaunchToListSignpostMetric() {
+        let metric = XCTOSSignpostMetric(
+            subsystem: "com.nkwxn.Trallet",
+            category: "Performance",
+            name: "LaunchToList"
+        )
+        let options = XCTMeasureOptions()
+        options.iterationCount = 3
+        measure(metrics: [metric], options: options) {
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(waitForUsableWalletList(), "Wallet list did not become usable")
+            app.terminate()
+        }
+    }
+
+    func testSaveCommitSignpostMetric() {
+        launch(seed: "-uitest-seed-audit")
+        openWallet(named: "Audit Trip")
+        var expectedRows = transactionRows().count
+        let metric = XCTOSSignpostMetric(
+            subsystem: "com.nkwxn.Trallet",
+            category: "Performance",
+            name: "SaveCommit"
+        )
+        let options = XCTMeasureOptions()
+        options.iterationCount = 5
+        measure(metrics: [metric], options: options) {
+            fillExpenseForm(amount: "7")
+            let save = app.navigationBars["New Transaction"].buttons["SaveTransactionButton"]
+            XCTAssertTrue(save.waitForExistence(timeout: 5))
+            save.tap()
+            XCTAssertTrue(app.navigationBars["Audit Trip"].waitForExistence(timeout: 5))
+            expectedRows += 1
+            waitForRowCount(expectedRows)
+        }
+        XCTAssertEqual(transactionRows().count, expectedRows)
+    }
+
     // MARK: - Thousand-row scrolling
 
     func testScrollingThousandTransactionsMetric() {
@@ -125,7 +167,7 @@ final class PerformanceUITests: XCTestCase {
             app.swipeUp()
             app.swipeUp()
         }
-        XCTAssertTrue(transactionRows().firstMatch.exists)
+    XCTAssertTrue(app.navigationBars["Benchmark Trip"].waitForExistence(timeout: 5))
     }
 
     // MARK: - End-to-end save

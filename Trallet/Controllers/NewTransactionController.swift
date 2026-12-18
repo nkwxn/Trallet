@@ -155,6 +155,9 @@ class NewTransactionController: UITableViewController {
             return
         }
 
+        if self.transTBU == nil {
+            PerformanceSignposts.beginSaveCommit()
+        }
         let didSave: Bool
         if let transTBU = self.transTBU {
             didSave = self.cdHelper.updateTransaction(
@@ -190,10 +193,14 @@ class NewTransactionController: UITableViewController {
         if didSave {
             hasUnsavedChanges = false
             navigationController?.isModalInPresentation = false
+            // Refresh the underlying wallet before the dismissal animation so
+            // the committed row is already visible when the sheet slides away.
+            self.prevDelegate?.reloadTable()
             self.dismiss(animated: true) {
-                self.prevDelegate?.reloadTable()
+                PerformanceSignposts.endSaveCommit()
             }
         } else {
+            PerformanceSignposts.endSaveCommit()
             showSaveFailedAlert()
         }
     }
@@ -325,7 +332,7 @@ class NewTransactionController: UITableViewController {
             // Configure the cell...
             cell.relatedView = self
             cell.delegate = self
-//            cell.imgArray = attachments
+            cell.imgArray = attachments
             
             return cell
         default:
@@ -432,6 +439,10 @@ class NewTransactionController: UITableViewController {
                 self.markDirty()
             }))
             actionSheet.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Dismiss action"), style: .cancel, handler: nil))
+            if let popover = actionSheet.popoverPresentationController {
+                popover.sourceView = tableView
+                popover.sourceRect = tableView.rectForRow(at: indexPath)
+            }
             self.present(actionSheet, animated: true, completion: nil)
         default:
             AppLog.ui.error("Unhandled transaction menu action")

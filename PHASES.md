@@ -34,14 +34,17 @@ Deliverables: per-wallet SwiftUI spending analysis, accessible Swift Charts, saf
 
 ## Phase 5 | Quality hardening
 
-Goal: validate full journeys across conditions and devices. Tasks T5.1–T5.5.
+Goal: validate full journeys across conditions and devices. Tasks T5.1–T5.6.
 
 Deliverables: CI, end-to-end tests, performance measurements, permission/security review, localization and accessibility pass, formative usability test. Exit: CI and regression suite green, performance targets measured, usability issues triaged and release-blocking issues fixed; no unresolved critical/high-severity defects. If a target is missed, fix or record owner-approved scope/target revision with evidence.
+
+Additional exit criterion (2026-12-18). Complete T5.6 on iPhone Duo Simulator. Show continuity across both displays, readable system and custom controls, correct ledger updates and standard iPhone/iPad regression results. Send four verified screenshot candidates to T6.2 for release review. Track each open check in `TASKS.md`.
+
 Implementation status (2026-12-17, S020): T5.2 complete with 55 UI tests (see TASKS/PHASE5_REPORT). Independent engineering for T5.1/T5.3/T5.4/T5.5 is implemented and verified on simulator (CI hardening + pinned Xcode + step logs, UIKit localization extraction/catalog/InfoPlist/Main strings, expanded accessibility audits/contrast/Dynamic Type fixes, offline+denied-location UI tests, 1,000-row benchmarks/stress tests, usability session log/script). Phase 5 is **not complete**: remote CI green run on the new commit (requires push), physical-device performance + VoiceOver/Reduce Motion/Increase Contrast/airplane-mode manual checks (paired iPhones offline), largest-AX wallet-status truncation (M5-7), pre-existing machine translations review (M5-6), credential rotation (A5-1), armv7/DEVELOPMENT_TEAM decisions and ≥5 participant usability sessions remain pending.
 
 ## Phase 6 | Release candidate and portfolio
 
-Goal: produce a distribution-ready candidate with evidence. Tasks T6.1–T6.4.
+Goal: produce a distribution-ready candidate with evidence. Tasks T6.1–T6.4. T6.1 requires T5.1 through T5.6. T6.2 reviews T5.6 captures alongside standard iPhone and iPad assets against current App Store Connect rules.
 
 Deliverables: real-device smoke test, upgrade verification, validated signed archive and TestFlight build (owner authorized), privacy/support materials and portfolio case study. Exit: every P0 requirement in PRD verified; all release-blocking tasks complete; actual privacy disclosures reviewed; rollback/recovery instructions documented; owner approves release. App Store publication is a separate owner action. No claim of production readiness before these gates pass.
 
