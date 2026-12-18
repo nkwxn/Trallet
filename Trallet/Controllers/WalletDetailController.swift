@@ -192,18 +192,6 @@ class WalletDetailController: UITableViewController {
             items.append(editItem)
         }
 
-        let archiveItem = UIBarButtonItem(
-            image: UIImage(systemName: isArchived ? "arrow.uturn.backward.circle" : "archivebox"),
-            style: .plain,
-            target: self,
-            action: #selector(toggleArchive)
-        )
-
-        archiveItem.accessibilityIdentifier = "WalletArchiveButton"
-        archiveItem.accessibilityLabel = isArchived
-            ? NSLocalizedString("Restore wallet", comment: "Restore archived wallet accessibility label")
-            : NSLocalizedString("Archive wallet", comment: "Archive wallet accessibility label")
-
         let options: UIBarButtonItem
         if let existingOptions = optionsItem {
             existingOptions.menu = makeWalletOptionsMenu()
@@ -219,7 +207,6 @@ class WalletDetailController: UITableViewController {
             options = item
         }
         items.append(options)
-        items.append(archiveItem)
 
         navigationItem.rightBarButtonItems = items
         navigationItem.title = isArchived
@@ -408,15 +395,32 @@ class WalletDetailController: UITableViewController {
         }
     }
 
-    // MARK: - Insights and export
+    // MARK: - Edit, Insights, export, and Archive in one options
 
     private func makeWalletOptionsMenu() -> UIMenu {
+        // Edit
+        if let editItem = editItem {
+            editItem.image = UIImage(systemName: "slider.horizontal.3")
+            editItem.title = NSLocalizedString("Edit", comment: "Edit wallet action")
+            editItem.isEnabled = !isArchived
+//            items.append(editItem)
+        }
+        
+        let edit = UIAction(
+            title: NSLocalizedString("Edit", comment: "Edit wallet action")
+        ) { _ in
+            
+        }
+        
+        // Insights
         let insights = UIAction(
             title: NSLocalizedString("Insights", comment: "Wallet insights menu action"),
             image: UIImage(systemName: "chart.bar")
         ) { [weak self] _ in
             self?.presentInsights()
         }
+        
+        // Export
         let exportDisabled = exportCoordinator == nil || exportCoordinator?.isExporting == true
         let exportAttributes: UIMenuElement.Attributes = exportDisabled ? [.disabled] : []
         let export = UIAction(
@@ -426,7 +430,26 @@ class WalletDetailController: UITableViewController {
         ) { [weak self] _ in
             self?.requestExport()
         }
-        return UIMenu(title: NSLocalizedString("Wallet options", comment: "Wallet options menu title"), children: [insights, export])
+        
+        // Archive
+        let archiveTitle = isArchived
+        ? NSLocalizedString("Restore wallet", comment: "Restore archived wallet accessibility label")
+        : NSLocalizedString("Archive wallet", comment: "Archive wallet accessibility label")
+        let archiveImage = UIImage(systemName: isArchived ? "arrow.uturn.backward.circle" : "archivebox")
+        
+        let archive = UIAction(
+            title: archiveTitle,
+            image: archiveImage
+        ) { [weak self] _ in
+            self?.toggleArchive()
+        }
+        
+        archive.accessibilityIdentifier = "WalletArchiveButton"
+        archive.accessibilityLabel = isArchived
+            ? NSLocalizedString("Restore wallet", comment: "Restore archived wallet accessibility label")
+            : NSLocalizedString("Archive wallet", comment: "Archive wallet accessibility label")
+        
+        return UIMenu(title: NSLocalizedString("Wallet options", comment: "Wallet options menu title"), children: [insights, export, archive])
     }
 
     private func updateWalletOptionsMenu() {
@@ -485,7 +508,7 @@ class WalletDetailController: UITableViewController {
 
     // MARK: - Wallet lifecycle
 
-    @objc private func toggleArchive() {
+    private func toggleArchive() {
         let archiving = !isArchived
         guard cdHelper.setArchived(cdWallet, archived: archiving) else {
             let alert = UIAlertController(
